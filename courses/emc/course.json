@@ -1,0 +1,211 @@
+{
+  "order": 15,
+  "title1": "SIFIRDAN",
+  "title2": "EMC'YE",
+  "name": "Sıfırdan EMC'ye",
+  "short": "EMC'ye",
+  "fullTitle": "Sıfırdan EMC'ye — Gürültüden Uyuma",
+  "category": "Elektromanyetik Uyumluluk",
+  "track": "donanim",
+  "kicker": "GÜRÜLTÜDEN UYUMA · ELEKTROMANYETİK UYUMLULUK",
+  "desc": "Gürültünün nereden doğduğunu, hangi yoldan kaçtığını ve nasıl durdurulacağını öğren: kuplaj yolları, topraklama, ekranlama, filtreler, PCB ve kablo düzeni, DO-160G ve MIL-STD-461G testleri, ön uyumluluk ölçümü ve saha vakaları.",
+  "blurb": "Gürültüden uyuma: kuplaj yolları, topraklama, ekranlama, filtreler, PCB EMC ve DO-160G / MIL-STD-461G.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "shield",
+  "accent": "#ff6b6b",
+  "accent2": "#ffb347",
+  "grad": [
+    "#ffaaaa",
+    "#f04c4c"
+  ],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan EMC'ye kapak görseli: koyu zeminde kırmızı-turuncu çerçeveli Faraday kalkanı, içinde dingin yeşil sinyal ve altında limit çizgisinin altına inen turuncu spektrum eğrisi.",
+  "features": [
+    "Sesli anlatım",
+    "Karaoke altyazı",
+    "6 lab",
+    "KaTeX derinleşme"
+  ],
+  "cardStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "55",
+      "l": "sahne"
+    },
+    {
+      "v": "45:11",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    }
+  ],
+  "modalStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "55",
+      "l": "sahne"
+    },
+    {
+      "v": "45:11",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    },
+    {
+      "v": "26",
+      "l": "soru"
+    },
+    {
+      "v": "164",
+      "l": "terim"
+    }
+  ],
+  "learn": [
+    "EMI kaynaklarını ve iletim/ışıma kuplaj yollarını ayırt etmek",
+    "Topraklama, bonding ve ekranlama ile döngü alanını küçültmek",
+    "Common/diferansiyel mod filtreleri ve ferritleri doğru seçmek",
+    "PCB ve kablo yerleşiminde EMC dostu tasarım kurallarını uygulamak",
+    "DO-160G / MIL-STD-461G test mantığını ve ön uyumluluk teşhisini kavramak"
+  ],
+  "labs": [
+    "Common/Differential Mode Ayırt Edici",
+    "Ferrit & Filtre Seçici",
+    "Ekranlama Etkinliği & Açıklık Rezonansı",
+    "Döngü Alanı & Kablo Yerleşimi",
+    "DO-160G / MIL-STD-461G Profil Seçici",
+    "ESD/Surge Koruma Zinciri"
+  ],
+  "extras": [
+    {
+      "k": "Derinleşme",
+      "v": "13 bölüm · KaTeX'li notlar"
+    },
+    {
+      "k": "Mini test",
+      "v": "26 açıklamalı soru"
+    },
+    {
+      "k": "Sözlük",
+      "v": "164 terimlik sözlük"
+    },
+    {
+      "k": "Tarihçe",
+      "v": "16 duraklı görselli zaman çizelgesi"
+    },
+    {
+      "k": "Anlatım",
+      "v": "45:11 Türkçe nöral ses · kelime bazlı altyazı"
+    },
+    {
+      "k": "Arşiv",
+      "v": "Wikimedia Commons'tan 22 gerçek fotoğraf (16'sı tarihçede)"
+    }
+  ],
+  "chapters": [
+    {
+      "n": "00",
+      "t": "Gürültünün Doğası",
+      "meta": "3 sahne · 02:16",
+      "sub": "Gürültü nereden doğar, neden uyum ararız? EMI, EMC ve EMS arasındaki fark, frekansın ölçeği ve gürültü bütçesinin dili."
+    },
+    {
+      "n": "01",
+      "t": "EMI Kaynakları ve Kuplaj Yolları",
+      "meta": "5 sahne · 03:59",
+      "sub": "Gürültü hangi kaynaktan doğar ve kurbana hangi yolla ulaşır? İletim, ışıma, kapasitif ve endüktif kuplaj, ortak ve diferansiyel mod.",
+      "lab": "Common/Differential Mode Ayırt Edici"
+    },
+    {
+      "n": "02",
+      "t": "Emisyon Ölçümü ve Standartlar",
+      "meta": "4 sahne · 03:21",
+      "sub": "CISPR, EN 55032 ve FCC limitleri; iletim ve ışıma bantları, LISN, alıcı ve yarı yansımasız oda. Bu ders eğitim amaçlıdır; geçerli sürüm resmî standarttadır."
+    },
+    {
+      "n": "03",
+      "t": "Topraklama ve Bonding",
+      "meta": "5 sahne · 03:58",
+      "sub": "Toprak sonsuz bir çukur değildir; frekansa bağlı empedansı olan bir dönüş yoludur. Yıldız, çok nokta ve hibrit topraklama, ground loop ve düşük endüktanslı bonding.",
+      "lab": "Döngü Alanı & Kablo Yerleşimi"
+    },
+    {
+      "n": "04",
+      "t": "Ekranlama",
+      "meta": "4 sahne · 03:15",
+      "sub": "Faraday kafesinden gerçek kutulara: ekranlama etkinliği, deri derinliği, açıklık rezonansları, dikişler, ferritler ve ekran sonlandırma.",
+      "lab": "Ekranlama Etkinliği & Açıklık Rezonansı"
+    },
+    {
+      "n": "05",
+      "t": "Filtreler",
+      "meta": "5 sahne · 04:04",
+      "sub": "Ekleme kaybı, ortak ve diferansiyel mod filtreleri, ferrit boncuklar, LC ve Pi devreleri, feedthrough kapasiteler ve panel filtreleri.",
+      "lab": "Ferrit & Filtre Seçici"
+    },
+    {
+      "n": "06",
+      "t": "Kablolar, Konektörler, Yerleşim",
+      "meta": "4 sahne · 03:21",
+      "sub": "Çift burgu, ekranlı kablo ve 360 derece sonlandırma, döngü alanı, kablo ayrımı, konektör pini yerleşimi ve demet yönlendirme.",
+      "lab": "Döngü Alanı & Kablo Yerleşimi"
+    },
+    {
+      "n": "07",
+      "t": "PCB'de EMC",
+      "meta": "4 sahne · 03:14",
+      "sub": "Dönüş yolu, katman yığını, referans düzlemleri, decoupling, saat sinyalleri, 3W kuralı, 20H kuralı ve kenar ışıması."
+    },
+    {
+      "n": "08",
+      "t": "Bağışıklık (Immunity)",
+      "meta": "4 sahne · 03:20",
+      "sub": "ESD, EFT, surge ve RF bağışıklığı: IEC 61000-4 serisi, darbe enerjisi, koruma zinciri, demodülasyon ve performans kriterleri.",
+      "lab": "ESD/Surge Koruma Zinciri"
+    },
+    {
+      "n": "09",
+      "t": "Havacılık ve Savunma: DO-160G, MIL-STD-461G",
+      "meta": "5 sahne · 04:33",
+      "sub": "Havacılıkta çevresel ve EMC test haritası: DO-160G bölümleri, emisyon ve bağışıklık kategorileri, yıldırım ve ESD; MIL-STD-461G testleri ve platform matrisi. Eğitim amaçlı özet.",
+      "lab": "DO-160G / MIL-STD-461G Profil Seçici"
+    },
+    {
+      "n": "10",
+      "t": "Sinyal Bütünlüğü ve EMC Kesişimi",
+      "meta": "4 sahne · 03:08",
+      "sub": "Yansıma, çınlama, zemin sıçraması, crosstalk ve ölçüm probunun devreye etkisi. İyi sinyal bütünlüğü, iyi EMC’nin ön koşuludur."
+    },
+    {
+      "n": "11",
+      "t": "Ön Uyumluluk Laboratuvarı",
+      "meta": "4 sahne · 03:10",
+      "sub": "Masa başında spektrum analizörü, LISN, yakın alan probu, akım pensi ve teşhis yöntemi. Ön uyumluluk sertifikasyon değildir; erken ve tekrarlanabilir geri bildirimdir."
+    },
+    {
+      "n": "12",
+      "t": "Saha Vakaları ve Tasarım Kuralları",
+      "meta": "4 sahne · 03:24",
+      "sub": "Öğretici vaka analizleri, yirmi altın tasarım kuralı, topraklama ve ekranlama kontrol listeleri; tasarım gözden geçirme kapıları."
+    }
+  ],
+  "keywords": "emc emi elektromanyetik uyumluluk gurultu ekranlama topraklama bonding ferrit filtre ground loop lisin esd surge do-160g mil-std-461g cispr en 55032 on uyumluluk pcb kablaj faraday",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 55,
+    "audioSec": 2712,
+    "labs": 6,
+    "questions": 26,
+    "terms": 164
+  }
+}
