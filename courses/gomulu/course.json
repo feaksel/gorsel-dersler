@@ -1,0 +1,210 @@
+{
+  "order": 11,
+  "title1": "SIFIRDAN",
+  "title2": "GÖMÜLÜYE",
+  "name": "Sıfırdan Gömülüye",
+  "short": "Gömülüye",
+  "fullTitle": "Sıfırdan Gömülüye — Kayıttan RTOS'a",
+  "category": "Gömülü Sistemler",
+  "track": "dijital",
+  "kicker": "KAYITTAN RTOS'A · ARM CORTEX-M VE GÖMÜLÜ YAZILIM",
+  "desc": "Kartı enerji verdiğin an başlayan hikâye: startup, linker, kayıt seviyesi GPIO, kesmeler, zamanlayıcılar, DMA, UART/SPI/I²C/CAN, FreeRTOS ve saha. Küçük bir mikrodenetleyiciyi gerçekten anlayarak programla.",
+  "blurb": "Kayıttan RTOS'a: Cortex-M, startup/linker, GPIO, kesmeler, DMA, protokoller ve gerçek zamanlı görevler.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "cpu",
+  "accent": "#ff7d9c",
+  "accent2": "#ffb347",
+  "grad": [
+    "#ffb3c6",
+    "#f26085"
+  ],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan Gömülüye kapak görseli: koyu devre kartı zemininde pembe-amber ışıyan STM32 çipi, çevresinde GPIO, UART, CAN, RTOS, CRC düğümleri, devre izleri ve sinyal dalgası",
+  "features": [
+    "Sesli anlatım",
+    "Karaoke altyazı",
+    "6 lab",
+    "KaTeX derinleşme"
+  ],
+  "cardStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "55",
+      "l": "sahne"
+    },
+    {
+      "v": "46:41",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    }
+  ],
+  "modalStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "55",
+      "l": "sahne"
+    },
+    {
+      "v": "46:41",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    },
+    {
+      "v": "26",
+      "l": "soru"
+    },
+    {
+      "v": "197",
+      "l": "terim"
+    }
+  ],
+  "learn": [
+    "Cortex-M mimarisini, bellek haritasını ve startup/linker akışını kavramak",
+    "Kayıt seviyesinde GPIO, saat ağacı, kesme ve zamanlayıcı programlamak",
+    "ADC/DAC, DMA ve UART/SPI/I²C/CAN protokollerini gerçek çerçevelerle kullanmak",
+    "Ring buffer, CRC, bootloader ve güvenli önyükleme gibi ürün tekniklerini uygulamak",
+    "FreeRTOS görevleri, kuyruklar, mutex'ler ve gerçek zamanlı zamanlamayı yönetmek"
+  ],
+  "labs": [
+    "Kayıt Seviyesi GPIO & Blink",
+    "Kesme Önceliği & NVIC",
+    "Zamanlayıcı & PWM Motor",
+    "UART/SPI/I²C Protokol Çözücü",
+    "RTOS Görev Zamanlayıcı",
+    "Ring Buffer & CRC"
+  ],
+  "extras": [
+    {
+      "k": "Derinleşme",
+      "v": "13 bölüm · KaTeX'li notlar"
+    },
+    {
+      "k": "Mini test",
+      "v": "26 açıklamalı soru"
+    },
+    {
+      "k": "Sözlük",
+      "v": "197 terimlik sözlük"
+    },
+    {
+      "k": "Tarihçe",
+      "v": "16 duraklı görselli zaman çizelgesi"
+    },
+    {
+      "k": "Anlatım",
+      "v": "46:41 Türkçe nöral ses · kelime bazlı altyazı"
+    },
+    {
+      "k": "Arşiv",
+      "v": "Wikimedia Commons'tan 20 gerçek fotoğraf"
+    }
+  ],
+  "chapters": [
+    {
+      "n": "00",
+      "t": "Gömülü Sistem Nedir?",
+      "meta": "3 sahne · 02:22",
+      "sub": "Enerji verildiği an başlayan hikâye: görünmeyen bilgisayarların dünyasına ilk adım."
+    },
+    {
+      "n": "01",
+      "t": "Cortex-M Mimarisi",
+      "meta": "4 sahne · 03:24",
+      "sub": "ARMv7-M çekirdeği, register'lar, bellek haritası, Thumb-2 ve exception modeli."
+    },
+    {
+      "n": "02",
+      "t": "İlk Program: Startup, Linker, Kayıtlar",
+      "meta": "5 sahne · 03:47",
+      "sub": "Vektör tablosundan linker script'e, RCC'den GPIO kayıtlarına ilk ışık.",
+      "lab": "Kayıt Seviyesi GPIO & Blink"
+    },
+    {
+      "n": "03",
+      "t": "Saat Ağacı ve Güç",
+      "meta": "4 sahne · 03:19",
+      "sub": "HSE, HSI, PLL, prescaler'lar, uyku modları ve yedek alanda yaşayan RTC."
+    },
+    {
+      "n": "04",
+      "t": "Kesmeler ve Olaylar",
+      "meta": "4 sahne · 03:16",
+      "sub": "NVIC öncelikleri, EXTI kenarları, ISR kuralları ve gecikme bütçesi.",
+      "lab": "Kesme Önceliği & NVIC"
+    },
+    {
+      "n": "05",
+      "t": "Zamanlayıcılar: PWM, Capture, Encoder",
+      "meta": "5 sahne · 04:22",
+      "sub": "Sayacın anatomisinden motor kontrolüne: donanım zamanlayıcıları.",
+      "lab": "Zamanlayıcı & PWM Motor"
+    },
+    {
+      "n": "06",
+      "t": "ADC/DAC ve Analog Arayüz",
+      "meta": "4 sahne · 03:20",
+      "sub": "SAR ADC'den DAC'a, örnekleme zamanından filtreye analog dünyanın kapısı."
+    },
+    {
+      "n": "07",
+      "t": "Haberleşme: UART, SPI, I²C, CAN",
+      "meta": "5 sahne · 04:28",
+      "sub": "Çerçeve, saat, adresleme ve hakemlik: dört protokolün mühendislik karşılaştırması.",
+      "lab": "UART/SPI/I²C Protokol Çözücü"
+    },
+    {
+      "n": "08",
+      "t": "DMA, Bellek ve Hata Ayıklama",
+      "meta": "4 sahne · 03:46",
+      "sub": "CPU'dan bağımsız veri taşıma, ring buffer, CRC ve SWD/RTT ile gerçek hata ayıklama.",
+      "lab": "Ring Buffer & CRC"
+    },
+    {
+      "n": "09",
+      "t": "Gerçek Zamanlılık ve RTOS",
+      "meta": "5 sahne · 04:09",
+      "sub": "Görevler, öncelikler, kuyruklar, mutex'ler ve FreeRTOS ile determinist zamanlama.",
+      "lab": "RTOS Görev Zamanlayıcı"
+    },
+    {
+      "n": "10",
+      "t": "Protokol Tasarımı ve Bootloader",
+      "meta": "4 sahne · 03:33",
+      "sub": "Kendi çerçeveni tasarla, durum makinesiyle ayrıştır, güvenle güncelle."
+    },
+    {
+      "n": "11",
+      "t": "Düşük Güç, Güvenlik ve Ürünleşme",
+      "meta": "4 sahne · 03:28",
+      "sub": "Pil ömründen güvenli önyüklemeye, üretim testinden OTA'ya sahaya çıkış."
+    },
+    {
+      "n": "12",
+      "t": "Saha: Motor, Sensör, Kontrol",
+      "meta": "4 sahne · 03:25",
+      "sub": "Kapalı çevrim PID'den insansız hava aracı uçuş kontrolcüsüne gerçek proje."
+    }
+  ],
+  "keywords": "gomulu embedded stm32 cortex-m mikrodenetleyici register gpio kesme nvic zamanlayici pwm adc uart spi i2c can dma rtos freertos",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 55,
+    "audioSec": 2801,
+    "labs": 6,
+    "questions": 26,
+    "terms": 197
+  }
+}
