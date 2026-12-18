@@ -1,0 +1,362 @@
+[
+  {
+    "id": "ch00-s1",
+    "chapter": 0,
+    "title": "Yolculuk Başlıyor",
+    "text": "Bir tık. Parmağınız telefon ekranına değdiğinde, çektiğiniz fotoğraf binlerce parçaya bölünür, radyo dalgalarına biner, bir baz istasyonundan fiber optik kabloya atlar, belki okyanusları aşar, bir veri merkezinde işlenir ve arkadaşınızın ekranında yeniden ışığa döner. Bütün bu yolculuk, göz açıp kapayıncaya kadar, çoğu zaman yüz milisaniyeden bile kısa sürede tamamlanır. Peki bu nasıl mümkün oluyor? Bu hikâye elektrikle başlar, ışıkla devam eder ve saniyede terabitlere uzanır."
+  },
+  {
+    "id": "ch00-s2",
+    "chapter": 0,
+    "title": "Görünmeyen Katmanlar",
+    "text": "Aslında aynı anda pek çok katman birlikte çalışır. En altta bakır teller, cam lifler ve radyo dalgaları vardır. Onların üzerinde bitleri sembollere çeviren modülasyon, hataları düzelten kodlar, paketleri hedefe taşıyan protokoller ve en üstte uygulamamız yer alır. Her katman kendi işini yapar, altındakinin ayrıntısını bizden saklar. Bir mühendis için bu yığını görmek, kara kutuyu şeffaf bir laboratuvara çevirmektir. Şimdi zamanı geri sarıyoruz: önce elektriğin ve dalgaların dilini öğrenecek, sonra telgraftan bugünün veri merkezlerine ineceğiz."
+  },
+  {
+    "id": "ch00-s3",
+    "chapter": 0,
+    "title": "İki Asırlık Zincir",
+    "text": "Bin sekiz yüz otuz yedide bir telgraf anahtarı ilk elektriksel mesajları taşıdı. Bin sekiz yüz yetmiş altıda telefon sesi kabloya bindirdi. Yirminci yüzyılın başında radyo dalgaları okyanusları aştı. Bin dokuz yüz kırk sekizde Shannon, bilginin evrensel sınırlarını yazdı. Ardından paket ağları, fiber optik, hücresel sistemler, internet, Wi-Fi, dört buçuk ve beşinci nesil mobil şebekeler geldi. Bugün tek bir fiber çifti saniyede onlarca terabit taşıyabiliyor. Her sıçrama, bir öncekinin üzerine tuğla koydu. Bu yolculukta tek bir soru bize eşlik edecek: bilgiyi bozmadan, en hızlı ve en verimli biçimde nasıl taşırız?"
+  },
+  {
+    "id": "ch01-s1",
+    "chapter": 1,
+    "title": "Dalganın Anatomisi",
+    "text": "Her şey tek bir sinüsle başlar. Bir çember üzerinde sabit hızla dönen bir ok düşünün; bu okun gölgesi, zamanda ilerledikçe kusursuz bir dalga çizer. Okun uzunluğu genliği, yani sinyalin gücünü belirler. Saniyedeki dönüş sayısı frekanstır; bir tam turun süresi ise periyot. Başlangıçtaki açı fazdır ve iki dalganın aynı anda nerede olduğunu söyler. Elektrik mühendisleri bu dönen oka fazör der ve karmaşık devreleri onunla hesaplar. Bir sinüzoidin genliğini, frekansını ve fazını biliyorsanız, o sinyal hakkında bilinecek her şeyi biliyorsunuz demektir. Şimdi bu basit tuğlayla çok daha karmaşık sinyaller inşa edeceğiz."
+  },
+  {
+    "id": "ch01-s2",
+    "chapter": 1,
+    "title": "Fourier'in Sihirli Prizması",
+    "text": "Bin sekiz yüz yirmi ikide Joseph Fourier, devrim niteliğinde bir fikir ortaya attı: Kare dalga gibi köşeli bir sinyal bile aslında basit sinüslerin toplamından inşa edilebilir. Temel frekansa üçüncü, beşinci, yedinci harmonikleri ekledikçe kenarlar dikleşir. Kenarlardaki inatçı yüzde dokuzluk taşma ise Gibbs olayı olarak bilinir. Bir prizma nasıl beyaz ışığı renklere ayırırsa, Fourier dönüşümü de karmaşık bir sinyali frekans bileşenlerine ayırır. Artık sinyale zaman ekseninde değil, frekans ekseninde de bakabiliriz. Bu ikili bakış, modülasyondan bant genişliğine, gürültüden kanal kapasitesine kadar bütün haberleşmenin ortak dili olacak."
+  },
+  {
+    "id": "ch01-s3",
+    "chapter": 1,
+    "title": "Bant Genişliği: Hızın Faturası",
+    "text": "Zamanda kısa bir darbe, frekansta geniş bir iz bırakır. Darbeyi daralttıkça spektrumu yayılır; bu bir kusur değil, doğanın kuralıdır. İkisinin çarpımı yaklaşık sabit kalır. Saniyede daha çok bit göndermek istiyorsak sembolleri kısaltmak zorundayız; kısa semboller ise daha geniş bir bant genişliği ister. İşte bu yüzden bant genişliği, haberleşmenin en kıt ve en pahalı kaynaklarından biridir. Bir kanalın yalnızca belirli bir frekans aralığından geçmesine izin verirseniz, hızlı darbelerin köşeleri yuvarlanır ve komşu semboller birbirine karışmaya başlar. Bölümün sonunda bu fikri, kanalın taşıyabileceği azami hızı veren Shannon formülünde yeniden göreceğiz."
+  },
+  {
+    "id": "ch01-s4",
+    "chapter": 1,
+    "title": "Desibel, Gürültü ve Filtreler",
+    "text": "Gerçek alıcılar sıcaklığın yarattığı bir gürültü denizinde yüzer. Oda sıcaklığında bu deniz, her hertz için yaklaşık eksi yüz yetmiş dört dBm'dir. Bant genişliğini on kat artırırsanız gürültü tabanı on desibel yükselir. Mühendisler bu yüzden güçleri desibel ölçeğinde konuşur: çarpımlar toplama, üstel oranlar yönetilebilir sayılara dönüşür. Sinyalin gürültü denizinin ne kadar üstünde kaldığına sinyal-gürültü oranı, kısaca SNR diyoruz. Peki sinyali gürültüden nasıl ayırırız? Doğrusal sistemler, dürtü yanıtıyla tanımlanır; çıkış girişin bu yanıtla konvolüsyonudur. Frekans uzayında ise konvolüsyon sihirli biçimde çarpıma dönüşür: filtre, sinyalin spektrumunu şekillendirir."
+  },
+  {
+    "id": "ch02-s1",
+    "chapter": 2,
+    "title": "Yükler ve Alanlar",
+    "text": "Bir yük, çevresindeki boşluğa görünmez bir etki alanı yaratır: elektrik alanı. İki yük arasındaki kuvvet, Coulomb yasasına göre yüklerin çarpımıyla doğru, aralarındaki mesafenin karesiyle ters orantılıdır. Ama alan fikri bundan çok daha güçlüdür: Yük, kuvveti doğrudan karşısındakine değil, içinde bulunduğu uzaya yazar; diğer yük de bu alanla etkileşir. Yükler hareket ettiğinde, yani bir akım aktığında, manyetik alan da belirir. Mıknatısların ve elektromıknatısların arkasındaki şey budur. Elektrik ve manyetik alanlar ayrı ayrı gibi görünse de aslında aynı madalyonun iki yüzüdür; hareket eden bir yük, yanında her ikisini birden taşır."
+  },
+  {
+    "id": "ch02-s2",
+    "chapter": 2,
+    "title": "Maxwell'in Dört Denklemi",
+    "text": "On dokuzuncu yüzyılın ortasında James Clerk Maxwell, elektrik ve manyetizma yasalarını dört zarif denklemde topladı. Birincisi, elektrik alanın yüklerden doğup yüklerde bittiğini söyler. İkincisi, doğada manyetik yük, yani tek kutuplu mıknatıs bulunmadığını; manyetik alan çizgilerinin kapalı halkalar olduğunu söyler. Üçüncüsü, değişen manyetik alanın etrafında elektrik alan doğurduğunu anlatır; jeneratörlerin ve transformatörlerin temelidir. Dördüncüsü ise akımın ve değişen elektrik alanın manyetik alan oluşturduğunu söyler. Maxwell'in eklediği o son terim, yani yer değiştirme akımı, elektrik ve manyetik alanların birbirini boşlukta bile besleyerek ilerleyebileceğini gösterdi."
+  },
+  {
+    "id": "ch02-s3",
+    "chapter": 2,
+    "title": "Işık Hızında Bir Dalga",
+    "text": "Bu karşılıklı besleme bir dalga doğurur: elektrik alan, manyetik alan ve yayılma yönü birbirine diktir. Denklemlerin içinden çıkan hız şaşırtıcıdır: ışık hızı, yani saniyede yaklaşık üç yüz bin kilometre. Maxwell, ışığın da bir elektromanyetik dalga olduğunu böylece anladı; Hertz ise bunu laboratuvarda kıvılcımlarla kanıtladı. Bir dalganın taşıdığı güç, Poynting vektörüyle, elektrik ve manyetik alanın çapraz çarpımıyla verilir. Alanın yönü ve zamanla nasıl döndüğü ise polarizasyondur: doğrusal, dairesel ya da eliptik. Radyo dalgaları, mikrodalga, kızılötesi, görünür ışık, morötesi ve X ışınları; hepsi aynı fiziğin, farklı frekanslardaki farklı yüzleridir."
+  },
+  {
+    "id": "ch02-s4",
+    "chapter": 2,
+    "title": "Anten, Friis ve Yol Kaybı",
+    "text": "Hızlanan bir yük, etrafındaki alanı sallar ve bu sarsıntı uzaya kopup giden bir dalgaya dönüşür. Anten tam olarak bunu yapar. Yarım dalga boyunda bir dipol, üzerindeki akım duran bir dalga oluşturur ve en güçlü ışımayı dipol eksenine dik yönlerde, halka biçimli bir desenle yapar. Alıcıda ise tersi olur: gelen dalga antende küçük bir akım indükler. Friis denklemi, verici gücünü, anten kazançlarını, dalga boyunu ve mesafeyi birleştirerek alınan gücü hesaplar. Mesafe iki katına çıkarsa alınan güç dörtte bire, yani altı desibel düşer. Frekans iki katına çıktığında ise aynı mesafede kayıp yine altı desibel artar; çünkü daha küçük dalga boyu, aynı kazanç için daha küçük bir yakalama alanı demektir."
+  },
+  {
+    "id": "ch02-s5",
+    "chapter": 2,
+    "title": "Kablonun Gizli Hayatı",
+    "text": "Peki dalgayı havaya göndermek yerine iki iletkenin arasına hapsedersek ne olur? Koaksiyel kabloda iç iletken, dielektrik ve dış iletken boyunca bir kılavuzlu dalga ilerler. Her kablo parçası küçük bir seri endüktans ve paralel kapasite gibi davranır; bunların oranı karakteristik empedansı belirler: elli, yetmiş beş ya da yüz ohm. Verici, yükü bu empedansla eşleşmezse enerjinin bir kısmı geri yansır. Yansıma katsayısı yükün empedansına bağlıdır; hat üzerinde ileri ve geri giden dalgalar üst üste binerek duran dalga oluşturur. Smith diyagramı, reaktif elemanlarla bu yansımayı sıfıra, yani merkeze taşımanın yol haritasıdır. Empedans uyumu, telsizden fibere kadar her yüksek hızlı sistemin görünmeyen temelidir."
+  },
+  {
+    "id": "ch03-s1",
+    "chapter": 3,
+    "title": "Telgraf: İlk Kıvılcım",
+    "text": "Modern haberleşmenin ilk büyük adımı 1837'de atıldı: Elektrik akımı, uzun bir telin ötesine anında bir işaret taşıyabildi. Samuel Morse, mesajları kısa ve uzun darbelere, yani nokta ve çizgilere çevirdi. 1844'te Washington ile Baltimore arasındaki hat üzerinden gönderilen ilk resmi mesaj, \"Tanrı ne yarattıysa onu\" diyordu. Bir operatör anahtarı basıyor, devre kapanıyor, telin ucundaki elektromıknatıs kağıt şeride noktalar ve çizgiler basıyordu. Saniyede yalnızca birkaç işaret taşınabilse de, bilgi ilk kez insan hızından çok daha hızlı, kıtalar arası yol alabiliyordu. Bu, bitlerin değil ama elektriksel işaretlerin doğuşuydu."
+  },
+  {
+    "id": "ch03-s2",
+    "chapter": 3,
+    "title": "Telefon: Sesi Elektriğe Çevirmek",
+    "text": "Telgraf yalnızca aç-kapa işaretleri taşıyabiliyordu. Peki ya insan sesi? 1876'da Alexander Graham Bell, ses basıncını değişken bir elektrik akımına çeviren telefonu geliştirdi. Kısa süre sonra karbon mikrofon, içindeki tanecikler ses dalgasıyla sıkışıp gevşedikçe direnci değiştirerek bu ilkeyi olgunlaştırdı; telin öbür ucunda elektromıknatıs, demir diyaframı titretiyor ve sesi yeniden havaya veriyordu. İnsan sesini anlaşılır kılmak için üç yüz ile üç bin dört yüz hertz arasındaki bant yeterliydi; sonraki dijital sistemler bu bandı saniyede sekiz bin örnekle örnekleyecekti. Bu mütevazı bant, telefon şebekesinin yüz yıl boyunca temel taşı olacaktı."
+  },
+  {
+    "id": "ch03-s3",
+    "chapter": 3,
+    "title": "Taşıyıcı ve AM: Sesi Havaya Bindirmek",
+    "text": "Ses dalgasını doğrudan antenle yaymak neredeyse imkânsızdır; çünkü ses frekansları çok düşüktür ve verimli bir anten için dalga boyu kilometrelerce olur. Çözüm, düşük frekanslı mesajı yüksek frekanslı bir taşıyıcı dalganın sırtına bindirmektir: modülasyon. Genlik modülasyonunda, kısaca AM'de, taşıyıcının genliği mesajla birlikte değişir. Modülasyon indeksi birden küçükse zarf bozulmadan kalır; birden büyükse aşırı modülasyon olur ve ses bozulur. AM'in spektrumunda taşıyıcı ve onun iki yanında iki yan bant bulunur; bant genişliği, mesajın en yüksek frekansının iki katıdır. Ne yazık ki gücün büyük kısmı bilgi taşımayan taşıyıcıya gider; bu yüzden AM, güç verimliliği düşük ama alıcısı son derece basit bir yöntemdir."
+  },
+  {
+    "id": "ch03-s4",
+    "chapter": 3,
+    "title": "FM, Gürültü ve Süperheterodin",
+    "text": "Frekans modülasyonunda, kısaca FM'de, taşıyıcının genliği sabit kalır; mesaj taşıyıcının anlık frekansını değiştirir. Genlik sabit olduğu için alıcı, gürültünün genliğe eklediği bozulmayı bir sınırlayıcıyla kırpıp atabilir. Bu yüzden FM, AM'e göre gürültüye çok daha dayanıklıdır; karşılığında daha geniş bant kullanır. Carson kuralı, bant genişliğinin sapma ve mesaj frekansının toplamının iki katı civarında olduğunu söyler. Peki radyo alıcısı binlerce frekans arasından istediğimiz istasyonu nasıl seçer? Süperheterodin mimaride antene gelen sinyal, yerel bir osilatörle karıştırılarak sabit bir ara frekansa indirilir. Böylece filtreleme ve kuvvetlendirme tek bir frekansta, çok daha kolay ve seçici biçimde yapılır."
+  },
+  {
+    "id": "ch03-s5",
+    "chapter": 3,
+    "title": "FDM: Kabloyu Paylaşmak",
+    "text": "Tek bir bakır çift, binlerce hertzlik bir frekans aralığını taşıyabilir. Öyleyse neden her konuşma için ayrı bir tel döşeyelim? Frekans bölmeli çoklama, kısaca FDM, tam bunu yapar: Her ses kanalını farklı bir taşıyıcıya bindirir, yan yana dizerek aynı kablodan aynı anda gönderir. Aralarında kanalların birbirine karışmasını önleyen küçük koruma boşlukları bırakılır. Analog telefon şebekesinde on iki konuşma kanalı bir grup oluşturur; gruplar üst gruplara, üst gruplar ana gruplara dönüşür. Radyo ve televizyon yayıncılığı da aynı ilkeyle çalışır. FDM'in zaman eksenindeki kardeşi ise TDM, yani zaman bölmeli çoklama olacak; dijital çağın kapısını birazdan o açacak."
+  },
+  {
+    "id": "ch04-s1",
+    "chapter": 4,
+    "title": "Örnekleme & Nyquist",
+    "text": "Analog bir dalga zamanda kesintisizdir; peki onu bitlere nasıl indirgeriz? İlk adım örnekleme: Sinyalin değerini eşit aralıklarla, belirli anlarda okumak. Nyquist-Shannon örnekleme teoremi der ki, en yüksek frekansı f_m olan bir sinyali kayıpsız temsil etmek için saniyede en az iki f_m kez örneklemelisiniz. Daha seyrek örnek alırsanız, yüksek frekanslı bileşenler düşük frekanslı sahte bir hayalete dönüşür: buna aliasing, yani katlanma denir. Sesin en yüksek frekansı üç bin dört yüz hertz olduğuna göre, saniyede sekiz bin örnek yeterlidir. Pratikte örneklemeden önce bir analog alçak geçiren filtre kullanılır; böylece bant dışındaki istenmeyen yüksek frekanslar bu hayalete dönüşemeden temizlenir."
+  },
+  {
+    "id": "ch04-s2",
+    "chapter": 4,
+    "title": "Kuantizasyon: Basamakların Bedeli",
+    "text": "Örnekleme zamanı dijitalleştirdi; sıra genlikte. Her örneği sonlu sayıda basamağa yuvarlarız. B bitlik bir kuantizör iki üzeri B farklı seviye tanır. Gerçek değerle en yakın basamak arasındaki fark, kuantizasyon gürültüsü olarak karşımıza çıkar. Tam ölçekli bir sinüs için sinyal-kuantizasyon gürültü oranı yaklaşık altı nokta sıfır iki çarpı B artı bir nokta yetmiş altı desibeldir. Yani her ek bit, bize yaklaşık altı desibel daha fazla dinamik aralık kazandırır. Sekiz bitlik bir ses, elli desibele yakın bir oran sunar; on altı bitlik bir kayıt ise doksan sekiz desibele yaklaşır. Ne kadar çok bit, o kadar az gürültü, ama o kadar çok veri demektir."
+  },
+  {
+    "id": "ch04-s3",
+    "chapter": 4,
+    "title": "PCM & Companding",
+    "text": "Örnekleme, kuantizasyon ve ikili kodlama bir araya geldiğinde artık gerçek bir dijital sinyalimiz var: darbe kod modülasyonu, kısaca PCM. Telefon şebekesinde her örnek sekiz bin hertzde alınır ve sekiz bitlik bir koda yazılır; bu da kanal başına saniyede altmış dört kilobit eder. Ama bir sorun vardır: İnsan kulağı sessiz seslere karşı çok hassas, yüksek seslere karşı ise duyarsızdır. Düz kuantizasyon, küçük sesleri kaba basamaklarla bozar. Çözüm sıkıştırma-genişletme, yani companding'dir. Avrupa'da A-law, Kuzey Amerika'da mü-law eğrisi, küçük genliklere daha çok basamak ayırır; böylece sekiz bitlik bir kod, on iki, on üç bitlik bir dinamik aralığı andırır."
+  },
+  {
+    "id": "ch04-s4",
+    "chapter": 4,
+    "title": "T1, TDM & Dijital Omurga",
+    "text": "Altmış dört kilobitlik bu kanalları bir kabloda birleştirmenin yolu zaman bölmeli çoklamadır. Her kanal kısa bir zaman diliminde konuşur, sonra sıra bir sonrakine geçer. Kuzey Amerika'da T1 sistemi, yirmi dört ses kanalını saniyede sekiz bin çerçevede, yani yüz yirmi beş mikrosaniyede bir birleştirir. Her çerçevede yüz doksan iki veri biti ve bir çerçeveleme biti vardır; toplam hız saniyede bin beş yüz kırk dört megabittir. Avrupa ve Türkiye'de kullanılan E1 ise otuz iki zaman dilimiyle saniyede iki nokta sıfır kırk sekiz megabit taşır. Bu sistemler PDH'dan SDH ve SONET'e, ardından optik taşıyıcılara uzanarak telefon şebekesinin tamamen dijital omurgasını kurdu. Dijital çağ artık gerçekten başlamıştı."
+  },
+  {
+    "id": "ch05-s1",
+    "chapter": 5,
+    "title": "Entropi: Sürprizin Ölçüsü",
+    "text": "Bir mesajın ne kadar bilgi taşıdığını nasıl ölçeriz? Claude Shannon, 1948'de şaşırtıcı bir cevap verdi: Bilgi, belirsizliğin azalmasıdır. Çok beklenmedik bir olay gerçekleştiğinde çok bilgi öğreniriz; neredeyse kesin bir olay bize neredeyse hiçbir şey söylemez. Bu yüzden bir olayın sürprizi, olasılığının eksi iki tabanında logaritmasıyla ölçülür. Bir kaynağın bütün olası mesajları üzerinden ortalama sürpriz ise entropidir. Adil bir madeni paranın entropisi tam bir bit'tir; hileli bir para daha az belirsizlik taşır. Entropi, kaynağımızı kayıpsız sıkıştırırken sembol başına ortalama en az kaç bit kullanmamız gerektiğini söyler."
+  },
+  {
+    "id": "ch05-s2",
+    "chapter": 5,
+    "title": "Kaynak Kodlama: Daha Az Bitle Anlatmak",
+    "text": "Entropi bir alt sınırdır; peki bu sınıra nasıl yaklaşırız? Sık kullanılan sembollere kısa kodlar, seyrek kullanılanlara uzun kodlar vererek. Yeter ki hiçbir kod diğerinin başlangıcı olmasın; böylece alıcı bit akışını soldan sağa okurken nerede duracağını kestirebilsin. Huffman algoritması, en düşük olasılıklı iki sembolü birleştirerek bir ağaç kurar ve ortalama kod uzunluğunu entropiye çok yaklaştırır. Mors kodunda sık harflerin kısa tutulması da aynı sezgiydi; ancak Huffman'da önek koşulu sayesinde ayırıcı boşluklara gerek kalmaz. Sıkıştırma yalnızca kayıpsız değildir: Ses ve videoda insan algısının fark edemediği ayrıntıları atarak çok daha yüksek oranlar elde ederiz."
+  },
+  {
+    "id": "ch05-s3",
+    "chapter": 5,
+    "title": "Shannon-Hartley: Hızın Yasası",
+    "text": "Şimdi bu kitabın belki de en önemli denklemi. Gürültülü bir kanalda, hatasız olarak saniyede en fazla ne kadar bilgi gönderebiliriz? Shannon-Hartley teoremi der ki kapasite, bant genişliği ile bir artı sinyal-gürültü oranının iki tabanında logaritmasının çarpımıdır. Dikkat edin: Gürültü arttıkça kapasite logaritmik olarak, yani giderek artan maliyetle büyür. SNR'yi iki katına çıkarmak yüksek oranlarda yalnızca bir bit/s/Hz civarı kazandırır. Bant genişliği ise doğrudan çarpan gibi görünür; ancak sinyal gücü sabitken bandı sonsuza götürürseniz gürültü de büyür ve kapasite bir tavana yaklaşır. Bu tavanın bedeli, bit başına enerjinin gürültüye oranının doğal logaritmasının sıfır virgül altmış dokuz, yani eksi bir nokta elli dokuz desibelin üzerinde olmasıdır. Bunun altında hatasız iletişim fiziksel olarak imkânsızdır."
+  },
+  {
+    "id": "ch05-s4",
+    "chapter": 5,
+    "title": "Hata Düzeltme: Gürültüye Karşı Zafer",
+    "text": "Shannon yalnızca bir sınır çizmedi; o sınıra ulaşmanın yolunu da gösterdi: uygun kodlama ve yeterince uzun bloklar. En basit fikir tekrardır: Her biti üç kez gönderin, çoğunluk oyu bir hatayı düzeltir; ama hız üçte bire düşer. Hamming, 1950'de dört veri bitine üç denetim biti ekleyerek tek hataları düzelten zarif bir kod kurdu. Sonra konvolüsyon kodları, Viterbi çözücü, 1993'te Turbo kodlar, LDPC ve Arıkan'ın Polar kodları geldi. Bugün 5G'nin kontrol kanallarında Polar, veri kanallarında LDPC kullanılıyor. Modern kodlar, uzun bloklarda Shannon sınırına bir desibelin altında yaklaşarak gürültünün içinden hatasız veri çıkarır."
+  },
+  {
+    "id": "ch06-s1",
+    "chapter": 6,
+    "title": "I/Q ve Temel Modülasyonlar",
+    "text": "Bir taşıyıcı dalgaya yazabileceğiniz üç şey vardır: genliği, frekansı ve fazı. Bu üçlü, I/Q düzleminde tek bir bakışla birleşir. Aynı frekansta iki dik taşıyıcı, kosinüs ve sinüs, bir koordinat sistemi kurar. Herhangi bir sinyal bu iki eksenin katsayılarıyla, yani I ve Q bileşenleriyle temsil edilir; genlik vektörün uzunluğu, faz ise açısıdır. Genliği değiştirmek ASK, frekansı kaydırmak FSK, fazı seçmek PSK'dır. BPSK'da iki zıt nokta vardır ve her sembol bir bit taşır; QPSK'da dört nokta, sembol başına iki bit demektir. Sembol süresi kısaldıkça saniyede daha çok sembol, dolayısıyla daha yüksek bit hızı elde ederiz."
+  },
+  {
+    "id": "ch06-s2",
+    "chapter": 6,
+    "title": "QAM: Genlik ve Fazın Dansı",
+    "text": "Peki neden her seferinde yalnızca bir parametreyi değiştirelim? Karesel genlik modülasyonu, yani QAM, genliği ve fazı birlikte kullanarak I/Q düzlemine bir ızgara yerleştirir. On altı noktalı 16-QAM sembol başına dört bit, 64-QAM altı bit, 256-QAM sekiz bit, 1024-QAM on bit, 4096-QAM ise on iki bit taşır. Ama bu yoğunluk bedavadır değildir: Noktalar birbirine yaklaştıkça aynı gürültü bulutu karar sınırlarını aşmaya başlar. Bu yüzden yüksek kademeli QAM, çok daha yüksek sinyal-gürültü oranı ister. Gray eşlemesiyle komşu noktalar arasında yalnızca bir bit farklılaştırılır; böylece sembol hatası çoğu zaman tek bit hatasına dönüşür. Ölçülen bozulma ise EVM, yani hata vektörü büyüklüğüyle ifade edilir."
+  },
+  {
+    "id": "ch06-s3",
+    "chapter": 6,
+    "title": "Pulse Shaping, Göz Diyagramı ve BER",
+    "text": "Sembolleri art arda dizdiğimizde her darbe, komşularının üzerine taşar. Eğer darbeleri öyle şekillendirirsek ki her örnekleme anında diğer bütün darbeler tam sıfır olsun, komşu sembol karışması olmadan alıcı karar verebilir. Buna Nyquist darbesi denir; yükseltilmiş kosinüs filtresi ve kök-yükseltilmiş kosinüs eşleşen filtre çifti bunu pratikte gerçekleştirir. Osiloskopta sembolleri üst üste bindirdiğimizde açılan göz diyagramı, gürültü ve bozulmanın ne kadar yer kaldığını gösterir. Kanalda yansımalar birden çok kopya üretiyorsa alıcı bir eşitleyiciyle bu bozulmayı tersine çevirir. Bit hata oranı eğrileri ise farklı modülasyonların belirli bir SNR'de ne kadar hata yaptığını gösterir."
+  },
+  {
+    "id": "ch06-s4",
+    "chapter": 6,
+    "title": "OFDM: Binlerce Küçük Taşıyıcı",
+    "text": "Geniş bantlı bir kablosuz kanal, frekansa göre farklı davranır: Bazı bölgelerde sinyal güçlü, bazı bölgelerde sönümlenmiş, bazı bölgelerde ise girişim altındadır. Tek bir geniş taşıyıcı kullanırsanız bütün bilgi bu zorlu araziden geçmek zorunda kalır. Dikgen frekans bölmeli çoklama, kısaca OFDM, bandı binlerce dar ve birbirine dik alt taşıyıcıya böler. Her alt taşıyıcı kendi küçük, düz kanalını görür ve taşıdığı bit sayısı kanal kalitesine göre ayarlanabilir. Verici, paralel sembolleri ters hızlı Fourier dönüşümüyle tek bir zaman işaretine çevirir; alıcı ileri FFT ile tekrar alt taşıyıcılara ayırır. Sembolün başına eklenen döngüsel önek, çok yollu gecikmelerin yarattığı kuyrukları emerek basit bir eşitleyiciye izin verir."
+  },
+  {
+    "id": "ch06-s5",
+    "chapter": 6,
+    "title": "Spread Spectrum & CDMA",
+    "text": "Peki ya sinyalimizi gürültünün altına gizleyerek veya bir saldırganın bozamayacağı biçimde yayarak göndermek istersek? Doğrudan dizili yayılı spektrumda her veri biti, çok daha hızlı bir çip dizisiyle çarpılır. Sinyal geniş bir banda yayılır, güç yoğunluğu düşer; alıcı aynı çip dizisiyle korelasyona soktuğunda enerjiyi yeniden dar bir tepe halinde toplar. Kazanılan bu işleme kazancı, girişime ve dinlemeye karşı direnç sağlar. Atlamalı spektrumda ise taşıyıcı, önceden belirlenmiş bir desenle farklı frekanslara atlar. Kod bölmeli çoklama, kısaca CDMA, dik kodlarla birden çok kullanıcının aynı bandı aynı anda paylaşmasına izin verir; üçüncü nesil UMTS bu ilkeye dayanır. Bugün GPS, Bluetooth, LoRa ve UWB gibi sistemlerde de yayılı spektrum fikirlerini görürüz."
+  },
+  {
+    "id": "ch06-s6",
+    "chapter": 6,
+    "title": "MIMO ve Hüzmeleme: Mekânı Da Kullanmak",
+    "text": "Şimdiye kadar kaynaklarımız zaman, frekans ve koddu. Bir kaynağımız daha var: mekân. Çok yollu zengin bir ortamda sinyal alıcıya farklı yollardan, farklı gecikmelerle ulaşır. Çoklu antenler, kısaca MIMO, bu dağınıklığı bir lanet olmaktan çıkarıp avantaja çevirir. Birden çok verici ve alıcı antenle aynı frekans ve zamanda paralel veri akışları gönderilebilir; kapasite, anten sayısıyla yaklaşık doğrusal büyür. Diğer bir kullanım ise çeşitlemedir: Aynı veri farklı yollardan gönderilerek sönümlenmeye karşı güvenilirlik artırılır. Hüzmelemede ise anten dizisindeki her elemanın sinyali bilinçli olarak faz kaydırılır; dalgalar hedef yönde yapıcı, diğer yönlerde yıkıcı girişim yapar. Devasa MIMO, onlarca hüzmele aynı anda birden çok kullanıcıya hizmet verir. Bedeli ise kanal kestirme, pilotlar ve donanım karmaşıklığıdır."
+  },
+  {
+    "id": "ch07-s1",
+    "chapter": 7,
+    "title": "Çift Burgu: Gürültüyü Kandırmak",
+    "text": "Bakır, mükemmel bir iletken olsa da çevresindeki elektrik gürültüsünü de aynı hevesle toplar. Çözümün ilk parçası diferansiyel sinyaldir: Bilgiyi tek telin toprağa göre geriliminde değil, iki tel arasındaki farkta taşırız. Gürültü her iki tele de hemen hemen aynı biçimde bindiği için alıcı iki gerilimi birbirinden çıkardığında gürültü büyük ölçüde silinir. İkinci parça ise telleri düzenli aralıklarla birbirine burgulamaktır; böylece manyetik gürültü her iki tele eşit ve zıt yönlerde etki eder. Ethernet kablolarında dört adet yüz ohm'luk çift bulunur. Kategoriler, bu çiftlerin ne kadar yüksek frekansa kadar bozulmadan taşıyabildiğini tanımlar: Cat 5e yüz megahertz, Cat 6 iki yüz elli, Cat 6A beş yüz, Cat 8 ise iki bin megahertz."
+  },
+  {
+    "id": "ch07-s2",
+    "chapter": 7,
+    "title": "Ethernet PHY Evrimi: 10M'den 10G'ye",
+    "text": "Ethernet'in büyüleyici tarafı, aynı sekiz telli kabloyu her nesilde daha zeki bir analog haberleşme problemi olarak yeniden keşfetmesidir. İlk 10 megabitlik Ethernet iki çift kullanırken, 100 megabitlik sürüm dört-beş kodlaması ve MLT-3 ile iki çiftte yüz yirmi beş megabod hızına ulaştı. Gigabit Ethernet ise dört çiftin tamamını iki yönlü kullanır: Her çiftte saniyede yüz yirmi beş milyon sembol ve beş seviyeli PAM-5 ile sembol başına iki bit taşınır; dört çarpı iki yüz elli megabit, tam bir gigabit eder. Bunun bedeli yankı ve çapraz karışma iptalidir. On Gigabit Ethernet'te ise her çift saniyede sekiz yüz milyon sembol ve on altı seviyeli PAM-16 taşır; güçlü LDPC kodlaması, eğitim dizileri ve DSL benzeri başlık ve eşitleyicilerle çift başına saniyede iki nokta beş milyar bit bilgi aktarılır. Artık Ethernet kablosu, bir radyo kanalı kadar karmaşık bir analog bağlantıdır."
+  },
+  {
+    "id": "ch07-s3",
+    "chapter": 7,
+    "title": "DSL & DOCSIS: Mevcut Kabloyu Zorlamak",
+    "text": "Evlere kadar gelen bakır telefon hattı ve televizyon koaksiyeli, çoğu yerde fiberden önce vardı. Mühendisler bu kablolardan daha fazlasını çıkarmayı öğrendi. DSL, telefon hattının yüksek frekans bandını, birbirine dik binlerce küçük alt taşıyıcıya böler; her alt taşıyıcı bir QAM tonu taşır. Hat boyunca yüksek frekanslar daha çok zayıfladığı için her tonun SNR'ı farklıdır; verici her tona o tonun kaldırabileceği kadar bit yükler. Kısa hatlarda G.fast yüz megahertzin üzerine çıkıp gigabitlere yaklaşır. Kablo internet tarafında ise DOCSIS, koaksiyel ağı paylaşımlı bir geniş bant kanal olarak kullanır: Merkezden gelen OFDM kanalı, 4096-QAM'e kadar yoğun düzenler ve OFDMA ile yukarı yönde çoklu erişim. Bakır, doğru modülasyonla sandığınızdan çok daha uzun yaşar."
+  },
+  {
+    "id": "ch07-s4",
+    "chapter": 7,
+    "title": "Koaksiyel, PoE ve Saha",
+    "text": "Koaksiyel kablonun gücü geometrisindedir: Merkezdeki iletkenin çevresini saran dielektrik ve onu kuşatan örgülü dış iletken, elektromanyetik alanı içeride hapseder. Hem yayılan gürültüyü hem de dışarıdan gelen girişimi büyük ölçüde engeller. Yirmi birinci yüzyılın pratik dehası ise PoE'dir: Ethernet kablosundaki dört çiftin üzerinden, veriyle aynı anda doğru akım gücü de gönderilir. Trafolar veri sinyalini geçirirken DC gücü ayırır; böylece tek bir kablo hem gigabit veri hem de onlarca watt güç taşır. Yine de bakır, güçlü elektromanyetik girişime açıktır; ekranlama, ortak mod bobinleri, ferritler ve doğru topraklama, veri merkezlerinden fabrikalara kadar her yerde gürültüyü dizginlemek için kullanılır."
+  },
+  {
+    "id": "ch08-s1",
+    "chapter": 8,
+    "title": "Işığı Hapseden Cam: TIR & NA",
+    "text": "Fiber optik, aslında son derece basit bir fizik hilesine dayanır: Tam iç yansıma. Cam bir çekirdeği, ondan biraz daha düşük kırılma indisine sahip bir kılıf tabakasıyla sararsak, çekirdek içinde ilerleyen ışık kılıf sınırına geldiğinde kırılmadan tamamen geri yansır. Işık, kırılma indisi yüksek ortamdan düşük olana geçerken gelme açısı kritik açıyı aştığında bu gerçekleşir. Fiberin ışığı kabul edebileceği açı konisi ise sayısal açıklık, yani kısaca NA ile tanımlanır; kırılma indislerinin karelerinin farkının kareköküne eşittir. Işık camın içinde boşluktakinden yaklaşık üçte iki hızla, yani saniyede iki yüz bin kilometreyle ilerler. Bu, kilometre başına yalnızca beş mikrosaniyelik bir gecikme demektir."
+  },
+  {
+    "id": "ch08-s2",
+    "chapter": 8,
+    "title": "Tek Mod, Çok Mod ve Dispersiyon",
+    "text": "Fiberin iki temel ailesi vardır. Çok modlu fiberin elli mikronluk geniş çekirdeğinde ışık farklı açılarda ilerleyen birçok mod halinde yayılır; bu modlar farklı yollar katettiği için varış zamanları kayar ve darbe genişler. Kademeli kırılma indisi bu modal dispersiyonu azaltır. Çok modlu fiber, kısa mesafelerde ve veri merkezlerinde sekiz yüz elli nanometreli ucuz lazerlerle kullanılır. Tek modlu fiberin çekirdeği ise yalnızca dokuz mikron kadardır ve tek bir yol sunar; on üç yüz on ve bin beş yüz elli nanometre pencerelerinde onlarca kilometre boyunca taşır. Yine de kromatik dispersiyon ve kutuplama modu dispersiyonu darbeyi genişletir. Camın zayıflaması bin beş yüz elli nanometrede kilometrede yalnızca sıfır virgül iki desibeldir; yani ışık yüz kilometre sonra gücünün yaklaşık yüzde birine iner."
+  },
+  {
+    "id": "ch08-s3",
+    "chapter": 8,
+    "title": "Lazer, Dedektör ve Coherent Işık",
+    "text": "Basit bir fiber bağlantıda bitler lazeri açıp kapatarak ışık darbelerine dönüştürülür. Çıkışta bir fotodiyot, PIN ya da çığlı APD, fotonları elektrik akımına çevirir; bir transempedans kuvvetlendirici ve karar devresi yeniden bitleri üretir. Buna doğrudan algılama denir. Yüksek hızlarda ise ışığın yalnızca varlığını değil, genliğini, fazını ve polarizasyonunu da kullanırız. Eşevreli optik sistemde verici, iki polarizasyonda QAM sembolleri gönderir. Alıcı, yerel bir lazer osilatörüyle sinyali 90 derece karıştırıcıda girişime sokar, dengeli fotodiyotlarla I ve Q bileşenlerini ölçer ve yüksek hızlı sayısal sinyal işlemcisiyle taşıyıcının fazını, polarizasyon karışmasını ve dispersiyonu yazılımla geri çevirir. Işığın içinde bir yazılım radyosu çalışır."
+  },
+  {
+    "id": "ch08-s4",
+    "chapter": 8,
+    "title": "EDFA & WDM: Tek Lifte Yüzlerce Nehir",
+    "text": "Bir fiberde ışık zayıflar; onu her seferinde elektriğe çevirip yeniden güçlendirmek pahalıdır. Erbiyum katkılı fiber yükselteç, yani EDFA, bu sorunu optik dünyada çözer. Erbiyum iyonlarıyla katkılanmış kısa bir fiber parçası, dokuz yüz seksen veya bin dört yüz seksen nanometreli pompa lazerleriyle uyarılır; içeri giren bin beş yüz otuz ile bin beş yüz altmış beş nanometre arasındaki bütün sinyalleri elektrik dönüşümü olmadan güçlendirir. Bu geniş bant, dalga boyu bölmeli çoklamaya kapı açar: Aynı fibere farklı dalga boylarında seksen, yüz, hatta daha fazla bağımsız kanal bindirilir. Her kanal dört yüz gigabit taşırsa tek bir fiber çifti saniyede otuz terabitin üzerine çıkar. Yeniden yapılandırılabilir optik ekle-çıkar çoğullayıcılar, her dalga boyunu yol üzerinde ayrı ayrı yönlendirmemize izin verir."
+  },
+  {
+    "id": "ch08-s5",
+    "chapter": 8,
+    "title": "PON & Denizaltı: Dünyayı Saran Cam",
+    "text": "Fiber artık yalnızca omurgada değil, evlerimizin kapısında. Pasif optik ağlarda, merkezdeki optik hat terminali, güç gerektirmeyen pasif bölücülerle fiberi otuz iki ya da altmış dört aboneye paylaştırır. Aşağı yönde veriler tek bir dalga boyunda, tüm abonelere zaman bölmeli olarak yayınlanır; yukarı yönde aboneler kendi zaman dilimlerinde sırayla gönderir. GPON saniyede iki buçuk gigabit, XGS-PON ise on gigabit simetrik hız sunar. Kıtalar arasında ise denizaltı fiber kabloları yatar: Her yetmiş seksen kilometrede bir optik yükselteçlerle güçlendirilen kablolar, okyanus tabanında on binlerce kilometre uzanır ve uluslararası veri trafiğinin neredeyse tamamını taşır. Bir çapa darbesi ya da denizaltı heyelanı bir kabloyu kesebilir; bu yüzden ağlar yedekli rotalarla tasarlanır. Cam, bugün gezegenin sinir sistemidir."
+  },
+  {
+    "id": "ch09-s1",
+    "chapter": 9,
+    "title": "Devre mi, Paket mi?",
+    "text": "Klasik telefon şebekesinde bir konuşma başladığında, iki taraf arasında uçtan uca özel bir elektriksel yol ayrılır. Devre anahtarlama budur: Yol boyunca bütün hatlar sizin için ayrılmıştır. Konuşma bittiğinde ise bu kaynak boşa gider. Oysa bilgisayar verileri çoğunlukla kesintili ve patlamalıdır: Bir anda yoğun bir istek, sonra uzun bir sessizlik. Paket anahtarlama, veriyi küçük parçalara böler; her parçaya hedef adresi yazılır ve paketler yolları paylaşarak ihtiyaç oldukça ilerler. Aynı hat, farklı kullanıcıların paketlerini sırayla taşıdığı için çok daha verimlidir. Ödenecek bedel ise kuyruklardaki gecikme ve değişken gecikme, yani jitter ile nadiren yaşanan paket kaybıdır. 1969'da ARPANET'e gönderilen ilk mesajda yalnızca iki harf iletilebildi; ama ağın kaderi değişti."
+  },
+  {
+    "id": "ch09-s2",
+    "chapter": 9,
+    "title": "Katmanlar & Encapsulation",
+    "text": "Bir ağı yönetmenin sırrı, onu katmanlara ayırmaktır. OSI modeli yedi katman tanımlar: fiziksel, veri bağlantısı, ağ, taşıma, oturum, sunum ve uygulama. İnternet ise pratikte beş katmanlı TCP/IP yığınını kullanır. Her katman, üstteki katmandan gelen veriye kendi başlığını ekler. Uygulama verisi önce taşıma katmanında TCP parçasına, orada port numaralarıyla hedeflenir. Ağ katmanında IP paketine dönüşür; kaynak ve hedef IP adresleri eklenir. Veri bağlantısında Ethernet çerçevesine sarılır; MAC adresleri ve hata denetimi eklenir. En altta ise her şey bitlere, elektriksel ya da optik işaretlere dönüşür. Alıcıda bu işlem tersine, dıştaki zarflar sırayla açılarak ilerler. Her katman yalnızca karşı taraftaki aynı katmanla konuşur gibi davranır; bu soyutlama, internetin farklı teknolojiler üzerinde büyümesini sağladı."
+  },
+  {
+    "id": "ch09-s3",
+    "chapter": 9,
+    "title": "Ethernet Frame, MAC & Switch",
+    "text": "Bir yerel ağda verinin taşındığı asıl zarf Ethernet çerçevesidir. Çerçeve, alıcı ve gönderici MAC adresleriyle başlar; her ağ arayüzünün kırk sekiz bitlik benzersiz bir adresi vardır. Ardından verinin türünü söyleyen iki baytlık EtherType, 46 ile 1500 bayt arasında değişen yük ve sonda hata denetimi için dört baytlık CRC-32 alanı gelir. CRC, bozulmayı yüksek olasılıkla yakalar ama düzeltmez; bozuk çerçeve sessizce atılır. Anahtar, yani switch, gelen çerçevenin kaynak MAC adresine bakarak hangi cihazın hangi portta olduğunu öğrenir ve çerçeveyi yalnızca hedefe giden porta iletir. Böylece her cihaz kendi özel bağlantısına sahip olur; çarpışmalar ortadan kalkar ve tam çift yönlü iletişim başlar."
+  },
+  {
+    "id": "ch09-s4",
+    "chapter": 9,
+    "title": "IP, ARP, DNS ve Yönlendirme",
+    "text": "Ethernet çerçevesi yalnızca yerel ağda anlamlıdır; ağlar arası yolculuk IP ile başlar. IPv4 adresleri otuz iki, IPv6 adresleri yüz yirmi sekiz bit uzunluğundadır. Her yönlendirici paketi bir sonraki hop'a iletirken çerçeveyi yeniden yazar; kaynak ve hedef IP adresleri ise uçtan uca değişmeden kalır. Aynı yerel ağdaki bir cihazın MAC adresini öğrenmek için ARP, hedefe bir yayın sorusu sorar. İnsanların kullandığı alan adlarını IP adresine çevirmek için DNS devreye girer. Yönlendiriciler kendi içinde OSPF gibi protokollerle en kısa yolları hesaplar; farklı otonom sistemler arasında ise BGP, yalnızca mesafeye değil, ticari politikalara ve anlaşmalara da bakarak rota seçer. İnternet'in haritası, teknik olduğu kadar ekonomik bir anlaşmalar ağıdır."
+  },
+  {
+    "id": "ch09-s5",
+    "chapter": 9,
+    "title": "TCP, QUIC, TLS: Güvenilirlik ve Güven",
+    "text": "IP paketleri elinden geleni yapar; sırayı, kaybı ya da gecikmeyi garanti etmez. Güvenilir akışı TCP kurar. Üç yönlü el sıkışma ile bağlantı açılır: SYN, SYN-ACK ve ACK. Her bayt numaralanır, alıcı ACK ile neyi aldığını bildirir; kaybolan bir segment zaman aşımıyla yeniden gönderilir. Kayan pencere alıcının ne kadar veri kaldırabileceğini, tıkanıklık penceresi ise ağın ne kadarını kaldırabileceğini yönetir. TLS 1.3 bu akışın üzerine şifreleme, bütünlük ve kimlik doğrulama ekler; sertifika zinciri sunucunun kimliğini kanıtlar. Yeni nesil QUIC ise UDP üzerinde çalışır, bağlantı kurulumunu ve şifrelemeyi birleştirir, birden çok akışı birbirinden bağımsız taşır. Bir paket kaybolduğunda diğer akışlar beklemez. HTTP/3 işte bu QUIC üzerinde çalışır."
+  },
+  {
+    "id": "ch09-s6",
+    "chapter": 9,
+    "title": "İnternet'in Omurgası & Veri Merkezi",
+    "text": "Bu protokollerin üzerinde dev bir altyapı yükselir. Evimizden çıkan trafik erişim sağlayıcımızın ağına, oradan internet servis sağlayıcısına ve bölgesel omurgaya ulaşır. Farklı ağlar, internet değişim noktalarında birbirine bağlanır; birbirleriyle doğrudan eşleşerek (peering) veya transit anlaşmalarıyla trafik değiş tokuş ederler. İçerik dağıtım ağları, popüler verileri kullanıcıya daha yakın önbellek düğümlerine kopyalar. İçerik sağlayıcılarının veri merkezlerinde ise sunucular yaprak-omurga mimarisiyle (leaf-spine, Clos) birbirine bağlanır; doğu-batı trafiği 400 ve 800 gigabitlik optik bağlantılarla taşınır. Yazılım tanımlı ağlar, kontrol düzlemini merkezileştirerek trafiği programlanabilir hale getirir. Bulut, aslında dev ölçekli bir ağ mühendisliği başarısıdır."
+  },
+  {
+    "id": "ch10-s1",
+    "chapter": 10,
+    "title": "Paylaşılan Hava: CSMA/CA",
+    "text": "Kablosuzda herkes aynı havayı paylaşır ve bir cihaz kendi yayınını dinlerken diğerlerinin sinyalini duyamaz. Bu yüzden çarpışmayı fark edip durdurmak yerine, baştan önlemek gerekir: taşıyıcı dinleme ve çarpışmadan kaçınma, kısaca CSMA/CA. Bir cihaz göndermek istediğinde önce ortamın boş olmasını bekler, birkaç rastgele geri çekilme dilimi sayar ve sonra gönderir. Alıcı paketi doğru alırsa hemen bir ACK onayı yollar. İki cihaz aynı anda saymayı bitirirse çarpışma olur ve geri çekilme penceresi büyütülerek yeniden denenir. Gizli terminal problemi ise ayrı bir derttir: Birbirini duymayan iki istasyon, aradaki erişim noktasına aynı anda gönderebilir. RTS ve CTS çerçeveleri, gönderimden önce ortamı sanal olarak rezerve ederek bu sorunu hafifletir."
+  },
+  {
+    "id": "ch10-s2",
+    "chapter": 10,
+    "title": "Wi-Fi: 802.11b'den Wi-Fi 7'ye",
+    "text": "Wi-Fi, lisanssız bantlarda çalışan ve herkesin kullanabildiği bir başarı hikâyesidir. 1999'daki 802.11b, 2,4 gigahertzte on bir megabit sunuyordu. Ardından 5 gigahertzte OFDM kullanan 802.11a ve 2,4 gigahertzte 802.11g geldi. Wi-Fi 4, yani 802.11n, MIMO ve kırk megahertz kanallarla hızı altı yüz megabite çıkardı. Wi-Fi 5, 256-QAM, seksen megahertz kanallar ve aşağı yönde çok kullanıcılı MIMO ile gigabitlere ulaştı. Wi-Fi 6, OFDMA ile kanalı küçük kaynak birimlerine bölerek çok sayıda cihaza aynı anda hizmet etti; 1024-QAM ve altı gigahertz bandıyla Wi-Fi 6E geldi. Wi-Fi 7 ise üç yüz yirmi megahertzlik kanallar, 4096-QAM, on altı akışa kadar MIMO ve en önemlisi 2,4, 5 ve 6 gigahertz bantlarını aynı anda kullanan çoklu bağlantı işlemiyle teorik olarak kırk altı gigabite uzanır."
+  },
+  {
+    "id": "ch10-s3",
+    "chapter": 10,
+    "title": "Hücresel Evrim: 1G'den 4G'ye",
+    "text": "Hücresel sistemlerin temel fikri, geniş bir alanı, aynı frekansları yeniden kullanabildiğimiz küçük hücrelere bölmektir. Birinci nesil analog sistemler, her kullanıcıya ayrı bir frekans kanalı veren FDMA kullanıyordu. İkinci nesil GSM, dijital sesi zaman dilimlerine bölen TDMA ve frekans atlamalı FDMA ile geldi; SIM kart, SMS ve şifreleme hayatımıza girdi. GPRS ve EDGE ile paket veri eklendi. Üçüncü nesil UMTS, geniş bant CDMA kullanarak veri hızlarını megabitlere taşıdı; HSPA ile daha da hızlandı. Dördüncü nesil LTE ise aşağı yönde OFDMA, yukarı yönde SC-FDMA, MIMO ve tamamen IP tabanlı bir çekirdek ağ getirdi. Artık ses de VoLTE ile veri paketleri üzerinden taşınıyordu; hızlar yüz megabitlerden gigabitlere yaklaştı."
+  },
+  {
+    "id": "ch10-s4",
+    "chapter": 10,
+    "title": "5G NR: mmWave, Massive MIMO, Dilimler",
+    "text": "Beşinci nesil, tek bir hız hedefi değil, üç farklı kullanım senaryosunu birlikte hedefler: artırılmış mobil geniş bant, düşük gecikmeli ve yüksek güvenilirli iletişim ve kilometrekarede milyonlarca cihazı bağlayan devasa makine tipi iletişim. 5G NR, altı gigahertzin altındaki orta bantta yüz megahertzlik kanallarla yüksek kapsama, yirmi dört gigahertzin üzerindeki milimetre dalga bandında ise yüzlerce megahertzlik geniş kanallarla devasa kapasite sunar. Ama mmWave kolay kolay engelleri aşamaz; çözüm, altmış dört verici-alıcı kanallı devasa MIMO anten dizileriyle hüzmelemektir. Şebeke, kullanıcıyı ve hareketini izleyerek dar bir ışık huzmesi gibi sinyal gönderir. Esnek nümeroloji, alt taşıyıcı aralığını on beş kilohertzten yüz yirmi kilohertze kadar değiştirerek gecikme ve hareket hızına uyum sağlar. Ağ dilimleme ise aynı fiziksel altyapı üzerinde farklı ihtiyaçlara özel sanal ağlar kurar."
+  },
+  {
+    "id": "ch10-s5",
+    "chapter": 10,
+    "title": "Kısa Menzil, IoT ve Uydu",
+    "text": "Kablosuz dünyası yalnızca telefonlardan ibaret değildir. Kol saatinizden kulaklığınıza Bluetooth düşük enerjiyle on metreye kadar, akıllı ev sensörleri Zigbee ve Thread ile örgü ağı kurarak, kapı kartınız NFC ile santimetreler ötesine kadar bağlanır. LoRa ise chirp yayılı spektrum modülasyonuyla şehir ölçeğinde kilometrelerce uzağa, düşük hızda ama yıllarca pille çalışan düğümler bağlar. Gökyüzünde GPS uyduları konum belirlemek için zaman sinyalleri yayar. İletişim uydularında ise yörünge yüksekliği kaderi belirler: Otuz beş bin kilometre yükseklikteki sabit yörüngeli uydular geniş kapsama sunar ama tek yönlü yüz yirmi milisaniye gecikme yaratır. Alçak yörüngedeki binlerce uydudan oluşan takımyıldızlar, elli milisaniye civarı gecikmeyle geniş bant interneti gökyüzünden verebilir. Yeni standartlar, normal telefonların doğrudan uyduya bağlanmasını da mümkün kılmaya başlıyor."
+  },
+  {
+    "id": "ch10-s6",
+    "chapter": 10,
+    "title": "Spektrum: Görünmez Anayasa",
+    "text": "Bütün bu sistemlerin paylaştığı görünmez bir kaynak var: elektromanyetik spektrum. Spektrum tükenmez değildir; frekanslar birbirine karışmadan kullanılmak zorundadır. Bu yüzden ülkelerde düzenleyici kurumlar, Türkiye'de BTK, Amerika'da FCC, uluslararası düzeyde ise ITU, hangi bandın hangi hizmete, lisanslı mı yoksa lisanssız mı tahsis edileceğini belirler. Lisanslı bantlar açık artırmalarla operatörlere verilirken, 2,4 ve 6 gigahertz gibi lisanssız bantlarda kurallara uyan herkes kablosuz cihaz üretebilir. Girişim yönetimi, koruma bantları ve spektrum maskeleri bu düzenin polisidir. Kablosuz kapasiteyi artırmanın üç yolu vardır: daha verimli modülasyon ve kodlama, daha çok anten ve hüzme, daha küçük ve yoğun hücreler. Spektrum kıt olduğu için asıl yarış, onu bit başına en verimli kullanmaktır."
+  },
+  {
+    "id": "ch11-s1",
+    "chapter": 11,
+    "title": "Link Bütçesi: Bir Hattın Anatomisi",
+    "text": "Bir kablosuz bağlantının çalışıp çalışmayacağını ve ne kadar hızlı olacağını anlamanın yolu, gücü vericiden alıcıya bir muhasebe defteri gibi izlemektir. Vericinin otuz dBm çıkışına sekiz dBi anten kazancı ekleyin: EIRP otuz sekiz dBm. Sinyal üç buçuk gigahertzte beş yüz metre ilerlerken serbest uzay yol kaybı yaklaşık doksan yedi desibel olur; alınan güç eksi elli dokuz dBm'e düşer. Alıcıda yüz megahertzlik bant ve yedi desibel gürültü sayısıyla termal gürültü tabanı eksi seksen yedi dBm'dir. Aradaki fark, yani SNR, yirmi sekiz desibeldir. Shannon formülüne koyduğumuzda yaklaşık saniyede sıfır virgül dokuz gigabitlik bir kapasite sınırı görürüz. Gerçek sistemde bunun altında kalırız; çünkü kodlama, kontrol yükü, yağmur, bina ve gölgelenme payları vardır."
+  },
+  {
+    "id": "ch11-s2",
+    "chapter": 11,
+    "title": "Telemetri: Ağın Sinir Sistemi",
+    "text": "Büyük bir ağı ayakta tutan şey yalnızca iyi tasarım değil, sürekli ölçümdür. Telemetri, ağdaki cihazların durumunu, sayaçlarını, gecikmelerini ve hatalarını merkeze akıtan sinir sistemidir. Eski yöntem SNMP, cihazları dakikalarda bir yoklar; modern akış telemetrisi ise model tabanlı gNMI aboneliğiyle saniyenin altında, hatta yüz milisaniye aralıklarla veri akıtır. Akış kayıtları IPFIX veya NetFlow ile hangi trafiğin nereye gittiğini özetler; loglar olayları, dağıtık izler ise bir isteğin mikroservisler arasındaki yolculuğunu gösterir. Bu veriler zaman serisi veritabanlarına akar, panolar ve alarmlar besler. Yapay zekâ destekli otomasyon, anomaliyi fark edip trafiği yedek yola yönlendirebilir. Ölçemediğiniz şeyi yönetemezsiniz; ama telemetrinin kendisi de bant ve işlemci maliyeti demektir."
+  },
+  {
+    "id": "ch11-s3",
+    "chapter": 11,
+    "title": "Güven: TLS, PKI ve Kuantum Tehdidi",
+    "text": "İnternet'te veri göndermek, açık bir meydanda kartpostal okumak gibidir; her yönlendirici paketi görebilir. TLS 1.3, bu yolculuğu güvenli hale getirmek için istemci ve sunucunun bir el sıkışmayla geçici bir anahtar üretmesini sağlar. Sunucu, sertifika yetkililerinin imzaladığı bir sertifika zinciriyle kimliğini kanıtlar; el sıkışmadan sonra veri şifrelenir ve bütünlüğü kriptografik etiketle korunur. Bugünün güvenliği büyük ölçüde çarpanlara ayırma ve eliptik eğri ayrık logaritması gibi matematik problemlerinin zorluğuna dayanır. Ne var ki yeterince büyük bir kuantum bilgisayar, Shor algoritmasıyla bu problemleri çözebilir. \"Şimdi kaydet, sonra çöz\" saldırılarına karşı NIST, 2024'te kafes tabanlı ML-KEM ve ML-DSA ile özet tabanlı SLH-DSA standartlarını yayımladı. Geçiş, hibrit anahtar değişimiyle başladı bile."
+  },
+  {
+    "id": "ch11-s4",
+    "chapter": 11,
+    "title": "Standartlar, EMC ve Enerji",
+    "text": "Bütün bu parçaların birlikte çalışması tesadüf değil. IEEE 802.3 Ethernet'ten 802.11'e, 3GPP hücresel sistemlere, IETF internet protokollerine, ITU-T ve ITU-R ise telekom ve spektruma yön verir. Standartlar ortak dili kurar; sertifikasyon ve test kuruluşları uyumu denetler. Elektromanyetik uyumluluk ise cihazların hem başkalarını bozmamasını hem de bozulmaya dayanmasını sağlar: ekranlama, filtreleme, doğru topraklama ve spektrum maskeleri. Son muhasebe ise enerjidir. Bir biti taşımanın termodinamik bir bedeli vardır; optik bağlantılarda bit başına onlarca pikojoule, makro hücrelerde ise yüz binlerce kat fazlası harcanır. Veri merkezlerinde güç kullanım etkinliği, baz istasyonlarında uyku modları ve yenilenebilir enerji, mühendisliğin yeni performans ölçütleridir."
+  },
+  {
+    "id": "ch12-s1",
+    "chapter": 12,
+    "title": "Bugünün Ölçeği: 800G ve Coherent Işığın Çağı",
+    "text": "Bugün geldiğimiz noktayı tek bir sayıyla anlatmak gerekirse: sekiz yüz gigabit. IEEE 802.3df, 2024'te 800 gigabitlik Ethernet'i standartlaştırdı; 2026'nın sonunda onaylanan 802.3dj ise şerit başına iki yüz gigabit ile 800 gigabit ve 1,6 terabit Ethernet'in kapısını açtı. Bu hızların arkasında dört seviyeli PAM-4 modülasyonu, iki yüz gigabiti aşan SerDes devreleri, güçlü Reed-Solomon ileri hata düzeltmesi ve giderek yaygınlaşan eş-paketli optikler var. Uzun mesafede ise 400ZR ve ZR+ gibi takılabilir eşevreli modüller, çift polarizasyonlu QAM ve DSP ile tek dalga boyunda yüzlerce gigabiti taşıyor. C ve L bantlarında seksenin üzerinde dalga boyuyla tek bir fiber çifti onlarca terabit kapasiteye ulaşıyor. Veri merkezleri artık dev bir optik ağ olarak tasarlanıyor; çünkü yapay zekâ çağında hesaplama kadar, hesaplamanın çevresindeki veri hareketi de belirleyici."
+  },
+  {
+    "id": "ch12-s2",
+    "chapter": 12,
+    "title": "5G-Advanced & 6G: Hava Arayüzü Yeniden Düşünülürken",
+    "text": "Beşinci nesil henüz olgunlaşırken, 3GPP Release 18 ile 5G-Advanced dönemi başladı: Yapay zekâ destekli radyo yönetimi, düşük karmaşıklıklı RedCap cihazları, uydu bağlantısı ve enerji tasarrufu. Bir sonraki sıçrama ise 6G. ITU-R'in 2030 ve sonrası için çerçevesini çizdiği 6G'de aday teknolojiler arasında yüz ile üç yüz gigahertz arasındaki terahertz ve alt-terahertz bantlar, yansıtıcı akıllı yüzeyler, haberleşme ve algılamanın aynı dalgayla yapıldığı ortak algılama-iletişim, yapay zekâ ile uçtan uca tasarlanmış hava arayüzü ve yerel olmayan uydu-yüksek platform ağları var. Ama fizik acımasızdır: Terahertz dalgalar bir yaprak kadar kolay engellenir, enerji verimliliği ve maliyet ciddi sınavdır. 6G bir hız yarışından çok, fiziksel dünya ile dijital dünyayı, algılama, hesaplama ve iletişimi tek bir sistemde birleştirme arayışıdır."
+  },
+  {
+    "id": "ch12-s3",
+    "chapter": 12,
+    "title": "Kuantum: Bitin En Derin Sırrı",
+    "text": "Klasik bir bit ya sıfırdır ya bir. Kuantum biti, yani kübit ise sıfır ve birin karmaşık katsayılı üst üste binmesi olabilir; ölçtüğünüzde tek bir sonuca çöker. İki kübit dolanık hale getirildiğinde, tek tek ölçüm sonuçları rastgele görünse bile aralarında kusursuz korelasyonlar vardır. Kuantum anahtar dağıtımı, bu fikri güvenli anahtar üretmek için kullanır. BB84 protokolünde Alice, tek fotonları farklı kutuplama tabanlarında gönderir; Bob ölçer ve bazı tabanları açık kanaldan karşılaştırırlar. Bir dinleyici Eve fotonları ölçerse kuantum durumlarını bozar; bu da hata oranını yükseltir ve yakalanır. Ancak fotonlar kaybolur, yükseltilemez; uzun mesafe için güvenilir düğümler veya henüz olgunlaşmamış kuantum tekrarlayıcılar gerekir. Bu yüzden QKD bugün niş bir teknolojidir; kuantum sonrası kriptografi ise çoktan standartlaştı."
+  },
+  {
+    "id": "ch12-s4",
+    "chapter": 12,
+    "title": "Büyük Sentez: On İlke ve Yolun Devamı",
+    "text": "Şimdi başladığımız yere dönelim: ekrana değen bir parmağa. Gördük ki bilgi fiziksel bir temsil ister: yük, akım, elektromanyetik alan, foton. Gürültü ve bant genişliği her kanalın iki temel kısıtıdır. Fourier ve doğrusal sistemler, sinyalleri anlamanın ortak dilidir. Modülasyon ve kodlama, güç, bant ve karmaşıklık arasında bilinçli bir ödünleşimdir. Shannon sınırı pazarlık kabul etmez; iyi kodlar ona yaklaşır. Her dijital sistemin altında analog bir fizik yatar. Katmanlar karmaşıklığı yönetir, kaynak paylaşımı ölçek yaratır. Standartlar ve ölçüm olmadan güvenilir ağ olmaz. Ve her yeni nesil, fizik, matematik ve sistem mühendisliğinin yeni bir sentezidir. Öğrenmeye devam edin; bağlanmak, doğayı anlamanın başka bir adıdır."
+  }
+]

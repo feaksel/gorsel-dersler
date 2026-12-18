@@ -1,0 +1,77 @@
+{
+  "maxwell": {
+    "file": "img/history/maxwell.webp",
+    "width": 581,
+    "height": 652
+  },
+  "hertz": {
+    "file": "img/history/hertz.webp",
+    "width": 558,
+    "height": 646
+  },
+  "marconi": {
+    "file": "img/history/marconi.webp",
+    "width": 720,
+    "height": 959
+  },
+  "marconi-spark": {
+    "file": "img/history/marconi-spark.webp",
+    "width": 627,
+    "height": 591
+  },
+  "bell": {
+    "file": "img/history/bell.webp",
+    "width": 480,
+    "height": 624
+  },
+  "bell-telephone": {
+    "file": "img/history/bell-telephone.webp",
+    "width": 760,
+    "height": 441
+  },
+  "morse-telegraph": {
+    "file": "img/history/morse-telegraph.webp",
+    "width": 900,
+    "height": 527
+  },
+  "shannon": {
+    "file": "img/history/shannon.webp",
+    "width": 284,
+    "height": 400
+  },
+  "transistor": {
+    "file": "img/history/transistor.webp",
+    "width": 500,
+    "height": 448
+  },
+  "eniac": {
+    "file": "img/history/eniac.webp",
+    "width": 900,
+    "height": 688
+  },
+  "dynatac": {
+    "file": "img/history/dynatac.webp",
+    "width": 399,
+    "height": 977
+  },
+  "arpanet": {
+    "file": "img/history/arpanet.webp",
+    "width": 900,
+    "height": 644
+  },
+  "optical-fiber": {
+    "file": "img/history/optical-fiber.webp",
+    "width": 900,
+    "height": 720
+  },
+  "sputnik": {
+    "file": "img/history/sputnik.webp",
+    "width": 800,
+    "height": 1075
+  },
+  "telstar": {
+    "file": "img/history/telstar.webp",
+    "width": 800,
+    "height": 895
+  }
+}
