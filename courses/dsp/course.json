@@ -1,0 +1,213 @@
+{
+  "order": 6,
+  "title1": "SIFIRDAN",
+  "title2": "SİNYALE",
+  "name": "Sıfırdan Sinyale",
+  "short": "Sinyale",
+  "fullTitle": "Sıfırdan Sinyale — Örnekten Spektruma",
+  "category": "Dijital Sinyal İşleme",
+  "track": "temel",
+  "kicker": "ÖRNEKTEN SPEKTRUMA · DİJİTAL SİNYAL İŞLEME",
+  "desc": "Sürekli dünyadan ayrık zamanın büyüsüne: örnekleme, Fourier, z-dönüşümü, FIR/IIR filtreler, FFT, adaptif filtreler ve yazılım tanımlı radyoya açılan kapı. Her adımı dalga formları ve spektrumlarla görerek öğren.",
+  "blurb": "Örnekten spektruma: örnekleme, FFT, FIR/IIR, adaptif filtreler ve IQ — sinyali görerek işle.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "activity",
+  "accent": "#3fe0c5",
+  "accent2": "#7cc4ff",
+  "grad": [
+    "#9df5e4",
+    "#2bc9ae"
+  ],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan Sinyale kapak görseli: z-düzleminde kutuplar ve birim çember, gerçek FFT spektrumu ve örneklenen sinyal dalgası",
+  "features": [
+    "Sesli anlatım",
+    "Karaoke altyazı",
+    "6 lab",
+    "KaTeX derinleşme"
+  ],
+  "cardStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "53",
+      "l": "sahne"
+    },
+    {
+      "v": "42:02",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    }
+  ],
+  "modalStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "53",
+      "l": "sahne"
+    },
+    {
+      "v": "42:02",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    },
+    {
+      "v": "26",
+      "l": "soru"
+    },
+    {
+      "v": "164",
+      "l": "terim"
+    }
+  ],
+  "learn": [
+    "Örnekleme teoremi, alias ve anti-alias filtrelemeyi dalga formlarıyla kavramak",
+    "Ayrık zaman sistemleri, konvolüsyon ve z-dönüşümüyle kararlılığı okumak",
+    "DFT/FFT, pencereleme ve spektral kestirimle spektrumu doğru yorumlamak",
+    "FIR/IIR filtreleri tasarlamak; frekans yanıtı ve grup gecikmesini hesaplamak",
+    "LMS adaptif filtreleri, çoklu hız işlemeyi ve IQ tabanlı SDR zincirini kurmak"
+  ],
+  "labs": [
+    "Sinyal Karıştırıcı & Örnekleme Osiloskobu",
+    "DFT/FFT Spektrum Laboratuvarı",
+    "FIR Filtre Tasarımcısı",
+    "IIR Biquad & Kararlılık",
+    "LMS Gürültü Temizleyici",
+    "IQ & Dijital Aşağı Çevirme"
+  ],
+  "extras": [
+    {
+      "k": "Derinleşme",
+      "v": "13 bölüm · KaTeX’li notlar"
+    },
+    {
+      "k": "Mini test",
+      "v": "26 açıklamalı soru"
+    },
+    {
+      "k": "Sözlük",
+      "v": "164 terimlik sözlük"
+    },
+    {
+      "k": "Tarihçe",
+      "v": "16 duraklı görselli zaman çizelgesi"
+    },
+    {
+      "k": "Anlatım",
+      "v": "42:02 Türkçe nöral ses · kelime bazlı altyazı"
+    },
+    {
+      "k": "Arşiv",
+      "v": "Wikimedia Commons’tan 19 gerçek fotoğraf"
+    }
+  ],
+  "chapters": [
+    {
+      "n": "00",
+      "t": "Sinyal Nedir? Sürekli ve Ayrık Dünya",
+      "meta": "3 sahne · 02:23",
+      "sub": "Sürekli dünya ile sayısal dünyayı ayıran köprüyü ve DSP’nin neden gerekli olduğunu gör."
+    },
+    {
+      "n": "01",
+      "t": "Örnekleme ve Nyquist",
+      "meta": "5 sahne · 04:01",
+      "sub": "Nyquist sınırı, katlanan hayaletler ve anti-alias filtresi: örneklemenin tüm kuralları.",
+      "lab": "Sinyal Karıştırıcı & Örnekleme Osiloskobu"
+    },
+    {
+      "n": "02",
+      "t": "Ayrık Zaman Sistemleri ve Konvolüsyon",
+      "meta": "4 sahne · 02:56",
+      "sub": "Dürtü yanıtı bir sistemin parmak izidir; konvolüsyonu gerçek dizilerle adım adım hesapla."
+    },
+    {
+      "n": "03",
+      "t": "Z-Dönüşümü ve Transfer Fonksiyonu",
+      "meta": "4 sahne · 03:06",
+      "sub": "z-düzleminde kutupları oku; ROC, kararlılık ve biquad katsayılarının nereden geldiğini anla.",
+      "lab": "IIR Biquad & Kararlılık"
+    },
+    {
+      "n": "04",
+      "t": "DFT ve FFT: Spektrumun Mikroskobu",
+      "meta": "5 sahne · 03:53",
+      "sub": "Sonlu kayıttan frekans çıkar: DFT/FFT, sızıntı, pencereleme, çözünürlük ve desibel okuma.",
+      "lab": "DFT/FFT Spektrum Laboratuvarı"
+    },
+    {
+      "n": "05",
+      "t": "FIR Filtre Tasarımı",
+      "meta": "4 sahne · 03:01",
+      "sub": "Sinc darbesini pencereleyerek doğrusal fazlı, kararlı FIR filtreler tasarla.",
+      "lab": "FIR Filtre Tasarımcısı"
+    },
+    {
+      "n": "06",
+      "t": "IIR Filtreler ve Analog Prototipler",
+      "meta": "4 sahne · 03:18",
+      "sub": "Geri beslemenin gücü ve bedeli: analog prototipler, bilinear dönüşüm, ön-bükülme ve kararlılık.",
+      "lab": "IIR Biquad & Kararlılık"
+    },
+    {
+      "n": "07",
+      "t": "Frekans Yanıtı, Bode ve Grup Gecikmesi",
+      "meta": "4 sahne · 03:10",
+      "sub": "Kazanç ve faz eğrilerini oku; grup gecikmesi ve filtre şartnamesiyle doğru filtreyi seç.",
+      "lab": "FIR Filtre Tasarımcısı"
+    },
+    {
+      "n": "08",
+      "t": "Çoklu Hız İşleme",
+      "meta": "4 sahne · 03:09",
+      "sub": "Desimasyon, interpolasyon, polifaz verimliliği ve filtre bankalarıyla hızı değiştir."
+    },
+    {
+      "n": "09",
+      "t": "Adaptif Filtreler ve LMS",
+      "meta": "4 sahne · 03:14",
+      "sub": "Katsayılarını veriden öğrenen filtreler: Wiener, LMS, NLMS, gürültü giderme ve eko iptali.",
+      "lab": "LMS Gürültü Temizleyici"
+    },
+    {
+      "n": "10",
+      "t": "Spektral Kestirim",
+      "meta": "4 sahne · 03:13",
+      "sub": "Gürültü içinden güç spektrumunu kestir: periodogram, Welch, AR ve çözünürlük yanılgıları.",
+      "lab": "DFT/FFT Spektrum Laboratuvarı"
+    },
+    {
+      "n": "11",
+      "t": "Haberleşme DSP'sine Köprü",
+      "meta": "4 sahne · 03:11",
+      "sub": "IQ, DDC, eşleşen filtre, göz diyagramı ve yazılım tanımlı radyoya açılan haberleşme kapısı.",
+      "lab": "IQ & Dijital Aşağı Çevirme"
+    },
+    {
+      "n": "12",
+      "t": "Donanımda DSP ve Gerçek Zaman",
+      "meta": "4 sahne · 03:21",
+      "sub": "Q1.15’ten MAC birimine, gecikme bütçesinden SDR zincirine: matematik gerçek zamanda çalışır."
+    }
+  ],
+  "keywords": "dsp sinyal dijital isleme ornekleme nyquist fft dft filtre fir iir z-donusumu konvolusyon lms adaptif spektrum iq sdr",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 53,
+    "audioSec": 2522,
+    "labs": 6,
+    "questions": 26,
+    "terms": 164
+  }
+}
