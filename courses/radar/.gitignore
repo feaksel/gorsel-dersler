@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+*.log
+script/tts-log.txt
+docs/qa/*
+!docs/qa/cover.png
+!docs/qa/ui-cinema.png
+.DS_Store
+Thumbs.db
