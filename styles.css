@@ -1536,7 +1536,7 @@ html.js [data-reveal].in {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.45fr 1fr 1fr 0.85fr;
+  grid-template-columns: 1.12fr 1.5fr 0.95fr 0.85fr;
   gap: 36px;
 }
 .footer-brand p {
@@ -1545,6 +1545,30 @@ html.js [data-reveal].in {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.68;
+}
+.footer-brand code {
+  font: 500 12px var(--font-mono);
+  color: var(--text-2);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+#footer-courses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+#footer-courses a {
+  align-items: flex-start;
+  font-size: 13.2px;
+  line-height: 1.35;
+}
+#footer-courses a .dot {
+  margin-top: 0.42em;
+}
+#footer-courses a .ic {
+  margin-top: 0.25em;
 }
 .footer-badges {
   display: flex;
@@ -2360,6 +2384,9 @@ dialog.palette::backdrop {
   }
   .footer-brand {
     grid-column: 1 / -1;
+  }
+  .footer-grid {
+    grid-template-columns: 1.2fr 1fr;
   }
 }
 

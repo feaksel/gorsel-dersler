@@ -10,10 +10,25 @@
 
   document.documentElement.classList.add("js");
 
+  /* ---------- Ek dersler: courses.generated.js (build ile üretilir) ---------- */
+  if (Array.isArray(window.HUB_EXTRA) && window.HUB_EXTRA.length) {
+    const seen = new Set(HUB.courses.map((c) => c.id));
+    window.HUB_EXTRA.forEach((c, i) => {
+      if (!c || !c.id || seen.has(c.id)) return;
+      seen.add(c.id);
+      const order = Number(c.order) || HUB.courses.length + i + 1;
+      if (!c.num) c.num = String(order).padStart(2, "0");
+      HUB.courses.push(c);
+    });
+  }
+  HUB.courses.sort((a, b) => String(a.num || "").localeCompare(String(b.num || ""), "tr"));
+
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const courseById = new Map(HUB.courses.map((c) => [c.id, c]));
+  const trackList = Array.isArray(HUB.tracks) ? HUB.tracks : [];
+  const trackById = new Map(trackList.map((t) => [t.id, t]));
 
   /* ---------- Yardımcılar ---------- */
   const esc = (s) =>
@@ -28,10 +43,42 @@
   const tokenize = (q) => fold(q).trim().split(/\s+/).filter(Boolean);
   const matchesAll = (hay, toks) => toks.every((t) => hay.includes(t));
 
+  const fmtNum = (n) => Number(n || 0).toLocaleString("tr-TR");
+  const fmtClock = (sec) => {
+    const s = Math.max(0, Math.round(Number(sec) || 0));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const ss = s % 60;
+    return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(ss).padStart(2, "0")}` : `${m}:${String(ss).padStart(2, "0")}`;
+  };
+  const fmtLong = (sec) => {
+    const s = Math.max(0, Math.round(Number(sec) || 0));
+    const h = Math.floor(s / 3600);
+    const m = Math.round((s % 3600) / 60);
+    if (h > 0) return m > 0 ? `${h} sa ${m} dk` : `${h} sa`;
+    return `${m} dk`;
+  };
+
+  function computeTotals() {
+    const t = { courses: HUB.courses.length, chapters: 0, scenes: 0, audioSec: 0, labs: 0, questions: 0, terms: 0, audioCourses: 0 };
+    HUB.courses.forEach((c) => {
+      const m = c.metrics || {};
+      t.chapters += Number(m.chapters) || 0;
+      t.scenes += Number(m.scenes) || 0;
+      t.audioSec += Number(m.audioSec) || 0;
+      t.labs += Number(m.labs) || 0;
+      t.questions += Number(m.questions) || 0;
+      t.terms += Number(m.terms) || 0;
+      if ((Number(m.audioSec) || 0) > 0) t.audioCourses += 1;
+    });
+    return t;
+  }
+
   const icon = (name, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
   /* ---------- Ders başına arama samanlığı ---------- */
   HUB.courses.forEach((c) => {
+    const trk = trackById.get(c.track);
     const parts = [
       c.name,
       c.short,
@@ -40,7 +87,8 @@
       c.title2,
       c.category,
       c.chip,
-      c.filter,
+      c.track || "",
+      trk ? `${trk.short} ${trk.name}` : "",
       c.kicker,
       c.desc,
       c.blurb,
@@ -56,6 +104,34 @@
     ];
     c.hay = fold(parts.join(" "));
   });
+
+  /* ---------- Dinamik vitrin sayıları (tüm derslerden hesaplanır) ---------- */
+  function applyDynamicCopy() {
+    const t = computeTotals();
+    $$("[data-total-courses]").forEach((el) => (el.textContent = fmtNum(t.courses)));
+    const statMap = {
+      courses: t.courses,
+      chapters: t.chapters,
+      scenes: t.scenes,
+      labs: t.labs,
+      questions: t.questions,
+      terms: t.terms,
+    };
+    Object.entries(statMap).forEach(([key, value]) => {
+      $$(`[data-stat="${key}"]`).forEach((el) => {
+        el.dataset.count = String(value);
+        el.textContent = fmtNum(value);
+      });
+    });
+    $$('[data-stat="audio"]').forEach((el) => {
+      el.textContent = fmtClock(t.audioSec);
+      el.removeAttribute("data-count");
+    });
+    $$("[data-stat-fill]").forEach((el) => {
+      const key = el.dataset.statFill;
+      if (key in statMap) el.textContent = fmtNum(statMap[key]);
+    });
+  }
 
   /* ---------- Hub durumu (localStorage) ---------- */
   const STORE_KEY = "gorsel-dersler-hub-v1";
@@ -103,9 +179,12 @@
   function renderOrbitChips() {
     const host = $("#orbit-chips");
     if (!host) return;
-    host.innerHTML = HUB.courses
+    // Yörünge haritası çekirdek dört dersi gösterir; tüm kütüphane kartlarda listelenir.
+    host.innerHTML = Object.keys(ORBIT_POS)
+      .map((id) => courseById.get(id))
+      .filter(Boolean)
       .map((c) => {
-        const pos = ORBIT_POS[c.id] || { x: "50%", y: "50%" };
+        const pos = ORBIT_POS[c.id];
         return `<button class="orbit-chip" type="button" data-open-course="${c.id}" style="--a:${c.accent};--x:${pos.x};--y:${pos.y}" aria-label="${esc(
           c.name
         )} — ders dosyasını aç">
@@ -195,20 +274,44 @@
     grid.innerHTML = line + steps;
   }
 
-  /* ---------- Render: ortak dil kartları ---------- */
+  /* ---------- Render: ortak dil kartları (sayılar kütüphaneden gelir) ---------- */
   function renderFeatures() {
     const grid = $("#features-grid");
     if (!grid) return;
+    const t = computeTotals();
+    const dyn = {
+      volume: {
+        text: `${t.audioCourses} sesli derste toplam ${fmtLong(t.audioSec)} Türkçe nöral anlatım, kelime bazlı karaoke altyazı, hız ve CC denetimi. ${fmtNum(
+          t.scenes
+        )} özel çizilmiş canvas sahne eşliğinde akar.`,
+        stat: `${fmtLong(t.audioSec)} anlatım · ${fmtNum(t.scenes)} sahne`,
+      },
+      grid: {
+        text: `${fmtNum(
+          t.labs
+        )} interaktif laboratuvar doğrudan tarayıcıda çalışır: harmonik sentezden krimp kusur dedektifine, alt ağ hesaplamadan radar denklemine kadar.`,
+        stat: `${fmtNum(t.labs)} lab · kurulum yok`,
+      },
+      book: {
+        text: `KaTeX'li derinleşme notları, ${fmtNum(t.terms)} terimlik sözlük, ${fmtNum(
+          t.questions
+        )} açıklamalı soru, komut föyleri ve görselli tarihçeler her dersin içinde.`,
+        stat: `${fmtNum(t.terms)} terim · ${fmtNum(t.questions)} soru`,
+      },
+    };
     grid.innerHTML = HUB.features
-      .map(
-        (f) => `<article class="feature-card" style="--a:${f.accent}">
+      .map((f) => {
+        const d = dyn[f.icon] || {};
+        const text = d.text || f.text;
+        const stat = d.stat || f.stat;
+        return `<article class="feature-card" style="--a:${f.accent}">
           <span class="feature-icon">${icon(f.icon)}</span>
           <span class="feature-label">${esc(f.label)}</span>
           <h3>${esc(f.title)}</h3>
-          <p>${esc(f.text)}</p>
-          <div class="feature-stat">${esc(f.stat)}</div>
-        </article>`
-      )
+          <p>${esc(text)}</p>
+          <div class="feature-stat">${esc(stat)}</div>
+        </article>`;
+      })
       .join("");
   }
 
@@ -225,14 +328,12 @@
         .join("");
     }
     if (repos) {
-      const items = HUB.courses.map(
-        (c) =>
-          `<li><a href="${c.repo}" target="_blank" rel="noopener">${esc(c.name)} <span style="color:var(--dim)">· repo</span></a></li>`
-      );
-      items.push(
-        `<li><a href="${HUB.brand.repo}" target="_blank" rel="noopener">gorsel-dersler <span style="color:var(--dim)">· hub</span></a></li>`
-      );
-      repos.innerHTML = items.join("");
+      repos.innerHTML = [
+        `<li><a href="${HUB.brand.repo}" target="_blank" rel="noopener">gorsel-dersler <span style="color:var(--dim)">· monorepo</span></a></li>`,
+        `<li><a href="${HUB.brand.repo}/tree/main/courses" target="_blank" rel="noopener">courses/ <span style="color:var(--dim)">· tüm dersler</span></a></li>`,
+        `<li><a href="${HUB.brand.repo}/blob/main/docs/KURS-URETIM-STANDARDI.md" target="_blank" rel="noopener">Üretim standardı <span style="color:var(--dim)">· rehber</span></a></li>`,
+        `<li><a href="${HUB.brand.repo}/blob/main/README.md" target="_blank" rel="noopener">README <span style="color:var(--dim)">· yapı &amp; katkı</span></a></li>`,
+      ].join("");
     }
   }
 
@@ -301,7 +402,7 @@
     const run = (el) => {
       const target = Number(el.dataset.count);
       if (reduceMotion.matches || !Number.isFinite(target)) {
-        el.textContent = String(target);
+        el.textContent = Number.isFinite(target) ? target.toLocaleString("tr-TR") : el.textContent;
         return;
       }
       const dur = 1200;
@@ -309,13 +410,13 @@
       const tick = (now) => {
         const p = Math.min(1, (now - t0) / dur);
         const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = String(Math.round(target * eased));
+        el.textContent = Math.round(target * eased).toLocaleString("tr-TR");
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     };
     if (!("IntersectionObserver" in window)) {
-      counters.forEach((el) => (el.textContent = el.dataset.count));
+      counters.forEach((el) => (el.textContent = Number(el.dataset.count).toLocaleString("tr-TR")));
       return;
     }
     counters.forEach((el) => (el.textContent = "0"));
@@ -336,7 +437,31 @@
   /* ---------- Kütüphane filtre + arama ---------- */
   const filterState = { filter: "all", query: "" };
 
+  function renderFilterChips() {
+    const host = $("#filter-chips");
+    if (!host) return;
+    const counts = new Map();
+    HUB.courses.forEach((c) => counts.set(c.track, (counts.get(c.track) || 0) + 1));
+    const known = trackList.filter((t) => counts.get(t.id) > 0);
+    const extra = [...counts.keys()]
+      .filter((id) => !trackById.has(id))
+      .map((id) => ({ id, short: String(id || "Diğer"), name: String(id || "Diğer") }));
+    const list = [...known, ...extra];
+    host.innerHTML = [
+      `<button class="chip is-active" type="button" data-filter="all" aria-pressed="true" title="Tüm dersler">Tümü <span>${fmtNum(
+        HUB.courses.length
+      )}</span></button>`,
+      ...list.map(
+        (t) =>
+          `<button class="chip" type="button" data-filter="${esc(t.id)}" aria-pressed="false" title="${esc(
+            t.name
+          )}">${esc(t.short)} <span>${fmtNum(counts.get(t.id))}</span></button>`
+      ),
+    ].join("");
+  }
+
   function initCatalog() {
+    renderFilterChips();
     const chips = $$(".filter-chips .chip");
     const search = $("#catalog-search");
     const clear = $("#clear-search");
@@ -349,7 +474,7 @@
       let visible = 0;
       cards.forEach((el) => {
         const c = courseById.get(el.dataset.id);
-        const okFilter = filterState.filter === "all" || c.filter === filterState.filter;
+        const okFilter = filterState.filter === "all" || c.track === filterState.filter;
         const okQuery = matchesAll(c.hay, toks);
         const show = okFilter && okQuery;
         el.classList.toggle("is-hidden", !show);
@@ -444,7 +569,7 @@
     return `<button class="modal-close" type="button" aria-label="Ders dosyasını kapat">${icon("x")}</button>
       <div class="modal-scroll">
         <div class="modal-top">
-          <span class="pill pill-num">DERS ${c.num} / 04</span>
+          <span class="pill pill-num">DERS ${c.num} / ${String(HUB.courses.length).padStart(2, "0")}</span>
           <span class="pill">${esc(c.category)}</span>
           <span class="pill">${icon(c.audio ? "volume" : "grid")}${esc(c.badge)}</span>
         </div>
@@ -1188,6 +1313,7 @@
   /* ---------- Başlat ---------- */
   function init() {
     loadState();
+    applyDynamicCopy();
     renderOrbitChips();
     renderCards();
     renderPath();

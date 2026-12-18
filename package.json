@@ -1,0 +1,13 @@
+{
+  "name": "gorsel-dersler",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Görsel Dersler — sesli, animasyonlu ve etkileşimli Türkçe öğrenim dersleri monoreposu: hub + courses/*",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "build:hub": "node scripts/build-site.mjs --hub-only --emit-root",
+    "assemble": "node scripts/build-site.mjs --hub-only --emit-root",
+    "serve": "node scripts/serve.mjs"
+  }
+}

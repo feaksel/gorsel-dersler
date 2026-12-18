@@ -7,9 +7,19 @@ window.HUB = {
     name: "Görsel Dersler",
     repo: "https://github.com/feaksel/gorsel-dersler",
     site: "https://feaksel.github.io/gorsel-dersler/",
+    coursesBase: "courses/",
   },
 
-  /* Öğrenim yolu: dört ders bağımsızdır, bu sıra yalnızca öneridir. */
+  /* Kütüphane izleri (filtre çipleri bu sırayla üretilir) */
+  tracks: [
+    { id: "temel", short: "Temel", name: "Temel & Kontrol" },
+    { id: "haberlesme", short: "Haberleşme", name: "Haberleşme & Ağ" },
+    { id: "algilama", short: "Algılama", name: "Algılama & Savunma" },
+    { id: "donanim", short: "Donanım", name: "Donanım & Saha" },
+    { id: "dijital", short: "Dijital", name: "Dijital & Gömülü" },
+  ],
+
+  /* Öğrenim yolu: çekirdek dört ders bağımsızdır, bu sıra yalnızca öneridir. */
   path: [
     {
       course: "aga",
@@ -84,7 +94,8 @@ window.HUB = {
       fullTitle: "Sıfırdan Ağ'a — IT Networking: Temelden Pratiğe",
       category: "IT Networking",
       chip: "Ağ",
-      filter: "ag",
+      track: "haberlesme",
+      metrics: { chapters: 13, scenes: 0, audioSec: 0, labs: 12, questions: 104, terms: 276 },
       kicker: "IT NETWORKING · TEMELDEN PRATİĞE · 2026",
       desc: "Bir paketin kablodan buluta yolculuğunu adım adım çöz. Katmanlardan alt ağlara, VLAN'dan güvenliğe ve saha arızalarına: networking'i sıfırdan öğren, 12 interaktif laboratuvarla pratiğe dök.",
       blurb: "Bir paketin kablodan buluta yolculuğu: katmanlar, IP ve alt ağlar, VLAN, yönlendirme, güvenlik, NOC ve saha vakaları.",
@@ -96,8 +107,8 @@ window.HUB = {
       grad: ["#a9c8ff", "#5b86f5"],
       cover: "assets/covers/aga.webp",
       coverAlt: "Sıfırdan Ağ'a ana sayfası: koyu NOC kenar çubuğu, sıcak kâğıt tonlu içerik ve canlı topoloji diyagramı",
-      url: "https://feaksel.github.io/networking-tutorial/",
-      repo: "https://github.com/feaksel/networking-tutorial",
+      url: "courses/networking/",
+      repo: "https://github.com/feaksel/gorsel-dersler/tree/main/courses/networking",
       features: ["12 lab", "104 soru", "Final sınavı", "66 komut"],
       cardStats: [
         { v: "13", l: "bölüm" },
@@ -171,7 +182,8 @@ window.HUB = {
       fullTitle: "Sıfırdan Gigabit'e — Elektrikten Işığa, Bir Bitin İki Asırlık Yolculuğu",
       category: "Telekomünikasyon",
       chip: "Telekom",
-      filter: "telekom",
+      track: "haberlesme",
+      metrics: { chapters: 13, scenes: 60, audioSec: 2894, labs: 6, questions: 26, terms: 154 },
       kicker: "ELEKTRİKTEN IŞIĞA · 1837 → 2026",
       desc: "Bir tıkın arkasındaki iki asırlık zinciri çöz: elektromanyetik dalgalardan Fourier'ye, modülasyondan fibere, Shannon'dan 5G ve 800G optik omurgalara — sesli ve animasyonlu bir yolculukla.",
       blurb: "Telgraftan 800G optik omurgalara: sinyal, modülasyon, enformasyon, bakır, fiber ve kablosuzun iki asırlık zinciri.",
@@ -183,8 +195,8 @@ window.HUB = {
       grad: ["#f6b64e", "#5ad7e8"],
       cover: "assets/covers/gigabit.webp",
       coverAlt: "Sıfırdan Gigabit'e kapak: yörüngelerinde sinyal noktaları taşıyan cam küre ve elektrik-mavi dalga çizgisi",
-      url: "https://feaksel.github.io/telecom-visualization/",
-      repo: "https://github.com/feaksel/telecom-visualization",
+      url: "courses/telecom/",
+      repo: "https://github.com/feaksel/gorsel-dersler/tree/main/courses/telecom",
       features: ["Sesli anlatım", "Karaoke altyazı", "6 lab", "KaTeX derinleşme"],
       cardStats: [
         { v: "13", l: "bölüm" },
@@ -252,7 +264,8 @@ window.HUB = {
       fullTitle: "Sıfırdan Radara — Yankıdan AESA'ya, Denizlerin Dijital Gözlerine",
       category: "Radar Teknolojileri",
       chip: "Radar",
-      filter: "radar",
+      track: "algilama",
+      metrics: { chapters: 12, scenes: 52, audioSec: 2600, labs: 6, questions: 24, terms: 126 },
       kicker: "ELEKTROMANYETİZMADAN AESA'YA · 1887 → 2026",
       desc: "Bir yankının gecikmesinden AESA'nın binlerce modülüne, gemi radarlarından CENK, ÇAFRAD ve AKREP'e uzanan zinciri sesli ve animasyonlu bir yolculukla çöz.",
       blurb: "Yankıdan AESA'ya, denizlerin dijital gözlerine: radar denklemi, Doppler, faz dizileri ve millî radar ekosistemi.",
@@ -264,8 +277,8 @@ window.HUB = {
       grad: ["#f2e08a", "#5be38f"],
       cover: "assets/covers/radar.webp",
       coverAlt: "Sıfırdan Radara kapak: hedef işaretleri ve tarama huzmesi taşıyan PPI radar ekranı",
-      url: "https://feaksel.github.io/radar-visualization/",
-      repo: "https://github.com/feaksel/radar-visualization",
+      url: "courses/radar/",
+      repo: "https://github.com/feaksel/gorsel-dersler/tree/main/courses/radar",
       features: ["Sesli anlatım", "Karaoke altyazı", "6 lab", "Millî radar ekosistemi"],
       cardStats: [
         { v: "12", l: "bölüm" },
@@ -332,7 +345,8 @@ window.HUB = {
       fullTitle: "Telden Göreve — Aviyonik, Savunma ve Uzay İçin Kablaj, Konnektör ve Harness Mühendisliği",
       category: "Aviyonik Kablaj",
       chip: "Aviyonik",
-      filter: "aviyonik",
+      track: "donanim",
+      metrics: { chapters: 13, scenes: 51, audioSec: 2600, labs: 6, questions: 26, terms: 150 },
       kicker: "TEMELDEN PRATİĞE · KABLAJ & KONNEKTÖR MÜHENDİSLİĞİ",
       desc: "Bir uçağın ve fırlatma aracının sinir sistemi tek bir telin ucundan başlar. İletkenden krimpe, 360° ekran sonlandırmadan harness güzergâhına, MIL-STD-1553'ten EWIS'e uzanan sesli ve uygulamalı bir yolculuk.",
       blurb: "Bir uçağın sinir sistemi tek telin ucundan başlar: iletken, konnektör, krimp, harness, veri yolları, EWIS ve saha rehberi.",
@@ -344,8 +358,8 @@ window.HUB = {
       grad: ["#ffd98a", "#f6a93f"],
       cover: "assets/covers/aviyonik.webp",
       coverAlt: "Telden Göreve kapak: altın kontaklı MIL-DTL-38999 konnektörü ve renkli kablo demetleri",
-      url: "https://feaksel.github.io/aviyonik-kablaj/",
-      repo: "https://github.com/feaksel/aviyonik-kablaj",
+      url: "courses/avionics/",
+      repo: "https://github.com/feaksel/gorsel-dersler/tree/main/courses/avionics",
       features: ["Sesli anlatım", "Karaoke altyazı", "6 lab", "Saha rehberi"],
       cardStats: [
         { v: "13", l: "bölüm" },
