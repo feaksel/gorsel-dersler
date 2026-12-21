@@ -1,0 +1,200 @@
+{
+  "order": 20,
+  "id": "goruntu",
+  "title1": "SIFIRDAN",
+  "title2": "GÖRÜNTÜYE",
+  "name": "Sıfırdan Görüntüye",
+  "short": "Görüntüye",
+  "fullTitle": "Sıfırdan Görüntüye — Pikselden SAR'a",
+  "category": "Dijital Görüntü İşleme",
+  "track": "algilama",
+  "kicker": "PİKSELDEN SAR'A · DİJİTAL GÖRÜNTÜ İŞLEME",
+  "desc": "Bir pikselin içinden radar görüntüsüne: histogram, konvolüsyon, 2B Fourier, restorasyon, morfoloji, kenar ve segmentasyon; homomorfik filtrelerden SAR odaklamaya ve derin öğrenmeye. Görüntüyü gerçek pikseller üzerinde canlı işleyerek öğren.",
+  "blurb": "Pikselden SAR'a: histogram, konvolüsyon, 2B FFT, restorasyon, morfoloji, segmentasyon ve radar görüntüleri.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "image",
+  "accent": "#f472b6",
+  "accent2": "#7cc4ff",
+  "grad": [
+    "#fbb6d9",
+    "#ec4899"
+  ],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan Görüntüye — Pikselden SAR'a: pembe ve mavi piksel mozaiği, 2B FFT spektrumu, histogram ve SAR sinc eğrisi",
+  "features": [
+    "Sesli anlatım",
+    "Karaoke altyazı",
+    "6 lab",
+    "KaTeX derinleşme"
+  ],
+  "cardStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "54",
+      "l": "sahne"
+    },
+    {
+      "v": "42:24",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    }
+  ],
+  "modalStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "54",
+      "l": "sahne"
+    },
+    {
+      "v": "42:24",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    },
+    {
+      "v": "26",
+      "l": "soru"
+    },
+    {
+      "v": "179",
+      "l": "terim"
+    }
+  ],
+  "learn": [
+    "Piksel, renk uzayları ve histogram tabanlı noktasal işlemleri uygulamak",
+    "Uzamsal konvolüsyon ve 2B Fourier filtrelemeyi (homomorfik dahil) kavramak",
+    "Gürültü modelleri, restorasyon ve morfolojik operatörleri kullanmak",
+    "Kenar/köşe/çizgi dedektörleri ve segmentasyon yöntemlerini karşılaştırmak",
+    "SAR görüntüleme geometrisi, odaklama, speckle ve derin öğrenme temellerini anlamak"
+  ],
+  "labs": [
+    "Piksel & Histogram Stüdyosu",
+    "Konvolüsyon Oyun Alanı",
+    "2B FFT & Homomorfik Filtre",
+    "Kenar Dedektörleri",
+    "Morfoloji & Segmentasyon",
+    "SAR Odaklama & Speckle"
+  ],
+  "extras": [
+    {
+      "k": "Derinleşme",
+      "v": "13 bölüm · KaTeX'li notlar (117 bin karakter)"
+    },
+    {
+      "k": "Mini test",
+      "v": "26 açıklamalı soru"
+    },
+    {
+      "k": "Sözlük",
+      "v": "179 terimlik sözlük"
+    },
+    {
+      "k": "Tarihçe",
+      "v": "16 duraklı görselli zaman çizelgesi"
+    },
+    {
+      "k": "Anlatım",
+      "v": "42:24 Türkçe nöral ses · kelime bazlı altyazı"
+    },
+    {
+      "k": "Arşiv",
+      "v": "Wikimedia Commons'tan 20 gerçek fotoğraf"
+    }
+  ],
+  "chapters": [
+    {
+      "n": "00",
+      "t": "Görüntü Nedir?",
+      "meta": "3 sahne · 01:58"
+    },
+    {
+      "n": "01",
+      "t": "Piksel, Renk ve Uzay",
+      "meta": "4 sahne · 02:59",
+      "lab": "Piksel & Histogram Stüdyosu"
+    },
+    {
+      "n": "02",
+      "t": "Noktasal İşlemler ve Histogram",
+      "meta": "4 sahne · 02:55",
+      "lab": "Piksel & Histogram Stüdyosu"
+    },
+    {
+      "n": "03",
+      "t": "Konvolüsyon ve Uzamsal Filtreler",
+      "meta": "5 sahne · 04:08",
+      "lab": "Konvolüsyon Oyun Alanı"
+    },
+    {
+      "n": "04",
+      "t": "Frekans Alanında Görüntü",
+      "meta": "5 sahne · 03:57",
+      "lab": "2B FFT & Homomorfik Filtre"
+    },
+    {
+      "n": "05",
+      "t": "Görüntü Restorasyonu",
+      "meta": "4 sahne · 03:17"
+    },
+    {
+      "n": "06",
+      "t": "Morfoloji ve Şekil",
+      "meta": "4 sahne · 03:14",
+      "lab": "Morfoloji & Segmentasyon"
+    },
+    {
+      "n": "07",
+      "t": "Kenar, Köşe ve Özellik",
+      "meta": "4 sahne · 03:08",
+      "lab": "Kenar Dedektörleri"
+    },
+    {
+      "n": "08",
+      "t": "Segmentasyon",
+      "meta": "4 sahne · 03:12",
+      "lab": "Morfoloji & Segmentasyon"
+    },
+    {
+      "n": "09",
+      "t": "Renk ve Çok Bantlı Görüntüler",
+      "meta": "4 sahne · 03:25"
+    },
+    {
+      "n": "10",
+      "t": "Radar Görüntüleri ve SAR",
+      "meta": "5 sahne · 03:53",
+      "lab": "SAR Odaklama & Speckle"
+    },
+    {
+      "n": "11",
+      "t": "Derin Öğrenme Çağı",
+      "meta": "4 sahne · 03:15"
+    },
+    {
+      "n": "12",
+      "t": "Uygulama: Tıptan Uyduya",
+      "meta": "4 sahne · 03:04"
+    }
+  ],
+  "keywords": "goruntu isleme image processing histogram konvolusyon fft filtre morfoloji segmentasyon kenar dedektoru sar radar goruntusu homomorfik",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 54,
+    "audioSec": 2544,
+    "labs": 6,
+    "questions": 26,
+    "terms": 179
+  }
+}
