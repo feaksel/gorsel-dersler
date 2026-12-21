@@ -1,0 +1,213 @@
+{
+  "order": 14,
+  "title1": "SIFIRDAN",
+  "title2": "KODLAMAYA",
+  "name": "Sıfırdan Kodlamaya",
+  "short": "Kodlamaya",
+  "fullTitle": "Sıfırdan Kodlamaya — Hamming'den LDPC'ye",
+  "category": "Kanal Kodlama",
+  "track": "haberlesme",
+  "kicker": "HAMMING'DEN LDPC'YE · HATA DÜZELTEN KODLAR",
+  "desc": "Gürültülü bir kanaldan neredeyse hatasız veri çıkarmanın matematiği: Hamming'den Reed-Solomon'a, Viterbi'den Turbo ve LDPC'ye, Polar kodlardan 5G NR'ye. Kod kazancını BER eğrileriyle canlı izleyerek öğrenin.",
+  "blurb": "Hamming'den LDPC'ye: doğrusal kodlar, Reed-Solomon, Viterbi, Turbo, LDPC, Polar ve 5G NR.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "binary",
+  "accent": "#6ee7b7",
+  "accent2": "#5ad7e8",
+  "grad": [
+    "#b3f5da",
+    "#3ecf96"
+  ],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Koyu gece laboratuvarı zemininde SIFIRDAN KODLAMAYA başlığı; sağda Hamming'den LDPC'ye uzanan Tanner çizgesi halkası, düğümler ve altta bit akışı.",
+  "features": [
+    "Sesli anlatım",
+    "Karaoke altyazı",
+    "6 lab",
+    "KaTeX derinleşme"
+  ],
+  "cardStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "56",
+      "l": "sahne"
+    },
+    {
+      "v": "43:26",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    }
+  ],
+  "modalStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "56",
+      "l": "sahne"
+    },
+    {
+      "v": "43:26",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    },
+    {
+      "v": "26",
+      "l": "soru"
+    },
+    {
+      "v": "157",
+      "l": "terim"
+    }
+  ],
+  "learn": [
+    "Entropi, kapasite ve kod oranı arasındaki ilişkiyi kurmak",
+    "Doğrusal blok kodları, sendrom çözmeyi ve Hamming/Reed-Solomon'u uygulamak",
+    "Evrişimli kodları, trellis yapısını ve Viterbi çözümünü kavramak",
+    "Turbo, LDPC ve Polar kodların iteratif çözüm mantığını anlamak",
+    "HARQ, BICM, LLR gibi pratik zincirleri ve donanım kodlayıcılarını tanımak"
+  ],
+  "labs": [
+    "Hamming Kodlayıcı & Sendrom Düzeltici",
+    "BER & AWGN Kanalı",
+    "Evrişimli Kod & Viterbi Çözücü",
+    "Reed-Solomon & GF(2⁸)",
+    "LDPC İnanç Yayılımı",
+    "Polar Kod & SC/SCL"
+  ],
+  "extras": [
+    {
+      "k": "Derinleşme",
+      "v": "13 bölüm · KaTeX'li notlar (≈92 bin karakter)"
+    },
+    {
+      "k": "Mini test",
+      "v": "26 açıklamalı soru"
+    },
+    {
+      "k": "Sözlük",
+      "v": "157 terimlik sözlük"
+    },
+    {
+      "k": "Tarihçe",
+      "v": "15 duraklı görselli zaman çizelgesi"
+    },
+    {
+      "k": "Anlatım",
+      "v": "43:26 Türkçe nöral ses · kelime bazlı altyazı"
+    },
+    {
+      "k": "Arşiv",
+      "v": "Wikimedia Commons'tan 14 gerçek fotoğraf"
+    }
+  ],
+  "chapters": [
+    {
+      "n": "00",
+      "t": "Neden Kodluyoruz?",
+      "meta": "3 sahne · 01:58",
+      "sub": "Her kanal kusurludur; güvenilir iletişim, gürültünün içinden doğru biti yeniden inşa etme sanatıdır."
+    },
+    {
+      "n": "01",
+      "t": "Bilgi, Entropi ve Kapasite",
+      "meta": "4 sahne · 02:46",
+      "sub": "Belirsizliği bitlerle ölçmek, gürültünün izin verdiği en yüksek hızın sınırını çizmek.",
+      "lab": "BER & AWGN Kanalı"
+    },
+    {
+      "n": "02",
+      "t": "Doğrusal Blok Kodlar",
+      "meta": "5 sahne · 03:54",
+      "sub": "Bitleri bir vektör uzayının elemanları gibi görmek: üretici matris, parite denetimi ve minimum mesafe.",
+      "lab": "Hamming Kodlayıcı & Sendrom Düzeltici"
+    },
+    {
+      "n": "03",
+      "t": "Hamming ve Sendrom Çözme",
+      "meta": "4 sahne · 03:02",
+      "sub": "1950’de tek bir bitin yerini ikili olarak söyleyen kusursuz kod: Hamming(7,4), genişletilmiş (8,4) ve SECDED.",
+      "lab": "Hamming Kodlayıcı & Sendrom Düzeltici"
+    },
+    {
+      "n": "04",
+      "t": "Galois Cisimleri ve Reed-Solomon",
+      "meta": "5 sahne · 04:03",
+      "sub": "Bitler yerine baytlar, XOR’un ötesinde cisim aritmetiği: patlama hatalarına karşı cebirsel kalkan.",
+      "lab": "Reed-Solomon & GF(2⁸)"
+    },
+    {
+      "n": "05",
+      "t": "Evrişimli Kodlar ve Viterbi",
+      "meta": "5 sahne · 03:46",
+      "sub": "Blok blok değil, sürekli akan bir hafıza: kafes diyagramı, Viterbi algoritması ve yumuşak kararın iki desibellik hediyesi.",
+      "lab": "Evrişimli Kod & Viterbi Çözücü"
+    },
+    {
+      "n": "06",
+      "t": "Turbo Kodlar",
+      "meta": "4 sahne · 03:05",
+      "sub": "İki basit kodlayıcının arasında gezinen yumuşak bilgi: 1993’te Shannon sınırına yaklaşan ilk pratik kod."
+    },
+    {
+      "n": "07",
+      "t": "LDPC Kodları",
+      "meta": "5 sahne · 04:17",
+      "sub": "Seyrek bir H matrisi ve iki parçalı bir çizge: inançlar kenarlarda dolaşıp hataları eritirken.",
+      "lab": "LDPC İnanç Yayılımı"
+    },
+    {
+      "n": "08",
+      "t": "Polar Kodlar",
+      "meta": "5 sahne · 03:53",
+      "sub": "Erdal Arıkan’ın 2009’daki buluşu: kanalı kendi lehine kutuplaştırarak kapasiteye ulaşan ilk açık yapıdaki kod.",
+      "lab": "Polar Kod & SC/SCL"
+    },
+    {
+      "n": "09",
+      "t": "HARQ, Interleaving ve Rate Matching",
+      "meta": "4 sahne · 03:04",
+      "sub": "Kod tek başına yetmez: hataları yaymak, oranı kanala uydurmak ve yanlış giden paketi akıllıca yeniden istemek."
+    },
+    {
+      "n": "10",
+      "t": "Modülasyon ve Kodlama Birlikte",
+      "meta": "4 sahne · 03:14",
+      "sub": "Bitlerden sembollere giden yolda yumuşak bilgi: BICM, log-olabilirlik oranı (LLR) ve takımyıldız geometrisi.",
+      "lab": "BER & AWGN Kanalı"
+    },
+    {
+      "n": "11",
+      "t": "Kod Kazancı ve BER Analizi",
+      "meta": "4 sahne · 03:16",
+      "sub": "Şelale eğrileri, hata tabanı ve aşılmaz sınır: bir kodu yargılamanın sayısal dili.",
+      "lab": "BER & AWGN Kanalı"
+    },
+    {
+      "n": "12",
+      "t": "Donanımda Kodlayıcılar",
+      "meta": "4 sahne · 03:09",
+      "sub": "Kâğıttaki matrislerden saniyede milyarlarca bit işleyen devrelere: LFSR, paralel Viterbi, QC-LDPC ve gerçek sistemler."
+    }
+  ],
+  "keywords": "kodlama kanal kodlama hata duzelten kodlar hamming reed solomon viterbi turbo ldpc polar 5g nr ber kod kazanci harq fec",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 56,
+    "audioSec": 2606,
+    "labs": 6,
+    "questions": 26,
+    "terms": 157
+  }
+}
