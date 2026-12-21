@@ -1,0 +1,162 @@
+{
+  "galvanometer": {
+    "file": "img/history/galvanometer.webp",
+    "width": 1100,
+    "height": 972,
+    "bytes": 131624,
+    "commons": "File:A moving coil galvanometer. Wellcome M0016397.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_moving_coil_galvanometer._Wellcome_M0016397.jpg",
+    "license": "CC BY 4.0",
+    "artist": ""
+  },
+  "weston-standard": {
+    "file": "img/history/weston-standard.webp",
+    "width": 756,
+    "height": 901,
+    "bytes": 95034,
+    "commons": "File:Weston cell illustration.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Weston_cell_illustration.jpg",
+    "license": "Public domain",
+    "artist": "<span lang=\"en\">Anonymous</span><span style=\"display:none\">Unknown author</span>"
+  },
+  "hp200a": {
+    "file": "img/history/hp200a.webp",
+    "width": 1100,
+    "height": 825,
+    "bytes": 46540,
+    "commons": "File:Hp200a-front-panel.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Hp200a-front-panel.JPG",
+    "license": "CC BY-SA 2.0",
+    "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/73061461@N00\">Colin</a>"
+  },
+  "tek475a": {
+    "file": "img/history/tek475a.webp",
+    "width": 1200,
+    "height": 633,
+    "bytes": 160816,
+    "commons": "File:Tektronix Oscilloscope 475A.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tektronix_Oscilloscope_475A.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Pittigrilli\" title=\"User:Pittigrilli\">Pittigrilli</a>"
+  },
+  "probe": {
+    "file": "img/history/probe.webp",
+    "width": 1100,
+    "height": 582,
+    "bytes": 60036,
+    "commons": "File:Oscilloscope probe.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Oscilloscope_probe.jpg",
+    "license": "Public domain",
+    "artist": "No machine-readable author provided. <a href=\"//commons.wikimedia.org/wiki/User:Severino666~commonswiki\" title=\"User:Severino666~commonswiki\">Severino666~commonswiki</a> assumed (based on copyright claims)."
+  },
+  "tds1001b": {
+    "file": "img/history/tds1001b.webp",
+    "width": 1200,
+    "height": 594,
+    "bytes": 58728,
+    "commons": "File:Tektronix TDS 1001B Oscilloscope.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tektronix_TDS_1001B_Oscilloscope.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Flygklubben\" title=\"User:Flygklubben\">Flygklubben</a>"
+  },
+  "hp8560e": {
+    "file": "img/history/hp8560e.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 113210,
+    "commons": "File:HP-8560E-Spectrum-Analyzer 23.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:HP-8560E-Spectrum-Analyzer_23.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Thomas_Schanz&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Thomas Schanz (page does not exist)\">Thomas Schanz</a>"
+  },
+  "vna-cal": {
+    "file": "img/history/vna-cal.webp",
+    "width": 1200,
+    "height": 675,
+    "bytes": 69432,
+    "commons": "File:Network Analyzer Calibration (5940499893).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Network_Analyzer_Calibration_(5940499893).jpg",
+    "license": "Public domain",
+    "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/63059536@N06\">National Institute of Standards and Technology</a>"
+  },
+  "vna-zva40": {
+    "file": "img/history/vna-zva40.webp",
+    "width": 1200,
+    "height": 719,
+    "bytes": 170362,
+    "commons": "File:Netzwerkanalysator ZVA40 RSD.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Netzwerkanalysator_ZVA40_RSD.jpg",
+    "license": "CC BY 3.0",
+    "artist": "Rohde &amp; Schwarz GmbH &amp; Co. KG"
+  },
+  "fluke87": {
+    "file": "img/history/fluke87.webp",
+    "width": 1100,
+    "height": 777,
+    "bytes": 67720,
+    "commons": "File:Fluke 87 multimeter.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fluke_87_multimeter.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Alex_P._Kok\" title=\"User:Alex P. Kok\">Alex P. Kok</a>"
+  },
+  "power-meter": {
+    "file": "img/history/power-meter.webp",
+    "width": 800,
+    "height": 1704,
+    "bytes": 150864,
+    "commons": "File:Metrix power meter showing voltage, curren, active power.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Metrix_power_meter_showing_voltage,_curren,_active_power.jpg",
+    "license": "CC BY 4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Christiankral&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Christiankral (page does not exist)\">Christiankral</a>"
+  },
+  "logic-analyzer": {
+    "file": "img/history/logic-analyzer.webp",
+    "width": 1200,
+    "height": 554,
+    "bytes": 79066,
+    "commons": "File:Hewlett-Packard 1653B Logic analyzer.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hewlett-Packard_1653B_Logic_analyzer.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:DGtal\" title=\"User:DGtal\">DGtal</a>"
+  },
+  "lisn": {
+    "file": "img/history/lisn.webp",
+    "width": 1200,
+    "height": 578,
+    "bytes": 68216,
+    "commons": "File:Schwarzbeck NSLK 8127.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Schwarzbeck_NSLK_8127.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Schwarzbeck&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Schwarzbeck (page does not exist)\">Schwarzbeck Mess-Elektronik</a>"
+  },
+  "bench1967": {
+    "file": "img/history/bench1967.webp",
+    "width": 1200,
+    "height": 878,
+    "bytes": 137824,
+    "commons": "File:AN-APQ-120 in test bench, 1967 - National Electronics Museum - DSC00368.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:AN-APQ-120_in_test_bench,_1967_-_National_Electronics_Museum_-_DSC00368.JPG",
+    "license": "CC0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Daderot\" title=\"User:Daderot\">Daderot</a>"
+  },
+  "pxi-chassis": {
+    "file": "img/history/pxi-chassis.webp",
+    "width": 1100,
+    "height": 825,
+    "bytes": 124732,
+    "commons": "File:NI PXI-1033 20080915.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:NI_PXI-1033_20080915.jpg",
+    "license": "CC BY 3.0",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Infestor\" title=\"User:Infestor\">Infestor</a>"
+  },
+  "metrolab": {
+    "file": "img/history/metrolab.webp",
+    "width": 1200,
+    "height": 676,
+    "bytes": 67180,
+    "commons": "File:Metrolab.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Metrolab.jpg",
+    "license": "CC0",
+    "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Clara_Mart%C3%ADnez_Garza&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Clara Martínez Garza (page does not exist)\">Clara Martínez Garza</a>"
+  }
+}

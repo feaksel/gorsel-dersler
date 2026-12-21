@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070d" />
+    <meta name="description" content="Sıfırdan Ölçüme — Osiloskoptan VNA'ya: Bir ölçümün neden yanlış olabileceğini bilmek, doğru ölçmekten daha değerlidir. Osiloskop, spektrum analizörü, VNA, probe'lar, güç ölçümü, belirsizlik bütçesi ve SCPI otomasyonuyla sesli, animasyonlu ve etkileşimli Türkçe test ve ölçüm ansiklopedisi." />
+    <title>Sıfırdan Ölçüme — Osiloskoptan VNA'ya</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body class="cover-open">
+    <div id="app" data-cover="true">
+      <!-- ================= KAPAK ================= -->
+      <section id="cover" class="cover" aria-label="Kapak">
+        <canvas id="cover-canvas" class="cover-canvas" aria-hidden="true"></canvas>
+        <div class="cover-inner">
+          <div class="cover-topline">
+            <span class="topline-dot"></span>
+            <span>EE ÖĞRENCİLERİ İÇİN GÖRSEL DERS</span>
+            <span class="topline-sep"></span>
+            <span>13 BÖLÜM · 54 SAHNE</span>
+          </div>
+          <p class="cover-kicker">OSİLOSKOPTAN VNA'YA <span>1820 → 2026</span></p>
+          <h1 class="cover-title" aria-label="Sıfırdan Ölçüme">
+            <span class="line">SIFIRDAN</span>
+            <span class="line grad">ÖLÇÜME</span>
+          </h1>
+          <p class="cover-sub">
+            Bir ölçümün neden yanlış olabileceğini bilmek, doğru ölçmekten daha değerlidir.
+            Osiloskop, spektrum analizörü, VNA, probe'lar, belirsizlik bütçesi ve SCPI otomasyonuyla
+            laboratuvarın gerçek dünyasını <strong>sesli ve animasyonlu</strong> bir yolculukla çözün.
+          </p>
+          <div class="cover-meta" id="cover-meta">
+            <div><strong id="meta-chapters">13</strong><span>BÖLÜM</span></div>
+            <div><strong id="meta-scenes">54</strong><span>SAHNE</span></div>
+            <div><strong id="meta-duration">≈ 45 dk</strong><span>SESLİ ANLATIM</span></div>
+            <div><strong>6</strong><span>LABORATUVAR</span></div>
+          </div>
+          <div class="cover-cta">
+            <button id="btn-start" class="btn primary big">
+              <span data-icon="play" data-size="20"></span>
+              <span class="btn-text"><strong>Yolculuğu Başlat</strong><small>Sesli · Altyazılı · Türkçe</small></span>
+            </button>
+            <button id="btn-browse" class="btn ghost big">
+              <span data-icon="layers" data-size="18"></span>
+              <span>Bölümlere Göz At</span>
+            </button>
+          </div>
+          <button id="cover-resume" class="cover-resume" hidden>
+            <span data-icon="history" data-size="15"></span>
+            <span id="cover-resume-text">Kaldığın yerden devam et</span>
+            <span data-icon="arrowRight" data-size="15"></span>
+          </button>
+          <div class="cover-foot">
+            <span>Ses: Türkçe nöral anlatım</span><span class="dot-sep">·</span>
+            <span>Kelime kelime altyazı</span><span class="dot-sep">·</span>
+            <span>6 interaktif laboratuvar</span><span class="dot-sep">·</span>
+            <span>13 çözümlü derinleşme</span>
+          </div>
+        </div>
+        <div class="cover-version">v1.0 <span>/</span> 2026</div>
+      </section>
+
+      <!-- ================= SİNEMA ================= -->
+      <div id="cinema" class="cinema" aria-hidden="true">
+        <header class="topbar">
+          <button id="brand-home" class="brand" title="Kapak ekranına dön">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><rect x="2.5" y="5" width="27" height="22" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M5 16h4l2.4-6 3.4 12 2.8-9 2.2 5 1.8-2H27" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="16" r="1.6" fill="currentColor"/></svg>
+            </span>
+            <span class="brand-text">SIFIRDAN ÖLÇÜME</span>
+            <span class="brand-sub">SESLİ TEST VE ÖLÇÜM ANSİKLOPEDİSİ</span>
+          </button>
+          <nav class="top-actions" aria-label="Ana menü">
+            <button id="btn-chapters" class="top-btn" title="Bölümler (B)">
+              <span data-icon="layers" data-size="16"></span><span>Bölümler</span>
+            </button>
+            <button id="btn-lab" class="top-btn" title="Laboratuvar (L)">
+              <span data-icon="flask" data-size="16"></span><span>Laboratuvar</span>
+            </button>
+            <button id="btn-ency" class="top-btn primary" title="Ansiklopedi ve Derinleşme (D)">
+              <span data-icon="book" data-size="16"></span><span>Ansiklopedi</span>
+            </button>
+          </nav>
+        </header>
+
+        <main class="workspace">
+          <div class="stage-wrap">
+            <div class="stage-bg-glow" aria-hidden="true"></div>
+            <div class="stage-stack">
+              <div class="stage-frame" id="stage-frame">
+                <canvas id="stage-canvas" width="1600" height="900" aria-label="Animasyonlu ders sahnesi"></canvas>
+                <div class="frame-grain" aria-hidden="true"></div>
+
+                <div id="chapter-announce" class="chapter-announce" aria-hidden="true">
+                  <div class="ann-no" id="ann-no">01</div>
+                  <div class="ann-kicker" id="ann-kicker">BÖLÜM</div>
+                  <div class="ann-title" id="ann-title">Ölçmenin Felsefesi</div>
+                  <div class="ann-line"></div>
+                  <div class="ann-sub" id="ann-sub"></div>
+                </div>
+
+                <div id="end-card" class="end-card" aria-hidden="true"></div>
+                <div id="stage-toast" class="stage-toast" role="status"></div>
+              </div>
+              <div id="captions" class="captions" aria-live="off"></div>
+            </div>
+          </div>
+
+          <footer id="console" class="console" aria-label="Oynatma konsolu">
+            <div id="timeline" class="timeline" tabindex="0" role="slider" aria-label="Bölüm zaman çizelgesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="tl-track" id="tl-track"></div>
+              <div class="tl-tip" id="tl-tip"></div>
+            </div>
+            <div class="console-row">
+              <div class="console-left">
+                <button id="btn-prev" class="icon-btn" title="Önceki sahne (Shift + ←)" aria-label="Önceki sahne">
+                  <span data-icon="skipBack" data-size="18"></span>
+                </button>
+                <button id="btn-play" class="play-btn" title="Oynat / Duraklat (Boşluk)" aria-label="Oynat">
+                  <span id="play-icon" data-icon="play" data-size="20"></span>
+                </button>
+                <button id="btn-next" class="icon-btn" title="Sonraki sahne (Shift + →)" aria-label="Sonraki sahne">
+                  <span data-icon="skipForward" data-size="18"></span>
+                </button>
+                <div class="now">
+                  <span id="now-scene" class="now-scene">BÖLÜM 00 · SAHNE 1 / 3</span>
+                  <strong id="now-title" class="now-title">Ölçmek Nedir?</strong>
+                </div>
+              </div>
+              <div class="console-right">
+                <span id="time-label" class="time-label" aria-live="off">00:00 / 00:00</span>
+                <button id="btn-speed" class="pill-btn mono" title="Oynatma hızı (S)">1×</button>
+                <button id="btn-cc" class="pill-btn on" title="Altyazılar (C)">CC</button>
+                <button id="btn-mute" class="icon-btn small" title="Sesi aç / kapat (M)" aria-label="Sesi kapat">
+                  <span id="mute-icon" data-icon="volume" data-size="17"></span>
+                </button>
+                <button id="btn-deep" class="pill-btn accent" title="Derinleşme panelini aç (D)">
+                  <span data-icon="bookOpen" data-size="15"></span><span class="pill-label">Derinleşme</span>
+                </button>
+                <button id="btn-full" class="icon-btn small" title="Tam ekran (F)" aria-label="Tam ekran">
+                  <span data-icon="expand" data-size="17"></span>
+                </button>
+              </div>
+            </div>
+          </footer>
+        </main>
+
+        <div id="scrim" class="scrim" aria-hidden="true"></div>
+
+        <!-- Bölümler çekmecesi -->
+        <aside id="sidebar" class="drawer drawer-left" aria-label="Bölümler" aria-hidden="true">
+          <div class="drawer-head">
+            <div>
+              <span class="drawer-kicker">İÇİNDEKİLER</span>
+              <h2>Bölümler</h2>
+            </div>
+            <button class="drawer-close icon-btn" data-close-drawer aria-label="Kapat"><span data-icon="x" data-size="18"></span></button>
+          </div>
+          <div class="sidebar-summary" id="sidebar-summary"></div>
+          <div class="sidebar-list" id="sidebar-list"></div>
+          <div class="sidebar-foot">
+            <button id="btn-reset-progress" class="text-btn"><span data-icon="rotate" data-size="14"></span> İlerlemeyi sıfırla</button>
+            <span>İlerlemeniz bu tarayıcıda saklanır.</span>
+          </div>
+        </aside>
+
+        <!-- Ansiklopedi çekmecesi -->
+        <aside id="encyclopedia" class="drawer drawer-right" aria-label="Ansiklopedi" aria-hidden="true">
+          <div class="drawer-head ency-head">
+            <div>
+              <span class="drawer-kicker" id="ency-kicker">ANSİKLOPEDİ</span>
+              <h2 id="ency-title">Derinleşme</h2>
+            </div>
+            <button class="drawer-close icon-btn" data-close-drawer aria-label="Kapat"><span data-icon="x" data-size="18"></span></button>
+          </div>
+          <div class="ency-tabs" role="tablist" aria-label="Ansiklopedi sekmeleri">
+            <button class="ency-tab active" data-tab="deep" role="tab" aria-selected="true" aria-controls="ency-body" id="ency-tab-deep">Derinleşme</button>
+            <button class="ency-tab" data-tab="quiz" role="tab" aria-selected="false" aria-controls="ency-body" id="ency-tab-quiz">Mini Test</button>
+            <button class="ency-tab" data-tab="glossary" role="tab" aria-selected="false" aria-controls="ency-body" id="ency-tab-glossary">Sözlük</button>
+            <button class="ency-tab" data-tab="timeline" role="tab" aria-selected="false" aria-controls="ency-body" id="ency-tab-timeline">Tarihçe</button>
+            <button class="ency-tab" data-tab="checklist" role="tab" aria-selected="false" aria-controls="ency-body" id="ency-tab-checklist">Kontrol</button>
+          </div>
+          <div class="ency-body" id="ency-body" role="tabpanel" aria-labelledby="ency-tab-deep"></div>
+        </aside>
+
+        <!-- Laboratuvar tam ekran katmanı -->
+        <section id="lab-overlay" class="lab-overlay" aria-label="Laboratuvar" aria-hidden="true">
+          <header class="lab-topbar">
+            <div class="lab-top-left">
+              <button id="lab-close" class="icon-btn" aria-label="Laboratuvarı kapat"><span data-icon="arrowLeft" data-size="18"></span></button>
+              <div class="lab-brand">
+                <span class="lab-kicker">İNTERAKTİF LABORATUVAR</span>
+                <strong id="lab-top-title">Osiloskop Tezgâhı</strong>
+              </div>
+            </div>
+            <div class="lab-top-right">
+              <span class="lab-hint"><kbd>Esc</kbd> kapat</span>
+              <button id="lab-open-chapter" class="btn ghost small"><span data-icon="play" data-size="14"></span> İlgili bölümü aç</button>
+            </div>
+          </header>
+          <div class="lab-layout">
+            <nav class="lab-nav" id="lab-nav" aria-label="Laboratuvarlar"></nav>
+            <div class="lab-main" id="lab-main"></div>
+          </div>
+        </section>
+      </div>
+      <div id="sr-status" class="sr-only" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
