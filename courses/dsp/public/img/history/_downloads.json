@@ -1,0 +1,192 @@
+{
+  "fourier": {
+    "file": "img/history/fourier.webp",
+    "title": "File:Fourier2_-_restoration1.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Fourier2_-_restoration1.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Fourier2_-_restoration1.jpg",
+    "license": "Public domain",
+    "artist": "Julien-Léopold Boilly",
+    "sourceWidth": 1619,
+    "sourceHeight": 2048
+  },
+  "nyquist": {
+    "file": "img/history/nyquist.webp",
+    "title": "File:Harry_Nyquist_minnessten.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Harry_Nyquist_minnessten.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Harry_Nyquist_minnessten.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "FredN",
+    "sourceWidth": 3024,
+    "sourceHeight": 4032
+  },
+  "shannon": {
+    "file": "img/history/shannon.webp",
+    "title": "File:C.E._Shannon._Tekniska_museet_43069_(2x3_crop).jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069_(2x3_crop).jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/C.E._Shannon._Tekniska_museet_43069_%282x3_crop%29.jpg",
+    "license": "Public domain",
+    "artist": "Unknown photographer, Bell Telephone Laboratories",
+    "sourceWidth": 1465,
+    "sourceHeight": 2196
+  },
+  "hartley": {
+    "file": "img/history/hartley.webp",
+    "title": "File:Hartley_ralph-vinton-lyon-001.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Hartley_ralph-vinton-lyon-001.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Hartley_ralph-vinton-lyon-001.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "R. V. L. Hartley ailesi arşivi (İngilizce Wikipedia)",
+    "sourceWidth": 611,
+    "sourceHeight": 896
+  },
+  "kalman": {
+    "file": "img/history/kalman.webp",
+    "title": "File:Rudolf_Kalman.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Rudolf_Kalman.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Rudolf_Kalman.jpg",
+    "license": "CC BY-SA 2.0 de",
+    "artist": "Greuel, Gert-Martin",
+    "sourceWidth": 321,
+    "sourceHeight": 300
+  },
+  "tms32020": {
+    "file": "img/history/tms32020.webp",
+    "title": "File:KL_TI_TMS32020.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:KL_TI_TMS32020.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/KL_TI_TMS32020.jpg",
+    "license": "CC BY 3.0",
+    "artist": "Konstantin Lanzet",
+    "sourceWidth": 969,
+    "sourceHeight": 969
+  },
+  "dsp32010": {
+    "file": "img/history/dsp32010.webp",
+    "title": "File:GI_DSP32010_die.JPG",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:GI_DSP32010_die.JPG",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/GI_DSP32010_die.JPG",
+    "license": "CC BY 3.0",
+    "artist": "Pauli Rautakorpi",
+    "sourceWidth": 3710,
+    "sourceHeight": 3153
+  },
+  "dsp-chip": {
+    "file": "img/history/dsp-chip.webp",
+    "title": "File:Digital_Signal_Processor_9997.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Digital_Signal_Processor_9997.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Digital_Signal_Processor_9997.jpg",
+    "license": "CC BY 3.0",
+    "artist": "Ashley Pomeroy",
+    "sourceWidth": 3000,
+    "sourceHeight": 2454
+  },
+  "dsp-guitar": {
+    "file": "img/history/dsp-guitar.webp",
+    "title": "File:Digital_signal_processor_chip_Texas_Instruments_TMS320_built_into_a_guitar_effects_processor_(cropped).jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Digital_signal_processor_chip_Texas_Instruments_TMS320_built_into_a_guitar_effects_processor_(cropped).jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Digital_signal_processor_chip_Texas_Instruments_TMS320_built_into_a_guitar_effects_processor_%28cropped%29.jpg",
+    "license": "CC BY 3.0",
+    "artist": "Mataresephotos",
+    "sourceWidth": 1272,
+    "sourceHeight": 1312
+  },
+  "oscilloscope": {
+    "file": "img/history/oscilloscope.webp",
+    "title": "File:Tektronix_Oscilloscope_475A.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Tektronix_Oscilloscope_475A.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Tektronix_Oscilloscope_475A.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Pittigrilli",
+    "sourceWidth": 2728,
+    "sourceHeight": 1440
+  },
+  "spectrum-analyzer": {
+    "file": "img/history/spectrum-analyzer.webp",
+    "title": "File:Spectrum_analyzer_at_868.8_MHz.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Spectrum_analyzer_at_868.8_MHz.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Spectrum_analyzer_at_868.8_MHz.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Giacomo Alessandroni",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000
+  },
+  "rtl-sdr": {
+    "file": "img/history/rtl-sdr.webp",
+    "title": "File:Rtl-sdr.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Rtl-sdr.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Rtl-sdr.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Joeceads",
+    "sourceWidth": 1280,
+    "sourceHeight": 720
+  },
+  "sdr-dongle": {
+    "file": "img/history/sdr-dongle.webp",
+    "title": "File:DVB-T_USB_dongle_with_RTL2832U_and_R820T_(cropped).jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:DVB-T_USB_dongle_with_RTL2832U_and_R820T_(cropped).jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/DVB-T_USB_dongle_with_RTL2832U_and_R820T_%28cropped%29.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dsimic",
+    "sourceWidth": 879,
+    "sourceHeight": 436
+  },
+  "funcube": {
+    "file": "img/history/funcube.webp",
+    "title": "File:FUNcube_Dongle_Pro.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:FUNcube_Dongle_Pro.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/FUNcube_Dongle_Pro.jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Jeff Keyzer",
+    "sourceWidth": 2910,
+    "sourceHeight": 2183
+  },
+  "perseus": {
+    "file": "img/history/perseus.webp",
+    "title": "File:Perseus_SDR_receiver.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Perseus_SDR_receiver.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Perseus_SDR_receiver.jpg",
+    "license": "CC BY 2.0",
+    "artist": "g7ahn",
+    "sourceWidth": 941,
+    "sourceHeight": 1230
+  },
+  "rad1o": {
+    "file": "img/history/rad1o.webp",
+    "title": "File:Rad1o_(2).jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Rad1o_(2).jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Rad1o_%282%29.jpg",
+    "license": "CC0",
+    "artist": "ubahnverleih",
+    "sourceWidth": 5184,
+    "sourceHeight": 3456
+  },
+  "usb-sdr": {
+    "file": "img/history/usb-sdr.webp",
+    "title": "File:USB-SDR-stick.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:USB-SDR-stick.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/USB-SDR-stick.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Fellegis",
+    "sourceWidth": 1024,
+    "sourceHeight": 768
+  },
+  "nokia-1011": {
+    "file": "img/history/nokia-1011.webp",
+    "title": "File:Nokia_1011.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nokia_1011.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Nokia_1011.jpg",
+    "license": "CC BY 3.0",
+    "artist": "Jkbw",
+    "sourceWidth": 1160,
+    "sourceHeight": 3316
+  },
+  "compact-disc": {
+    "file": "img/history/compact-disc.webp",
+    "title": "File:Compact_Disc.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Compact_Disc.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Compact_Disc.jpg",
+    "license": "CC BY-SA 2.5",
+    "artist": "Arun Kulshreshtha",
+    "sourceWidth": 1500,
+    "sourceHeight": 1500
+  }
+}
