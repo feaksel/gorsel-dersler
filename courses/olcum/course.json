@@ -1,0 +1,76 @@
+{
+  "order": 10,
+  "title1": "SIFIRDAN",
+  "title2": "ÖLÇÜME",
+  "name": "Sıfırdan Ölçüme",
+  "short": "Ölçüme",
+  "fullTitle": "Sıfırdan Ölçüme — Osiloskoptan VNA'ya",
+  "category": "Test & Ölçüm",
+  "track": "donanim",
+  "kicker": "OSİLOSKOPTAN VNA'YA · TEST VE ÖLÇÜM MÜHENDİSLİĞİ",
+  "desc": "Bir ölçümün neden yanlış olabileceğini bilmek, doğru ölçmekten daha değerlidir. Osiloskop, spektrum analizörü, VNA, güç ölçümü, belirsizlik bütçesi ve SCPI otomasyonuyla laboratuvarın gerçek dünyasını adım adım öğren.",
+  "blurb": "Osiloskop, spektrum analizörü, VNA, probe'lar, belirsizlik bütçesi ve SCPI otomasyonuyla doğru ölçmeyi öğren.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "gauge",
+  "accent": "#ffd166",
+  "accent2": "#5ad7e8",
+  "grad": ["#ffe9a8", "#f4b63f"],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan Ölçüme kapak görseli: koyu gece laboratuvarı zemininde canlı osiloskop ekranı, spektrum analizörü, Smith diyagramı ve alt sinyal şeridi; solda 'SIFIRDAN ÖLÇÜME' başlığı.",
+  "features": ["Sesli anlatım", "Karaoke altyazı", "6 lab", "KaTeX derinleşme"],
+  "cardStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "54", "l": "sahne" },
+    { "v": "45:19", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" }
+  ],
+  "modalStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "54", "l": "sahne" },
+    { "v": "45:19", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" },
+    { "v": "26", "l": "soru" },
+    { "v": "150", "l": "terim" }
+  ],
+  "learn": [
+    "Ölçüm hatası, belirsizlik ve kalibrasyon kavramlarını doğru kullanmak",
+    "Osiloskop ve probları bant genişliği, yükleme ve trigger açısından doğru seçmek",
+    "Spektrum analizöründe RBW, DANL ve ortalama ayarlarını yorumlamak",
+    "VNA kalibrasyonu, S-parametreleri ve hata düzeltmeyi uygulamak",
+    "Göz diyagramı/jitter analizi yapmak; SCPI ile otomatik test sistemi kurmak"
+  ],
+  "labs": [
+    "Osiloskop Tezgâhı",
+    "Spektrum Analizörü",
+    "VNA Kalibrasyon & S11",
+    "Belirsizlik Bütçesi Kurucu",
+    "Göz Diyagramı & Jitter",
+    "SCPI Komut Konsolu"
+  ],
+  "extras": [
+    { "k": "Derinleşme", "v": "13 bölüm · KaTeX'li notlar" },
+    { "k": "Mini test", "v": "26 açıklamalı soru" },
+    { "k": "Sözlük", "v": "150 terimlik sözlük" },
+    { "k": "Tarihçe", "v": "16 duraklı görselli zaman çizelgesi" },
+    { "k": "Anlatım", "v": "45:19 Türkçe nöral ses · kelime bazlı altyazı" },
+    { "k": "Arşiv", "v": "Wikimedia Commons'tan 16 gerçek fotoğraf" }
+  ],
+  "chapters": [
+    { "n": "00", "t": "Ölçmenin Felsefesi", "meta": "3 sahne · 02:16", "sub": "Bir ölçümün neden yanlış olabileceğini bilmek, doğru ölçmekten daha değerlidir." },
+    { "n": "01", "t": "Sinyal Kaynakları ve Yük", "meta": "4 sahne · 02:56", "sub": "Dalga üreteci, 50 ohm dünyası, yükleme etkisi ve empedans uyumu." },
+    { "n": "02", "t": "Osiloskop", "meta": "5 sahne · 03:52", "sub": "Görünmeyen sinyali zaman ekseninde görünür kılan cihaz.", "lab": "Osiloskop Tezgâhı" },
+    { "n": "03", "t": "Probe'lar ve Bağlantı", "meta": "4 sahne · 03:09", "sub": "Ölçümün zayıf halkası çoğu zaman probdur.", "lab": "Osiloskop Tezgâhı" },
+    { "n": "04", "t": "Spektrum Analizörü", "meta": "5 sahne · 04:09", "sub": "Sinyalin frekans alanındaki haritası.", "lab": "Spektrum Analizörü" },
+    { "n": "05", "t": "Ağ Analizörü (VNA)", "meta": "5 sahne · 04:16", "sub": "S-parametreleri, Smith diyagramı, SOLT, port uzatma ve de-embed.", "lab": "VNA Kalibrasyon & S11" },
+    { "n": "06", "t": "Güç ve Enerji Ölçümü", "meta": "4 sahne · 03:17", "sub": "Gerilim ve akımdan gerçek güce: sensörler, faz, izolasyon ve verim." },
+    { "n": "07", "t": "Dijital Sinyaller ve Sinyal Bütünlüğü", "meta": "5 sahne · 04:26", "sub": "Göz diyagramı, jitter, kenar hızı, crosstalk ve prob etkisi.", "lab": "Göz Diyagramı & Jitter" },
+    { "n": "08", "t": "Frekans, Zaman ve Sayaçlar", "meta": "3 sahne · 02:39", "sub": "Sayaçlar, saatler, Allan varyansı ve PLL." },
+    { "n": "09", "t": "EMC Ön Ölçüm ve Saha Testi", "meta": "4 sahne · 03:34", "sub": "İletilen ve yayılan emisyonlar, LISN, anten faktörü ve ön uygunluk." },
+    { "n": "10", "t": "Kalibrasyon, İzlenebilirlik, Belirsizlik", "meta": "4 sahne · 03:43", "sub": "ISO/IEC 17025, GUM belirsizlik bütçesi ve karar kuralı.", "lab": "Belirsizlik Bütçesi Kurucu" },
+    { "n": "11", "t": "Otomasyon: SCPI, PyVISA ve Test Dizileri", "meta": "4 sahne · 03:30", "sub": "Enstrümanın dili, VISA bağlantıları ve otomatik test akışı.", "lab": "SCPI Komut Konsolu" },
+    { "n": "12", "t": "Bir Test Sisteminin Doğuşu", "meta": "4 sahne · 03:33", "sub": "Gereksinimden fixture'a, otomatik test istasyonundan güvenilir rapora." }
+  ],
+  "keywords": "olcum test osiloskop spektrum analizoru vna probe rbw danl kalibrasyon belirsizlik scpi pyvisa jitter goz diyagrami emc",
+  "metrics": { "chapters": 13, "scenes": 54, "audioSec": 2719, "labs": 6, "questions": 26, "terms": 150 }
+}
