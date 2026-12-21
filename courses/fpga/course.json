@@ -1,0 +1,212 @@
+{
+  "order": 12,
+  "title1": "SIFIRDAN",
+  "title2": "FPGA'E",
+  "name": "Sıfırdan FPGA'e",
+  "short": "FPGA'e",
+  "fullTitle": "Sıfırdan FPGA'e — Kapıdan RISC-V'e",
+  "category": "Dijital Tasarım & RTL",
+  "track": "dijital",
+  "kicker": "KAPIDAN RISC-V'E · DİJİTAL TASARIM VE HDL",
+  "desc": "Mantık kapılarından kendi RISC-V işlemcine: Boolean cebri, FSM, zamanlama, sentezlenebilir Verilog, pipeline, bellek ve SoC. Dalga formlarını ve CPU adımlarını canlı izleyerek dijital tasarımı öğren.",
+  "blurb": "Kapıdan RISC-V'e: Boolean, FSM, zamanlama, Verilog, pipeline, bellek, AXI ve kendi işlemcin.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "fpga",
+  "accent": "#8f8cff",
+  "accent2": "#5ad7e8",
+  "grad": [
+    "#c0beff",
+    "#6f6bf0"
+  ],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan FPGA'e — Kapıdan RISC-V'e kapak görseli: koyu gece laboratuvarı zemininde parlayan FPGA mantık hücreleri ve RV32I çipi, altta kayan saat dalgası ve bit akışı",
+  "features": [
+    "Sesli anlatım",
+    "Karaoke altyazı",
+    "6 lab",
+    "KaTeX derinleşme"
+  ],
+  "cardStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "56",
+      "l": "sahne"
+    },
+    {
+      "v": "≈ 44 dk",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    }
+  ],
+  "modalStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "56",
+      "l": "sahne"
+    },
+    {
+      "v": "44:08",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    },
+    {
+      "v": "26",
+      "l": "soru"
+    },
+    {
+      "v": "160",
+      "l": "terim"
+    }
+  ],
+  "learn": [
+    "Boolean cebri, kapılar ve CMOS mantığından birleşimsel devrelere geçmek",
+    "Ardışıl devreler, FSM, kurulum-tutma ve metastability konularını kavramak",
+    "Sentezlenebilir Verilog yazmak; testbench ile doğrulamak",
+    "FPGA kaynaklarını (LUT/FF/BRAM/DSP) ve pipeline performansını kullanmak",
+    "RV32I işlemcisini tasarlamak; hazard, cache ve SoC entegrasyonunu anlamak"
+  ],
+  "labs": [
+    "Kapı & Boolean Atölyesi",
+    "FSM Tasarım Tezgâhı",
+    "Zamanlama & Metastabilite",
+    "Pipeline CPU Adım Simülatörü",
+    "FIFO & El Sıkışma",
+    "UART/SPI & Zamanlama Raporu"
+  ],
+  "extras": [
+    {
+      "k": "Derinleşme",
+      "v": "13 bölüm · KaTeX'li notlar (90,7 bin karakter)"
+    },
+    {
+      "k": "Mini test",
+      "v": "26 açıklamalı soru"
+    },
+    {
+      "k": "Sözlük",
+      "v": "160 terimlik sözlük"
+    },
+    {
+      "k": "Tarihçe",
+      "v": "16 duraklı görselli zaman çizelgesi"
+    },
+    {
+      "k": "Anlatım",
+      "v": "44:08 Türkçe nöral ses · kelime bazlı altyazı"
+    },
+    {
+      "k": "Arşiv",
+      "v": "Wikimedia Commons'tan 16 gerçek fotoğraf"
+    }
+  ],
+  "chapters": [
+    {
+      "n": "00",
+      "t": "Dijital Dünyaya Giriş",
+      "meta": "3 sahne · 2:20",
+      "sub": "Analog-dijital sınırı, lojik seviyeler ve neden FPGA?"
+    },
+    {
+      "n": "01",
+      "t": "Boolean Cebri ve Kapılar",
+      "meta": "4 sahne · 2:54",
+      "sub": "Boolean cebri, De Morgan, CMOS kapılar ve Karnaugh ile sadeleştirme",
+      "lab": "Kapı & Boolean Atölyesi"
+    },
+    {
+      "n": "02",
+      "t": "Birleşimsel Devreler",
+      "meta": "4 sahne · 3:02",
+      "sub": "MUX, decoder, toplayıcılar, ALU ve PLA",
+      "lab": "Kapı & Boolean Atölyesi"
+    },
+    {
+      "n": "03",
+      "t": "Ardışıl Devreler ve FSM",
+      "meta": "5 sahne · 3:36",
+      "sub": "Latch/FF, kurulum-tutma, Moore/Mealy FSM ve vardiya yazmacı",
+      "lab": "FSM Tasarım Tezgâhı"
+    },
+    {
+      "n": "04",
+      "t": "Zamanlama, Metastabilite ve CDC",
+      "meta": "5 sahne · 3:48",
+      "sub": "Setup/hold bütçesi, metastabilite, MTBF, 2-FF senkronizasyon ve CDC",
+      "lab": "Zamanlama & Metastabilite"
+    },
+    {
+      "n": "05",
+      "t": "FPGA Mimarisi",
+      "meta": "4 sahne · 3:02",
+      "sub": "LUT6, FF, BRAM, DSP48, yönlendirme, saat ağacı ve aileler"
+    },
+    {
+      "n": "06",
+      "t": "HDL: Sentezlenebilir Verilog",
+      "meta": "5 sahne · 4:02",
+      "sub": "Modül, always_ff/always_comb, parametre, generate ve testbench"
+    },
+    {
+      "n": "07",
+      "t": "Simülasyon ve Doğrulama",
+      "meta": "4 sahne · 3:09",
+      "sub": "Testbench, dalga formu okuma, self-checking ve formal doğrulama"
+    },
+    {
+      "n": "08",
+      "t": "Pipeline ve Performans",
+      "meta": "4 sahne · 3:15",
+      "sub": "Kritik yol, pipeline hızlanması, gecikme–verim ve alan–frekans ödünleşimi",
+      "lab": "Pipeline CPU Adım Simülatörü"
+    },
+    {
+      "n": "09",
+      "t": "Bellek ve Arayüzler",
+      "meta": "4 sahne · 3:21",
+      "sub": "BRAM, FIFO, UART, SPI ve AXI-Lite el sıkışma",
+      "lab": "FIFO & El Sıkışma"
+    },
+    {
+      "n": "10",
+      "t": "İşlemci Tasarımı: RV32I",
+      "meta": "5 sahne · 4:17",
+      "sub": "RV32I kodlama, tek döngü veri yolu, çok döngülü ve pipeline işlemci",
+      "lab": "Pipeline CPU Adım Simülatörü"
+    },
+    {
+      "n": "11",
+      "t": "Riskler, Önbellek ve SoC",
+      "meta": "5 sahne · 3:58",
+      "sub": "İleri besleme, dal tahmini, önbellek ve soft-core SoC"
+    },
+    {
+      "n": "12",
+      "t": "Sentez, STA ve Kart Üzerinde",
+      "meta": "4 sahne · 3:22",
+      "sub": "Sentez, yerleştirme-yönlendirme, STA, ILA ve Basys 3'te ilk ışık",
+      "lab": "UART/SPI & Zamanlama Raporu"
+    }
+  ],
+  "keywords": "fpga dijital tasarım rtl verilog vhdl lut flip flop fsm zamanlama metastability mtbf pipeline risc-v rv32i axi sentez sta karnaugh boolean cmos bram dsp uart spi fifo önbellek",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 56,
+    "audioSec": 2648,
+    "labs": 6,
+    "questions": 26,
+    "terms": 160
+  }
+}
