@@ -1,0 +1,202 @@
+{
+  "order": 16,
+  "title1": "SIFIRDAN",
+  "title2": "SDR'A",
+  "name": "Sıfırdan SDR'a",
+  "short": "SDR'a",
+  "fullTitle": "Sıfırdan SDR'a — Antenden Demodülasyona",
+  "category": "Yazılım Tanımlı Radyo",
+  "track": "haberlesme",
+  "kicker": "ANTENDEN DEMODÜLASYONA · YAZILIMLA TANIMLI RADYO",
+  "desc": "Radyoyu kodla: IQ örneklemeden dijital aşağı çevirmeye, AM/FM'den PSK/QAM/OFDM'e, senkronizasyondan ADS-B ve NOAA APT gibi gerçek sinyallere. Yazılım tanımlı radyonun tüm zincirini spektrum ve waterfall üzerinde canlı izleyerek kur.",
+  "blurb": "Radyoyu kodla: IQ örnekleme, DDC, AM/FM’den QAM/OFDM’e, senkronizasyon, ADS-B ve spektrum izleme.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "radio",
+  "accent": "#4cc9f0",
+  "accent2": "#b48cff",
+  "grad": [
+    "#a5e9fb",
+    "#27b6e3"
+  ],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan SDR'a kapak görseli: canlı FFT spektrumu, waterfall ve SDR alım zinciri",
+  "features": [
+    "Sesli anlatım",
+    "Karaoke altyazı",
+    "6 lab",
+    "KaTeX derinleşme"
+  ],
+  "cardStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "57",
+      "l": "sahne"
+    },
+    {
+      "v": "44:39",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    }
+  ],
+  "modalStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "57",
+      "l": "sahne"
+    },
+    {
+      "v": "44:39",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    },
+    {
+      "v": "26",
+      "l": "soru"
+    },
+    {
+      "v": "152",
+      "l": "terim"
+    }
+  ],
+  "learn": [
+    "IQ temsili, karma sinyaller ve dijital aşağı çevirme zincirini kurmak",
+    "Örnekleme, desimasyon ve spektrum/waterfall okumayı uygulamak",
+    "AM/FM'den PSK/QAM/OFDM'e demodülasyon ve takımyıldız analizi yapmak",
+    "AGC, CFO, zamanlama ve Costas döngüsüyle alıcı senkronizasyonunu çözmek",
+    "ADS-B, NOAA APT gibi gerçek sinyalleri çözmek; spektrum izleme ve yön bulma temellerini atmak"
+  ],
+  "labs": [
+    "IQ Karıştırıcı & Negatif Frekans",
+    "DDC & Desimasyon",
+    "AM/FM Demodülatör Osiloskobu",
+    "Takımyıldız & Sembol Senkronu",
+    "ADS-B / NOAA APT Paket Çözücü",
+    "Spektrum İzleyici & Waterfall"
+  ],
+  "extras": [
+    {
+      "k": "Derinleşme",
+      "v": "13 bölüm · KaTeX'li notlar"
+    },
+    {
+      "k": "Mini test",
+      "v": "26 açıklamalı soru"
+    },
+    {
+      "k": "Sözlük",
+      "v": "152 terimlik sözlük"
+    },
+    {
+      "k": "Tarihçe",
+      "v": "15 duraklı görselli zaman çizelgesi"
+    },
+    {
+      "k": "Anlatım",
+      "v": "44:39 Türkçe nöral ses · kelime bazlı altyazı"
+    },
+    {
+      "k": "Arşiv",
+      "v": "Wikimedia Commons'tan 17 gerçek fotoğraf"
+    }
+  ],
+  "chapters": [
+    {
+      "n": "00",
+      "t": "Radyoyu Yazılımla Yapmak",
+      "meta": "3 sahne · 02:09"
+    },
+    {
+      "n": "01",
+      "t": "Sinyal Zinciri ve SDR Donanımı",
+      "meta": "4 sahne · 03:04"
+    },
+    {
+      "n": "02",
+      "t": "IQ Örnekleme ve Karma Sinyaller",
+      "meta": "5 sahne · 03:53",
+      "sub": "Pozitif ve negatif frekansı ayırt etmenin anahtarı: iki dik kanal ve dönen bir fazör.",
+      "lab": "IQ Karıştırıcı & Negatif Frekans"
+    },
+    {
+      "n": "03",
+      "t": "Örnekleme ve Dijital Aşağı Çevirme",
+      "meta": "5 sahne · 03:52",
+      "lab": "DDC & Desimasyon"
+    },
+    {
+      "n": "04",
+      "t": "Spektrum ve Waterfall",
+      "meta": "4 sahne · 03:08",
+      "lab": "Spektrum İzleyici & Waterfall"
+    },
+    {
+      "n": "05",
+      "t": "Analog Demodülasyon",
+      "meta": "4 sahne · 03:07",
+      "lab": "AM/FM Demodülatör Osiloskobu"
+    },
+    {
+      "n": "06",
+      "t": "Dijital Modülasyon",
+      "meta": "5 sahne · 03:57",
+      "lab": "Takımyıldız & Sembol Senkronu"
+    },
+    {
+      "n": "07",
+      "t": "Senkronizasyon",
+      "meta": "4 sahne · 03:10",
+      "lab": "Takımyıldız & Sembol Senkronu"
+    },
+    {
+      "n": "08",
+      "t": "Kanal Kodlama ve Çerçeveleme",
+      "meta": "4 sahne · 03:06"
+    },
+    {
+      "n": "09",
+      "t": "Yazılım Tanımlı Alıcı",
+      "meta": "5 sahne · 03:46",
+      "lab": "DDC & Desimasyon"
+    },
+    {
+      "n": "10",
+      "t": "Gerçek Sinyaller",
+      "meta": "5 sahne · 04:05",
+      "sub": "Yayın FM’inden ADS-B’ye, NOAA APT’sinden AIS ve amatör bantlara: açık ve yasal yayınları çözmek.",
+      "lab": "ADS-B / NOAA APT Paket Çözücü"
+    },
+    {
+      "n": "11",
+      "t": "Spektrum İzleme, Yön Bulma, Test",
+      "meta": "5 sahne · 04:05",
+      "lab": "Spektrum İzleyici & Waterfall"
+    },
+    {
+      "n": "12",
+      "t": "Sınırlar ve Gelecek",
+      "meta": "4 sahne · 03:16"
+    }
+  ],
+  "keywords": "sdr yazilim tanimli radyo iq ornekleme ddc demodulasyon qam ofdm ads-b noaa apt waterfall spektrum gnu radio hackrf rtl-sdr usrp",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 57,
+    "audioSec": 2679,
+    "labs": 6,
+    "questions": 26,
+    "terms": 152
+  }
+}
