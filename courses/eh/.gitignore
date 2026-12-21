@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.vite/
+__pycache__/
+*.pyc
+*.log
+script/tts-log.txt
+docs/qa/*
+!docs/qa/cover.png
+!docs/qa/ui-cinema.png
+!docs/qa/ui-*.png
+!docs/qa/lab-*.png
+!docs/qa/mobile-*.png
+!docs/qa/tablet-*.png
+.DS_Store
+Thumbs.db
