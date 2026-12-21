@@ -1,0 +1,83 @@
+{
+  "order": 18,
+  "title1": "SIFIRDAN",
+  "title2": "NAVİGASYONA",
+  "name": "Sıfırdan Navigasyona",
+  "short": "Navigasyona",
+  "fullTitle": "Sıfırdan Navigasyona — Pusuladan Kalman'a",
+  "category": "Navigasyon & Sensör Füzyonu",
+  "track": "algilama",
+  "kicker": "PUSULADAN KALMAN'A · ATALETSEL NAVİGASYON VE GNSS",
+  "desc": "Nerede olduğunu nasıl biliyorsun? Manyetometreden jiroskopa, GNSS'ten Kalman filtresine ve INS/GNSS füzyonuna uzanan zinciri kur: sensör hatalarını, koordinat sistemlerini ve durum kestirimini canlı simülasyonlarla öğren.",
+  "blurb": "Pusuladan Kalman'a: IMU, GNSS, koordinat sistemleri, durum kestirimi ve INS/GNSS füzyonu.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "compass",
+  "accent": "#c084fc",
+  "accent2": "#5ad7e8",
+  "grad": ["#e0c8ff", "#a05bf0"],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan Navigasyona kapak görseli: koyu gece laboratuvarı zemininde pusula güllü, yörünge halkalı ve kovaryans elipsli dijital dünya; solda SIFIRDAN NAVİGASYONA başlığı ve Yolculuğu Başlat düğmesi.",
+  "features": ["Sesli anlatım", "Karaoke altyazı", "6 lab", "KaTeX derinleşme"],
+  "cardStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "54", "l": "sahne" },
+    { "v": "45:39", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" }
+  ],
+  "modalStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "54", "l": "sahne" },
+    { "v": "45:39", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" },
+    { "v": "26", "l": "soru" },
+    { "v": "189", "l": "terim" }
+  ],
+  "learn": [
+    "Koordinat sistemleri ve kinematik dönüşümleri eksiksiz uygulamak",
+    "İvmeölçer, jiroskop ve manyetometrenin hata kaynaklarını modellemek",
+    "GNSS ölçüm prensipleri, DOP ve RTK düzeltmelerini anlamak",
+    "Bayes kestirimi, Kalman filtresi ve EKF/UKF'yi gerçek problemlere uygulamak",
+    "INS/GNSS/baro füzyonuyla İHA ve otonom araç navigasyonu kurmak"
+  ],
+  "labs": [
+    "Koordinat Dönüştürücü",
+    "Gyro Entegrasyonu & Drift",
+    "Tamamlayıcı Filtre",
+    "1B Kalman & Ayar Tezgâhı",
+    "EKF Konum & Yönelim",
+    "GNSS DOP & Trilaterasyon"
+  ],
+  "extras": [
+    { "k": "Derinleşme", "v": "13 bölüm · KaTeX'li notlar" },
+    { "k": "Mini test", "v": "26 açıklamalı soru" },
+    { "k": "Sözlük", "v": "189 terimlik sözlük" },
+    { "k": "Tarihçe", "v": "16 duraklı görselli zaman çizelgesi" },
+    { "k": "Anlatım", "v": "45:39 Türkçe nöral ses · kelime bazlı altyazı" },
+    { "k": "Arşiv", "v": "Wikimedia Commons'tan 20 gerçek fotoğraf" }
+  ],
+  "chapters": [
+    { "n": "00", "t": "Neredeyim?", "meta": "3 sahne · 02:01", "sub": "Nerede, hangi yönde ve ne kadar hızla? Navigasyonun temel sorusu" },
+    { "n": "01", "t": "Koordinat Sistemleri ve Kinematik", "meta": "4 sahne · 03:07", "sub": "WGS-84, ECEF, NED/ENU, Euler açıları ve kuaterniyonlar", "lab": "Koordinat Dönüştürücü" },
+    { "n": "02", "t": "Pusula ve Manyetik", "meta": "3 sahne · 02:14", "sub": "Manyetometre, sapma, eğim, hard/soft iron ve kalibrasyon" },
+    { "n": "03", "t": "İvmeölçer ve Jiroskop", "meta": "5 sahne · 03:53", "sub": "MEMS ivmeölçer ve jiroskop: özgül kuvvet, açısal hız, bias", "lab": "Gyro Entegrasyonu & Drift" },
+    { "n": "04", "t": "IMU Hataları ve Kalibrasyon", "meta": "4 sahne · 03:23", "sub": "Bias, ölçek, sıcaklık, rastgele yürüyüş ve Allan varyansı", "lab": "Gyro Entegrasyonu & Drift" },
+    { "n": "05", "t": "Yönelim ve Dead Reckoning", "meta": "4 sahne · 03:29", "sub": "Tutum entegrasyonu, dead reckoning, gimbal lock, Madgwick/Mahony", "lab": "Tamamlayıcı Filtre" },
+    { "n": "06", "t": "GNSS Temelleri", "meta": "5 sahne · 04:13", "sub": "Trilaterasyon, kod/taşıyıcı, DOP, hata kaynakları ve çoklu yol", "lab": "GNSS DOP & Trilaterasyon" },
+    { "n": "07", "t": "Farklı GNSS ve RTK", "meta": "4 sahne · 03:37", "sub": "DGPS, RTK, PPP, SBAS ve çoklu takımyıldız" },
+    { "n": "08", "t": "Olasılık ve Durum Kestirimi", "meta": "5 sahne · 04:28", "sub": "Gauss dağılımı, Bayes, kovaryans elipsi, MAP ve MMSE", "lab": "1B Kalman & Ayar Tezgâhı" },
+    { "n": "09", "t": "Kalman Filtresi", "meta": "5 sahne · 04:34", "sub": "Tahmin + düzeltme, yenilik, kazanç, 1B örnek ve Q/R ayarı", "lab": "1B Kalman & Ayar Tezgâhı" },
+    { "n": "10", "t": "EKF, UKF ve Hata Durumlu Kalman", "meta": "4 sahne · 03:38", "sub": "EKF, Jacobian, UKF sigma noktaları, hata durumlu Kalman", "lab": "EKF Konum & Yönelim" },
+    { "n": "11", "t": "Füzyon: INS/GNSS/Baro/Manyetik", "meta": "4 sahne · 03:31", "sub": "Gevşek/sıkı bağlı füzyon, baro, ZUPT ve faktör grafiği" },
+    { "n": "12", "t": "Navigasyon Uygulamaları", "meta": "4 sahne · 03:31", "sub": "İHA, otonom araç, gemi, denizaltı, füze ve uzay araçları" }
+  ],
+  "keywords": "navigasyon imu gnss gps kalman ekf ukf ins sensör fuzyonu jiroskop ivmeölçer ivmeolcer manyetometre pusula dead reckoning rtk dop koordinat ecef ned kuaterniyon allan varyansı sensör füzyonu",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 54,
+    "audioSec": 2739,
+    "labs": 6,
+    "questions": 26,
+    "terms": 189
+  }
+}
