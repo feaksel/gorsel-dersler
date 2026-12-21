@@ -1,0 +1,326 @@
+[
+  {
+    "id": "ch00-s1",
+    "chapter": 0,
+    "title": "Pilden Devreye",
+    "text": "Bin sekiz yüzde Alessandro Volta, bakır ve çinko levhaları tuzlu suya batırılmış kartonlarla üst üste dizdi ve ilk sürekli elektrik kaynağını yaptı. O günden beri aynı soruyu sorarız: yükü harekete geçiren nedir? Bir coulomb, yaklaşık altı virgül iki çarpı on üzeri on sekiz elektronun yüküdür. Gerilim, birim yükü iki nokta arasında taşımak için harcanan enerjidir; volt olarak ölçülür. Akım ise saniyede geçen yük miktarıdır: bir amper, saniyede bir coulomb demektir. Kapalı bir çevrimde pil bu yükü iter, yük de dirençten geçerken enerjisini ısıya çevirir."
+  },
+  {
+    "id": "ch00-s2",
+    "chapter": 0,
+    "title": "Ohm Yasası: Üçlü Denge",
+    "text": "Georg Simon Ohm, bin sekiz yüz yirmi yedideki çalışmalarında basit ama evrensel bir oran buldu: bir iletkenin uçları arasındaki gerilim, üzerinden geçen akımla doğru orantılıdır. Orantı sabitine direnç diyoruz; birimi ohm'dur. Sağdaki grafikte dört ohm'luk bir direnç var: üzerine on iki volt uyguladığımızda üç amper akar. Direnç iki katına çıkarsa akım yarıya iner; gerilimi iki katına çıkarırsak akım da iki katına çıkar. Akım-gerilim grafiğinin eğimi iletkenliği verir. Direncin tersi olan bu büyüklük, devrenin yükü ne kadar kolay geçirdiğini gösterir. Dikkat edin, Ohm yasası her malzeme için doğrusal değildir; diyot ve ampul gibi elemanlarda direnç gerilimle değişebilir. Ayrıca gerçek bir iletkenin direnci sıcaklıkla artar, çünkü ısınan atomlar elektronların yolunu daha çok keser. Bu yüzden güç hesaplarında direncin sabit kaldığını varsaydığımızı açıkça belirtmek gerekir. İlk devre çözümlerinde birimleri volt, amper ve ohm cinsinden tutmak hata payını en aza indirir. Laboratuvarda ölçtüğünüz değerlerle hesapladığınız değeri karşılaştırmak, modelin sınırlarını görmenin en hızlı yoludur."
+  },
+  {
+    "id": "ch00-s3",
+    "chapter": 0,
+    "title": "Güç ve Isı",
+    "text": "Elektrik enerjisinin ne kadar hızlı harcandığını güç söyler ve birimi vatttır. Bir direncin üzerindeki güç, gerilim ile akımın çarpımına eşittir: on iki volt, dört ohm üzerinden üç amper geçirirse otuz altı vat ısı açığa çıkar. Aynı ifadeyi akım veya gerilimle de yazabiliriz: akımın karesi çarpı direnç ya da gerilimin karesi bölü direnç. Enerji ise gücün zamanla çarpımıdır; watt-saat veya joule cinsinden ölçülür. Dokuz voltluk, beş yüz miliamper-saatlik bir pil yaklaşık dört buçuk vat-saat, yani on altı kilojoule enerji saklar. Güç hesabı, hiçbir parçanın ısınıp yanmaması için ilk güvenlik kontrolüdür."
+  },
+  {
+    "id": "ch00-s4",
+    "chapter": 0,
+    "title": "Ölçmek: Multimetre",
+    "text": "Bir devreyi anlamanın ilk adımı onu doğru ölçmektir. Multimetre, seçtiğiniz kademeye göre voltmetre, ampermetre veya ohmmetre olur. Voltmetre ölçülecek iki noktanın paraleline bağlanır ve yüksek giriş direnci sayesinde devreyi neredeyse hiç yüklemez; iyi bir masaüstü multimetre on megaohm civarındadır. Ampermetre ise akımın geçtiği hattın serisine girer; iç direnci çok düşüktür, çünkü üzerinde gerilim düşürmemesi gerekir. Direnç ölçümü yalnızca enerjisiz devrede yapılır. Kırmızı probun voltaj girişine, siyahın ortak uca takıldığından ve akım ölçerken seri prize geçildiğinden emin olun."
+  },
+  {
+    "id": "ch01-s1",
+    "chapter": 1,
+    "title": "Kirchhoff: Yükün Korunumu",
+    "text": "Gustav Kirchhoff, yükün ve enerjinin korunumunu devre diline çevirdi. Bir düğüm noktasına giren akımların toplamı, çıkan akımların toplamına eşittir; buna akım yasası diyoruz. Soldaki düğüme beş amper giriyorsa, iki ve üç amperlik iki koldan ayrılır: toplam yine beş amperdir. İkinci yasa ise kapalı bir çevrimdeki gerilim düşüşlerinin toplamının sıfır olmasıdır. On iki voltluk kaynak, seri bağlı dört ve altı ohm üzerinde sırasıyla dört virgül sekiz ve yedi virgül iki volt düşürür; toplamı yine on iki volttur. Bu iki yasa, bütün doğrusal devre analizinin temelidir."
+  },
+  {
+    "id": "ch01-s2",
+    "chapter": 1,
+    "title": "Seri, Paralel ve Gerilim Bölücü",
+    "text": "Dirençler seri bağlandığında aynı akım hepsinden geçer ve dirençler toplanır: dört ohm artı altı ohm, on ohm eder. On iki voltta bu, bir virgül iki amper akım demektir. Paralel bağlandığında ise gerilim ortaktır ve dirençlerin tersleri toplanır; altı ohm ile üç ohm paralel bağlanırsa eş değer direnç iki ohm olur. İki dirençli basit bir gerilim bölücü, çıkış gerilimini oranlar: on kiloohm ve beş kiloohm, on iki voltu dörde böler. Ancak çıkışa on beş kiloohm yük bağlarsanız paralel etki devreye girer ve çıkış üç virgül yirmi yedi volta düşer. Yükleme, gerilim bölücülerinin en sık unutulan gerçeğidir. Dikkat edilmesi gereken nokta, gerilim bölücünün yalnızca yüksüzken oranı korumasıdır. Yük direnci bölücü dirençlerine göre çok büyükse hata küçük kalır; en az on kat büyüklük iyi bir başlangıç kuralıdır. Tersine, düşük dirençli bir yük bağlamak çıkışı çökertebilir. Bu yüzden sinyal seviyesi ayarlayacak bölücüleri yüksek dirençli seçmek, ama gürültüye karşı da aşırı yükseltmemek gerekir. Eş değer direnç hesabında paralel kolları önce tek tek hesaplayıp sonra seri toplamak karışıklığı önler."
+  },
+  {
+    "id": "ch01-s3",
+    "chapter": 1,
+    "title": "Thevenin ve Norton: İki Elemana İndirgemek",
+    "text": "Thevenin teoremi der ki: doğrusal iki uçlu bir ağ, bir gerilim kaynağı ile seri bir dirençle tamamen temsil edilebilir. Soldaki on iki voltluk kaynak, altı ohm seri ve üç ohm paralel dirençten oluşan devreye bakalım. Yüksüz çıkış gerilimi, üç ohm üzerindeki dört volttur; kaynak kısa devre edilince görülen eş değer direnç ise altı paralel üç, yani iki ohm'dur. Altı ohm luk yük bağlayınca yük akımı sıfır virgül beş amper, yük gerilimi üç volt olur. Yüke en fazla güç, yük direnci iki ohm'a eşit olduğunda aktarılır: iki vat. Norton eşdeğeri ise aynı devreyi iki amperlik akım kaynağı ve paralel iki ohm ile anlatır."
+  },
+  {
+    "id": "ch01-s4",
+    "chapter": 1,
+    "title": "Süperpozisyon ve Düğüm Analizi",
+    "text": "Birden çok bağımsız kaynak varsa süperpozisyon işimizi kolaylaştırır: her kaynağı tek başına bırakıp katkıları toplarız. Gerilim kaynağını sıfırlamak onu kısa devre, akım kaynağını sıfırlamak ise açık devre yapmak demektir. Ortadaki düğümde üç kol var: on iki voltluk kaynaktan altı ohm, altı voltluk kaynaktan üç ohm ve toprağa dört ohm. On iki volt tek başına iki virgül altmış yedi volt, altı volt tek başına yine iki virgül altmış yedi volt katkı verir; toplam beş virgül otuz üç volttur. Aynı sonuca düğüm analiziyle de ulaşırız: düğüm denklemlerini matrise yazıp çözmek, büyük devrelerde en güvenilir yöntemdir."
+  },
+  {
+    "id": "ch02-s1",
+    "chapter": 2,
+    "title": "Kondansatör: Yük Deposu",
+    "text": "Kondansatör, iki iletken plaka ve aralarındaki yalıtkan dielektrikten oluşur. Gerilim uyguladığınızda bir plakada pozitif, diğerinde eşit miktarda negatif yük birikir. Depolanan yük, kapasite ile gerilimin çarpımıdır: yüz mikrofaradlık bir kondansatör on altı volta şarj edilirse bir virgül altı milicoulomb yük toplar. Depolanan enerji ise bir bölü iki çarpı kapasite çarpı gerilimin karesidir; aynı örnekte on iki virgül sekiz milijoule. Dielektrik malzeme, plakalar arasındaki alanı zayıflatıp kapasiteyi artırır. Elektrolitik kondansatörlerin kutuplu olması boşuna değildir: ters gerilim dielektrik katmanı bozar. Kapasite plaka alanıyla doğru, plakalar arası uzaklıkla ters orantılıdır; dielektrik sabiti de kapasiteyi çarpar. Bu yüzden aynı hacimde daha ince dielektrik ve daha büyük yüzey alanı daha çok yük depolar. Kondansatörler gerilim sınırına ulaşınca dielektrik delinir ve kısa devre olur; elektrolitiklerde kutupları ters bağlamak da aynı sonu bozar. Seramik kondansatörler yüksek frekansta iyidir ama sıcaklık ve gerilimle kapasitelerini kaybedebilir. Doğru parçayı seçmek için yalnız kapasite değerine değil, dielektrik sınıfına ve gerilim payına da bakılır."
+  },
+  {
+    "id": "ch02-s2",
+    "chapter": 2,
+    "title": "RC Devresi: Zaman Sabiti",
+    "text": "Bir kondansatörü direnç üzerinden şarj edelim: gerilim aniden yükselmez, üstel bir eğriyle hedefe yaklaşır. R çarpı C çarpımına zaman sabiti denir ve eğrinin karakterini belirler. On kiloohm ile yüz mikrofarad bir saniyelik zaman sabiti verir. Bir zaman sabiti sonunda kondansatör kaynak geriliminin yüzde altmış üç virgül ikisine ulaşır; beş zaman sabiti sonra yüzde doksan dokuz virgül üçü aşılmıştır. Şarj akımı ise başlangıçta en büyüktür ve aynı hızla söner. Deşarj da aynı üstel yasayla olur; bu yüzden RC devreleri gecikme, filtre ve zamanlayıcı olarak her yerde karşımıza çıkar."
+  },
+  {
+    "id": "ch02-s3",
+    "chapter": 2,
+    "title": "İndüktör ve RL: Akımın Ataleti",
+    "text": "İndüktör, telin sarıldığı bobin ve çevresinde oluşan manyetik alandır. Üzerindeki gerilim, akımın değişim hızıyla doğru orantılıdır: on milihenrilik bir bobinin akımı saniyede bir amper artarsa on milivolt gerilim doğurur. Akım iki amperken bobinde depolanan enerji bir bölü iki çarpı L çarpı akımın karesi, yani yirmi milijoule olur. RL devresinde akım aniden yükselemez; yüz milihenri ve on ohm, on milisaniyelik zaman sabiti verir ve akım bir zaman sabiti sonra yüzde altmış üç virgül ikiye ulaşır. Bobinin akımını aniden kesmek yüksek gerilim üretir; bu yüzden röle ve motorlara paralel koruma diyodu koyarız."
+  },
+  {
+    "id": "ch02-s4",
+    "chapter": 2,
+    "title": "Empedans ve RC Filtresi",
+    "text": "Alternatif akımda kondansatör ve indüktör, frekansa bağlı direnç gösterir. Kondansatörün empedansı bir bölü iki pi frekans çarpı kapasitedir; yüz mikrofarad elli hertzde yaklaşık otuz iki ohm'dur. İndüktörünki ise iki pi frekans çarpı endüktanstır; on milihenri bir kilohertzde altmış üç ohm eder. Yani kondansatör yüksek frekansları kısa devreye yakın geçirir, indüktör ise yüksek frekanslara kapıyı kapatır. Bir kiloohm ve yüz nanofarad ile kurulan RC alçak geçiren filtrenin kesim frekansı bir bölü iki pi R C ile bin beş yüz doksan iki hertz çıkar. Kesim frekansında çıkış, girişin yüzde yetmişine, yani eksi üç desibele düşer."
+  },
+  {
+    "id": "ch03-s1",
+    "chapter": 3,
+    "title": "PN Eklemi ve Band Diyagramı",
+    "text": "Saf silikon kristalinin iletkenliği oda sıcaklığında sınırlıdır; çünkü elektronlar valans bandından iletim bandına geçmek için yaklaşık bir virgül on iki elektronvolt enerjiye ihtiyaç duyar. Az miktarda beş değerlikli fosfor katarsak fazla elektronlar donör olur ve N tipi bölge oluşur; üç değerlikli bor katarsak eksik bağlar yani boşluklar P tipi bölgeyi doğurur. Bu iki bölgeyi birleştirdiğimizde eklemde elektronlar ve boşluklar karşılıklı yayılır, geride hareketli yük kalmayan bir tükenim bölgesi ve yaklaşık sıfır virgül yedi voltluk iç potansiyel bariyer oluşur. İleri beslemede bariyer alçalır, ters beslemede yükselir."
+  },
+  {
+    "id": "ch03-s2",
+    "chapter": 3,
+    "title": "Diyodun I-V Eğrisi: Tek Yönlü Kapı",
+    "text": "Diyot, PN ekleminin iki uçlu hâlidir ve akımı temelde tek yönde geçirir. İleri gerilim sıfırdan yükselirken başlangıçta neredeyse hiç akım akmaz; yaklaşık sıfır virgül altı ile sıfır virgül yedi volt arasında dirsek noktası geçilir ve akım üstel olarak artar. Bu davranışı Shockley denklemi anlatır: doyum akımı çarpı e üzeri V bölü n çarpı termal gerilim eksi bir. Oda sıcaklığında termal gerilim yaklaşık yirmi altı milivolttur. Ters yönde ise yalnızca nanoamper mertebesinde kaçak akım geçer; ters gerilim çok artarsa zener veya çığ kırılması başlar. Tarihte Fleming'in 1904 valfi ve De Forest'in 1906 triyodu, bu tek yönlü kapının ilk elektronik örnekleriydi."
+  },
+  {
+    "id": "ch03-s3",
+    "chapter": 3,
+    "title": "Doğrultma: AC’den DC’ye",
+    "text": "Şebekeden gelen alternatif gerilimi tek yönlü akıma çevirmenin yolu doğrultucudan geçer. On iki volt efektif değerindeki bir kaynağın tepe gerilimi on altı virgül doksan yedi volttur. Yarım dalga doğrultucu yalnızca pozitif yarım dalgayı geçirir; ideal diyotla ortalama çıkış beş virgül kırk volt, sıfır virgül yedi voltluk diyot düşüşüyle beş virgül on sekiz volttur. Köprü doğrultucuda dört diyot ikişerli gruplar hâlinde iletime girer ve her iki yarım dalga yüke aynı yönde akar; tepe çıkış on beş virgül elli yedi volta, dalgalanma frekansı yüz hertz'e çıkar. Çıkışa büyük bir kondansatör bağlayınca tepe aralarında yük beslenir ve dalgalanma küçülür. Kapasitörlü filtrenin dalgalanmasını azaltmak için kapasiteyi büyütmek, yük akımını düşürmek veya doğrultucuyu tam dalgaya çevirmek gerekir. Dalgalanma tepe arası gerilim yaklaşık yük akımı bölü dalgalanma frekansı çarpı kapasitedir. Bu yüzden köprü doğrultucu aynı kapasite ve yükte dalgalanmayı yarıya indirir; çünkü dalgalanma frekansı elli hertzden yüz hertz'e çıkar. Diyotların tepe ters gerilimi ve ilk şarj anındaki akım darbesi de gözden kaçmamalıdır. Pratik güç kaynağı tasarımında diyot akımı, kapasitörün dalga akımı ve trafo direnci birlikte hesaplanır."
+  },
+  {
+    "id": "ch03-s4",
+    "chapter": 3,
+    "title": "Zener, LED ve Gerçek Diyotlar",
+    "text": "Ters kırılma bölgesi de işe yarar: zener diyodu, kırılma geriliminde hemen hemen sabit bir gerilim tutar. On iki volttan iki yüz yirmi ohm üzerinden beslenen beş virgül bir voltluk zener, bir kiloohm yüke yirmi altı miliamper akıtır ve yükün geri kalanını regüle eder. Işık yayan diyot ise doğru yönlü akımda elektron-boşluk birleşmesinden foton üretir; kırmızı bir LED'in ileri gerilimi yaklaşık iki volt, mavi LED'in üç volt civarındadır. Beş volttan on beş miliamperle sürmek için seri direnç iki yüz ohm olur. Schottky diyotları düşük düşüş, TVS diyotları ise aşırı gerilim koruması için kullanılır."
+  },
+  {
+    "id": "ch04-s1",
+    "chapter": 4,
+    "title": "Üç Bölgeli Silikon: NPN ve PNP",
+    "text": "Bin dokuz yüz kırk yedide Bell Laboratuvarlarında John Bardeen ve Walter Brattain nokta temaslı ilk transistörü yaptı; kısa süre sonra William Shockley bağlantı tipi transistörü geliştirdi. Bugün kullandığımız bipolar transistör, ince bir baz bölgesiyle ayrılmış iki PN ekleminden oluşur: NPN veya PNP. Emetörden giren elektronların büyük kısmı ince bazdan geçip kollektöre ulaşır; bazdan çıkan küçük kontrol akımı bu büyük akımı yönetir. Emetör akımı, kollektör ve baz akımlarının toplamıdır. Akım kazancı beta yüz elli ise yirmi mikroamperlik baz akımı üç miliamper kollektör akımı açar."
+  },
+  {
+    "id": "ch04-s2",
+    "chapter": 4,
+    "title": "Çalışma Bölgeleri ve Karakteristikler",
+    "text": "Transistörün davranışını çıkış karakteristik eğrileriyle okuruz: yatay eksen kollektör-emetör gerilimi, düşey eksen kollektör akımı. Baz akımı sıfırken transistör kesimdedir; kollektör ile emetör arası açık bir anahtar gibidir. Baz akımı verildiğinde aktif bölgede eğriler yataylaşır: kollektör akımı büyük ölçüde baz akımına bağlıdır ve transistör akım kontrollü bir kaynak gibi davranır. Kollektör-emetör gerilimi sıfır virgül iki volt civarının altına düşerse doyum bölgesine geçilir; transistör burada kapalı bir anahtar gibi çalışır. Yük doğrusu, besleme ve dirençlerin çizdiği sınırı gösterir; çalışma noktası bu doğru ile seçilen baz akımının kesişimidir."
+  },
+  {
+    "id": "ch04-s3",
+    "chapter": 4,
+    "title": "Q Noktası ve Gerilim Bölücülü Önyargı",
+    "text": "Yükselteç tasarımının kalbi, transistörü aktif bölgenin ortasında kararlı tutmaktır. On iki volt besleme, kırk yedi ve on kiloohm'luk gerilim bölücü, iki virgül iki kiloohm kollektör ve bir kiloohm emetör direnciyle klasik bir önyargı devresi kuralım. Baz tarafının Thevenin eşdeğeri iki virgül on bir volt ve sekiz virgül iki kiloohm'dur. Baz-emetör düşüşü sıfır virgül yedi volt alınınca baz akımı yaklaşık sekiz virgül sekiz mikroamper, kollektör akımı bir virgül otuz iki miliamper bulunur. Kollektör-emetör gerilimi yedi virgül yetmiş altı volt olur; yani Q noktası yük doğrusunun sağlıklı bir yerindedir. Emetör direnci negatif geri besleme sağlar. Q noktasını yerleştirirken iki uçtan yeterince uzaklaşmak gerekir: doyum sınırına çok yaklaşan bir kollektör gerilimi negatif yarım dalgada kırpılır, kesime yaklaşan bir akım ise pozitif yarım dalgayı kırpar. Bu yüzden sinyal salınımını yük doğrusu üzerinde simetrik tutacak şekilde önyargı seçilir. Emetör direnci sıcaklık ve beta değişimini geri beslemeyle dengelemekle kalmaz, aynı zamanda giriş empedansını artırır ve kazancı öngörülebilir kılar. Ancak üzerindeki DC gerilim düşüşü besleme payını yer; çok büyük seçilirse çıkış salınımı daralır."
+  },
+  {
+    "id": "ch04-s4",
+    "chapter": 4,
+    "title": "Ortak Emetör ve Sıcaklık",
+    "text": "Ortak emetör yükselteci, bazdan verilen küçük sinyali kollektörden büyütülmüş ama ters fazlı olarak verir. Toplam transfer iletkenliği gm, kollektör akımının termal gerilime bölümüyle bulunur; bir virgül otuz iki miliamperde yaklaşık elli bir milisiemens'tir. Emetör direnci kondansatörle kısa devre edilirse gerilim kazancı eksi gm çarpı kollektör direnci olur ve yüzü aşar. Emetör direnci baypas edilmezse kazanç eksi iki civarına iner, ama devre doğrusallaşır ve kararlılık artar. Sıcaklık arttıkça baz-emetör düşüşü her santigrat derecede yaklaşık iki milivolt azalır, beta ise yükselir; emetör direnci bu kaymayı dizginler."
+  },
+  {
+    "id": "ch05-s1",
+    "chapter": 5,
+    "title": "Alan Etkili Kapı: NMOS ve PMOS",
+    "text": "MOSFET, metal-oksit-yarı iletken yapısının kısaltmasıdır; adı da yapısını anlatır. Kapı elektrodu, silikon dioksit yalıtkanıyla kanaldan ayrılmıştır; bu yüzden kapıdan neredeyse hiç doğru akım akmaz. NMOS'ta kaynak ve savak bölgeleri N tipidir; kapıya kaynağa göre eşik geriliminin üzerinde pozitif gerilim uygulandığında yalıtkanın altında elektron kanalı oluşur ve akım geçer. PMOS bunun tersidir: negatif kapı gerilimi boşluk kanalı açar. Eşik gerilimi tipik olarak bir ila iki volt civarındadır. Kapıyı gerilimle kontrol ettiğimiz için giriş direnci gigaohm mertebesine çıkar; MOSFET bu yüzden hem dijital hem güç elektroniğinin temelidir."
+  },
+  {
+    "id": "ch05-s2",
+    "chapter": 5,
+    "title": "Eşik, Doyum ve Kare Yasası",
+    "text": "NMOS'un transfer eğrisi eşik gerilimine kadar sıfırdır; eşik aşıldıktan sonra savak akımı, aşırı sürme geriliminin karesiyle artar. Doyum bölgesinde akım, bir bölü iki çarpı iletkenlik parametresi çarpı kapı-savak gerilimi eksi eşik geriliminin karesiyle verilir. İletkenlik parametresi iki miliamper bölü volt kare ve eşik bir virgül beş volt ise, kapıya iki virgül beş volt uygulamak bir voltluk aşırı sürme, yani bir miliamper savak akımı demektir. Savak direnci iki virgül iki kiloohm ve besleme on iki volt olduğunda savak gerilimi dokuz virgül sekiz volt kalır. Küçük sinyal iletkenliği gm, iletkenlik parametresi çarpı aşırı sürme gerilimine eşittir ve burada iki milisiemens'tir. Doyum ile triyot arasındaki sınırı gösteren eğri, Vds eşittir Vov denklemidir. Bu sınırın solunda MOSFET gerilim kontrollü bir direnç gibi davranır ve küçük Vds için kanal direnci yaklaşık bir bölü k çarpı Vov olur. Sağında ise akım artık Vds'ten neredeyse bağımsızdır; yalnız kanal boyu kısalması nedeniyle hafifçe artar. Analog yükselteçlerde transistörü doyumda tutmak, çıkıştan yüksek dirençli bir akım kaynağı görmek demektir. Anahtar olarak kullanırken ise Vgs'i eşiğin çok altına veya çok üstüne sürmek kayıpları küçük tutar. Kapı kapasitesini şarj etmek için gereken akım, anahtarlama hızını belirler."
+  },
+  {
+    "id": "ch05-s3",
+    "chapter": 5,
+    "title": "MOSFET Anahtar ve CMOS İnverter",
+    "text": "Dijital dünyada MOSFET bir anahtar olarak çalışır. NMOS'u alçak tarafta kullanırsak kapı gerilimi yükseldiğinde kanal açar; açık direnci elli miliohm olan bir MOSFET bir amper taşıdığında yalnızca elli milivolt düşer ve elli miliwat kaybeder. Bu yüzden güç dönüştürücülerde ve motor sürücülerinde MOSFET vazgeçilmezdir. CMOS invertörde ise üstte PMOS, altta NMOS bulunur; giriş düşükken PMOS iletir, yüksekken NMOS iletir ve statik durumda neredeyse hiç akım akmaz. Dinamik güç tüketimi, anahtarlama etkinliği çarpı yük kapasitesi çarpı besleme geriliminin karesi çarpı frekansla hesaplanır; on pikofarad, üç virgül üç volt, yüz megaherz ve yüzde yirmi etkinlikte bu iki virgül iki miliwatttır."
+  },
+  {
+    "id": "ch05-s4",
+    "chapter": 5,
+    "title": "BJT mi MOSFET mi?",
+    "text": "İki transistör ailesi de kazanç ve anahtarlama yapar; seçimi uygulama belirler. BJT akımla kontrol edilir, giriş direnci düşüktür, eşik ve iletkenlik eşleşmesi iyidir, düşük gürültülü analog ve akım aynaları için idealdir. MOSFET ise gerilimle kontrol edilir, giriş direnci çok yüksektir, hızlı anahtarlanır ve paralel bağlanması kolaydır; dijital devrelerin, PWM güç katlarının ve anahtarlamalı kaynakların bel kemiğidir. MOSFET'in kapı kapasitesi sürme devresi ister, eşik gerilimi sıcaklıkla düşer ve statik elektriğe duyarlıdır. Yüksek gerilimli güçte IGBT, çok yüksek frekansta ise galyum nitrür ve silisyum karbür MOSFET'ler öne çıkar."
+  },
+  {
+    "id": "ch06-s1",
+    "chapter": 6,
+    "title": "Küçük Sinyal Modeli: gm ve rπ",
+    "text": "Bir yükselteç, DC önyargının üzerine binen küçük bir salınımı büyütür. Bu yüzden transistörü çalışma noktası etrafında doğrusallaştırırız. Küçük sinyal modelinde baz-emetör arasında r pi direnci, kollektör-emetör arasında ise gm çarpı v pi akım kaynağı bulunur. Kollektör akımı bir miliamper ve termal gerilim yirmi beş virgül sekiz milivolt ise gm yaklaşık otuz sekiz virgül yedi milisiemens'tir. Akım kazancı yüz olan bir transistörde r pi, beta bölü gm ile iki virgül elli dokuz kiloohm çıkar. Erken gerilimi yüz volt alırsak çıkış direnci ro yüz kiloohm olur. Bu üç parametre, herhangi bir küçük sinyal kazancını hesaplamaya yeter."
+  },
+  {
+    "id": "ch06-s2",
+    "chapter": 6,
+    "title": "Kazanç, Desibel ve Bant Genişliği",
+    "text": "Gerilim kazancı, çıkış salınımının giriş salınımına oranıdır; negatif işaret fazın ters döndüğünü gösterir. Yüz kat kazanç, desibel ölçeğinde yirmi logaritma yüz, yani kırk desibeldir. Gerçek yükselteçler her frekansta aynı kazancı vermez: kuplaj kondansatörü alçak frekansları, transistörün iç kapasiteleri ise yüksek frekansları keser. Kazancın tepe değerinin yüzde yetmişine düştüğü nokta eksi üç desibel kesim frekansıdır. Bir mikrofaradlık kuplaj kondansatörü on kiloohm giriş direnciyle on beş virgül dokuz hertzlik alt kesim yapar. Kazanç-bant genişliği çarpımı sabittir: yüz megaherzlik bir yükselteçte kazancı yüze indirirseniz bant genişliği bir megaherz olur. Desibel ölçeği, çarpımsal oranları toplamsal hale getirdiği için kazancı kat kat hesaplamayı kolaylaştırır: iki kat kazanç üst üste eklenen altı desibel demektir. Bant genişliği daralırken sinyalin fazı da frekansa göre kayar; her kutup doksan dereceye kadar faz kayması ekler. Yükselteci zincirlerken bant genişliklerini çarpmak yerine her katın zaman sabitini ayrı ayrı hesaplamak gerekir; baskın olan en yavaş kutup toplam bant genişliğini belirler. Bu yüzden yüksek hızlı tasarımlarda ilk katı küçük kazançlı ve geniş bantlı seçmek, sonraki katlarda kazancı artırmak yaygın bir stratejidir."
+  },
+  {
+    "id": "ch06-s3",
+    "chapter": 6,
+    "title": "Kaskat Yükselteçler ve Tampon",
+    "text": "Tek bir transistör kazancı sınırlıdır; daha fazlası için katları zincirleriz. İki ortak emetör katı seri bağlanırsa kazançlar çarpılır: yüz çarpı yüz, on bin kat, yani seksen desibel. Ama katlar birbirini yükler; ikinci katın giriş direnci birinci katın kollektör direnciyle paralel görünür ve kazancı düşürür. Bu yüzden aralara tampon koyarız: ortak kollektör, yani emetör izleyici, kazancı bir civarında tutarken yüksek giriş ve düşük çıkış direnci sunar. MOSFET'te karşılığı ortak savak, ardından ortak kaynak katıdır; kaskat yapıda bir transistörü ortak baz olarak dizmek Miller etkisini azaltır ve bant genişliğini açar. İyi bir yükselteç, kazanç kadar empedans uyumunu da düşünür."
+  },
+  {
+    "id": "ch06-s4",
+    "chapter": 6,
+    "title": "Güç Sınıfları: A, AB, B ve D",
+    "text": "Çıkış katı, yükseltilen sinyali hoparlöre veya motora güç olarak teslim eder. Sınıf A yükselteçte transistör sinyalin tamamı boyunca iletimde kalır; doğrusallık mükemmeldir ama verim dirençli yükte en fazla yüzde yirmi beş, bobinli yükte yüzde ellidir. Sınıf B itme-çekme düzeninde iki transistör yarım dalgaları sırayla işler; teorik verim yüzde yetmiş sekiz virgül beşe çıkar, ancak sıfır geçişinde çaprazlama bozulması doğar. Sınıf AB, küçük bir öngerilim akımıyla bu bozulmayı azaltır ve ses yükselteçlerinin standardıdır. Sınıf D ise transistörleri anahtar olarak yüksek hızda açıp kapatır; verim yüzde doksanları aşar, çıkıştaki darbe genişliği modülasyonlu sinyal alçak geçiren filtreyle geri kazanılır."
+  },
+  {
+    "id": "ch07-s1",
+    "chapter": 7,
+    "title": "Negatif Geri Besleme: İlaç Gibi",
+    "text": "Negatif geri besleme, çıkıştan ölçülen bir kısmı girişten çıkarır; böylece devre kendi hatasını düzeltir. Açık çevrim kazancı A ve geri besleme oranı beta ise kapalı çevrim kazancı A bölü bir artı A beta olur. Payda birden çok büyükse kazanç neredeyse yalnızca beta'ya, yani dış dirençlerin oranına bağlı kalır. Açık çevrim kazancı yüz bin ve beta yüzde bir ise kapalı çevrim kazancı yaklaşık yüz olur; kazanç hatası binde bir civarındadır. Döngü kazancı A beta büyüdükçe transistörün sıcaklıkla değişen parametreleri, üretim toleransları ve bozulma bastırılır. Bedeli ise kazançtan feragat etmektir; mühendislik bu takası bilinçli yapar."
+  },
+  {
+    "id": "ch07-s2",
+    "chapter": 7,
+    "title": "Bant Genişliği ve Empedanslar",
+    "text": "Geri besleme kazancı düşürürken bant genişliğini hemen hemen aynı oranda açar. Açık çevrim kazancı yüz desibel ve ilk kutup on hertz olan bir yükselteci düşünelim; kazanç-bant çarpımı yaklaşık bir megahertz'tir. Kazancı yüze indirirsek kapalı çevrim bant genişliği on kilohertze çıkar. Aynı döngü kazancı bozulmayı, gürültüyü ve besleme dalgalanmasının etkisini de bastırır. Empedanslarda ise seri geri besleme giriş direncini bir artı A beta kat büyütür, paralel geri besleme küçültür; çıkıştan gerilim örnekleyen düzen çıkış direncini aynı oranda düşürür. İdeal op-amp devrelerinin yüksek giriş, sıfıra yakın çıkış direnci bu geri besleme mimarisinden doğar. Geri besleme, doğrusal olmayan transistör eğrisini düzleştirirken harmonik bozulmayı da döngü kazancı kadar azaltır. Ancak bunun bedeli, açık çevrimdeki çok yüksek kazancı kullanmayı bırakmaktır; kapalı çevrim kazancı artık yalnız geri besleme ağıyla belirlenir. Eğer geri besleme ağı frekansa bağlıysa, yüksek frekanslarda beta değeri değişir ve kazanç yeniden yükselmeye başlar; bu da kararlılığı tehdit eder. Bu nedenle bant genişliğini genişletmek isterken döngü kazancının yeterli olduğu frekans aralığında kaldığımızdan emin oluruz. Doğru tasarım, kazanç ile kararlılık arasındaki dengeyi bilinçle kurar."
+  },
+  {
+    "id": "ch07-s3",
+    "chapter": 7,
+    "title": "Dört Geri Besleme Topolojisi",
+    "text": "Geri beslemeyi girişte seri veya paralel, çıkışta gerilim veya akım örnekleyerek birleştiririz; dört temel topoloji ortaya çıkar. Seri-paralel, yani gerilim-serisi geri besleme giriş direncini büyütür, çıkış direncini küçültür; evirmeyen op-amp yükselteci buna örnektir. Paralel-paralel, yani gerilim-şönt geri besleme hem giriş hem çıkış direncini düşürür; eviren yükselteç ve transempedans yükselteçleri bu sınıftadır. Seri-seri düzen çıkış direncini artırıp akım kaynağı gibi davranır; transiletkenlik yükselteçlerinde kullanılır. Paralel-seri topoloji ise akım kazancı sunar. Doğru topolojiyi seçmek, sinyal kaynağının ve yükün empedansına bakmakla başlar."
+  },
+  {
+    "id": "ch07-s4",
+    "chapter": 7,
+    "title": "Kararlılık, Barkhausen ve Osilatörler",
+    "text": "Geri besleme her zaman dost değildir: frekansa bağlı faz kayması yüz seksen dereceyi aştığında negatif geri besleme pozitife dönüşür ve devre osilasyona girebilir. Kararlılık için kazanç marjı ve faz marjı ölçülür; iyi bir tasarımda faz marjı en az kırk beş ila altmış derece olmalıdır. Tersine, osilatör yapmak istiyorsak bunu bilinçli olarak tasarlarız: Barkhausen kriteri, döngü kazancının frekansta bire eşit ve toplam faz kaymasının sıfır veya üç yüz altmış derece olmasını ister. Wien köprüsü osilatöründe on kiloohm ve on nanofaradlık RC ağı bin beş yüz doksan iki hertzde sıfır faz verir; yükselteç kazancı tam olarak üç ayarlanır ve sinüs dalgası kendiliğinden doğar."
+  },
+  {
+    "id": "ch08-s1",
+    "chapter": 8,
+    "title": "İdeal Op-Amp ve Altın Kurallar",
+    "text": "Operasyonel yükselteç, adını analog hesaplama çağındaki toplama, çarpma ve integral işlemlerinden alır. İdeal modelde açık çevrim kazancı sonsuz, giriş direnci sonsuz, çıkış direnci sıfır ve bant genişliği sonsuzdur. Negatif geri besleme kurulduğunda bu soyutlama iki altın kurala indirgenir: girişler arasındaki gerilim farkı sıfır olur, yani sanal kısa devre oluşur; ve op-amp girişlerine akım akmaz. Gerçek bir 741'de açık çevrim kazancı yüz desibelin üzerinde, kazanç-bant çarpımı yaklaşık bir megahertz, slew hızı ise yarım volt bölü mikrosaniye civarındadır. Yine de besleme rayları sınırlıdır; çıkış hiçbir zaman besleme gerilimini aşamaz."
+  },
+  {
+    "id": "ch08-s2",
+    "chapter": 8,
+    "title": "Eviren ve Evirmeyen Yükselteçler",
+    "text": "Eviren yükselteçte giriş gerilimi giriş direnci üzerinden eksi girişe gelir; artı giriş topraklanmıştır, dolayısıyla eksi giriş sanal toprakta tutulur. Kazanç, eksi geri besleme direncinin giriş direncine bölümüdür. Yirmi iki kiloohm ve iki virgül iki kiloohm kazancı eksi on yapar; yarım voltluk bir giriş, beş voltluk ters fazlı bir çıkışa dönüşür. Evirmeyen düzenin girişi artı uca verilir; kazanç bir artı geri besleme direncinin toprak direncine oranıdır. On sekiz kiloohm ve iki kiloohm yine on kat kazanç verir ama çıkış girişle aynı fazdadır ve giriş direnci çok yüksektir. Her iki devrede de çıkış, besleme raylarına sıfır virgül bir ila iki volt kala doyuma girer. Eviren yükseltecin giriş direnci büyük ölçüde giriş direnci R_in ile sınırlıdır; bu yüzden yüksek empedanslı sensörleri doğrudan bağlamak sinyali zayıflatır. Evirmeyen düzen ise girişi doğrudan op-amp'ın yüksek dirençli artı girişine verir, dolayısıyla çok daha az yük getirir. Kazancı ayarlamak için geri besleme direncini değiştirmek kolaydır, ancak çok yüksek kazançlarda bant genişliği kazanç-bant çarpımı nedeniyle daralır. Ayrıca giriş gerilimi besleme raylarının dışına yaklaşırsa giriş katı doğrusal çalışmaz; ortak mod aralığı veri sayfasından kontrol edilmelidir. Çıkış akımı da yüke yetmelidir; aksi hâlde gerilim düşer ve kırpılma başlar."
+  },
+  {
+    "id": "ch08-s3",
+    "chapter": 8,
+    "title": "Toplayıcı, Fark Alıcı ve Enstrümantasyon",
+    "text": "Sanal toprak harika bir toplama noktasıdır: birden çok giriş kendi dirençleriyle eksi girişe akar, toplam akım geri besleme direncinden geçer ve gerilimler ağırlıklı olarak toplanır. On kiloohm geri besleme, on kiloohm ve yirmi kiloohm giriş dirençleriyle iki volt ve bir voltluk girişler eksi iki virgül beş voltluk çıkış verir. Fark alıcı ise iki girişin farkını yükseltir; dört direncin oranı tam eşleşmezse ortak mod sinyali sızar, bu yüzden CMRR direnç toleransına çok duyarlıdır. Enstrümantasyon yükselteci üç op-amp ve tek bir kazanç direnciyle bu sorunu çözer; sensör köprülerinde, tıbbi cihazlarda ve endüstriyel ölçümde standarttır."
+  },
+  {
+    "id": "ch08-s4",
+    "chapter": 8,
+    "title": "İntegral, Türev ve Dalga Şekillendirme",
+    "text": "Geri besleme koluna kondansatör koyunca matematik değişir. Eviren integral alıcıda giriş direnci R üzerinden gelen akım kondansatörü şarj eder; çıkış, girişin eksi bir bölü R C katı süreklilik integralidir. On kiloohm ve on nanofarad yüz mikrosaniyelik zaman sabiti verir; girişe artı bir volt uygularsak çıkış saniyede on bin volt hızla, yani milisaniyede on volt eğimle düşer. Girişe kare dalga verirsek çıkış üçgen dalgaya dönüşür. R ve C nin yerini değiştirmek türev alıcı yapar; çıkış girişin değişim hızıyla orantılıdır ve gürültüyü yükseltir. Bu iki blok fonksiyon üretecinin, PID denetleyicinin ve rampa tipi analog-dijital çeviricinin temelidir."
+  },
+  {
+    "id": "ch08-s5",
+    "chapter": 8,
+    "title": "Karşılaştırıcı ve Schmitt Trigger",
+    "text": "Geri besleme yoksa op-amp bir yükselteç değil, karşılaştırıcıdır. Artı giriş eksi girişten yüksekse çıkış pozitif raya, düşükse negatif raya yapışır; böylece sinüs veya üçgen girişi kare dalgaya çevrilir. Ama giriş eşik civarında gürültüyle titriyorsa çıkış defalarca zıplar. Pozitif geri besleme ekleyerek Schmitt trigger yaparız: artı ucun gerilimi çıkıştan iki dirençle bölünür ve iki ayrı eşik oluşur. On voltluk raylarda bir kiloohm ve dokuz kiloohm ile üst ve alt eşikler artı eksi bir volt olur; giriş bu genişlikteki histerezis bandını aşmadan çıkış değişmez. Böylece gürültülü bir sensör sinyali temiz bir dijital kenara dönüşür."
+  },
+  {
+    "id": "ch09-s1",
+    "chapter": 9,
+    "title": "Frekans Alanı ve RC Alçak Geçiren",
+    "text": "Bir sinyalin içindeki frekansları ayırmak istediğimizde filtreler devreye girer. En basit alçak geçiren filtre, seri bir direnç ve çıkışa paralel bir kondansatördür: alçak frekansta kondansatör yüksek empedans gösterir ve sinyal yüke ulaşır; yüksek frekansta kondansatör toprağa kısa devreye yaklaşır ve çıkış söner. Kesim frekansı bir bölü iki pi R C dir; bir kiloohm ve yüz nanofarad bin beş yüz doksan iki hertz verir. Bu frekansta kazanç eksi üç desibel, faz kayması eksi kırk beş derecedir. Ötesinde kazanç her on kat frekansta yirmi desibel düşer. R ile C nin yerini değiştirirsek yüksek geçiren filtre elde ederiz; DC ve düşük frekanslar engellenir."
+  },
+  {
+    "id": "ch09-s2",
+    "chapter": 9,
+    "title": "LC Rezonans ve Q",
+    "text": "Bir kondansatör ile bobin yan yana gelince enerji aralarında ileri geri salınır ve devre bir rezonans frekansı kazanır. Seri LC devrede rezonans, bir bölü iki pi karekök L C ile bulunur; on mikrohenri ve yüz nanofarad yüz elli dokuz kilohertz verir. Bu frekansta bobinin ve kondansatörün reaktansları eşit büyüklükte ve zıt işaretlidir; saf direnç kalır. Kalite faktörü Q, rezonans frekansının bant genişliğine oranıdır. Seri devrede Q, bir bölü R çarpı karekök L bölü C dir. On ohm ile Q bir olur ve bant genişliği yüz elli dokuz kilohertz iken, direnci bir ohm'a indirirsek Q on olur ve bant yalnızca on beş virgül dokuz kilohertze daralır. Yüksek Q, seçiciliği artırır. Rezonans devresinin seçiciliği Q ile ölçülür: bant genişliği yaklaşık merkez frekans bölü Q kadardır. Bu yüzden Q'yu on kat artırmak bandı on kat daraltır ve komşu istasyonları ayırmayı kolaylaştırır. Ancak yüksek Q yalnız dirençle değil, bobindeki kayıplarla ve dış yükün devreye bağlanma biçimiyle de belirlenir. Gerçek bobinlerin özdirenci sıcaklıkla artar, kondansatörlerin kayıpları da frekansla değişir. Orta bantta bobinin ve kondansatörün reaktansları eşit büyüklükte ve zıt işaretli olduğundan toplamları sıfırlanır; devreye yalnız direnç kalır ve akım en yüksek değerine ulaşır. Bu nedenle rezonans eğrisi tepe noktasını tam o frekansta verir."
+  },
+  {
+    "id": "ch09-s3",
+    "chapter": 9,
+    "title": "Aktif Filtreler: Sallen-Key ve Butterworth",
+    "text": "Op-amp kullanarak direnç ve kondansatörlerle kurulan filtreye aktif filtre diyoruz; bobinin hacminden kurtulur, çıkışı düşük empedanslı olur ve kazancı da ayarlayabiliriz. En yaygın iki kutuplu yapı Sallen-Key alçak geçirendir: eşit iki direnç ve eşit iki kondansatör, kesim frekansını belirler; geri besleme bölücüsünün kazancı ise Q kalite faktörünü belirler. Butterworth tepkisi en düz geçirme bandını ister: Q yaklaşık sıfır virgül yedi yüz yedi ve buna karşılık gelen kazanç üç eksi bir bölü Q, yani bir virgül elli dokuz olur. Chebyshev biraz daha dik bir kesim uğruna geçirme bandında sıfır virgül beş desibellik dalgalanmaya izin verir; Q yaklaşık sıfır virgül seksen altı, kazanç bir virgül seksen dört olur. Bessel ise darbe şeklini korumak için daha düşük Q seçer."
+  },
+  {
+    "id": "ch09-s4",
+    "chapter": 9,
+    "title": "Filtre Seçimi: Bode, Roll-off ve Uygulama",
+    "text": "Filtre tasarımında ilk karar hangi frekansların geçeceği, ikincisi kesimin ne kadar dik olacağıdır. Birinci derece bir filtre on kat frekansta yirmi desibel, ikinci derece kırk, dördüncü derece seksen desibel zayıflatır. Sallen-Key katlarını zincirleyerek dördüncü ve daha yüksek dereceli filtreler kurarız; her katın Q değeri Butterworth veya Chebyshev polinomuna göre seçilir. Bode grafiği hem genliği hem fazı gösterir; faz kayması zaman gecikmesine yol açar, bu yüzden kontrol döngülerinde ve ses sistemlerinde grup gecikmesi de önemlidir. Ses hoparlörlerinde aktif geçiş filtreleri, veri toplamada aliasing önleyici alçak geçirenler, gürültü bastırmada bant geçirenler kullanılır. Filtre, analog tasarımın en yaratıcı alanıdır."
+  },
+  {
+    "id": "ch10-s1",
+    "chapter": 10,
+    "title": "Termal Gürültü: Elektronların Fısıltısı",
+    "text": "Sıcaklık mutlak sıfırın üzerinde olduğu sürece elektronlar rastgele hareket eder ve her direnç kendi içinde bir gürültü gerilimi üretir. Bu termal gürültünün etkin değeri, dört çarpı Boltzmann sabiti çarpı mutlak sıcaklık çarpı direnç çarpı bant genişliğinin kareköküdür. Bir kiloohm için spektral yoğunluk oda sıcaklığında yaklaşık dört nanovolt bölü karekök hertzdir. Yirmi kilohertzlik ses bandında toplam gürültü sıfır virgül elli sekiz mikrovolt etkin değer olur. Bu gürültü beyazdır, yani spektrumda her frekansta aynı yoğunluktadır. Direnci düşürmek veya bant genişliğini daraltmak gürültüyü azaltır; sıcaklığı düşürmek ise ancak karekök oranında işe yarar. Termal gürültü, tek tek elektronların rastgele ısıl hareketinden doğar ve devreye özgü bir kaynak değildir; her dirençte sıcaklıkla birlikte vardır. Bu yüzden gürültü tabanını sıfırlamak mümkün değildir, ancak doğru direnç seçimiyle küçültülebilir. Örneğin yüksek empedanslı bir sensörü doğrudan okuyan devre, sensörün kendi gürültüsünü ve giriş katının gürültüsünü birlikte yükseltir. Gürültü analizinde dirençlerin yanında op-amp'ın gerilim ve akım gürültüsü de hesaba katılır; hangisinin baskın olduğu kaynak empedansına bağlıdır. Düşük gürültü tasarımı, bant genişliğini ihtiyaçtan fazla açmamakla ve ilk katı doğru seçmekle başlar."
+  },
+  {
+    "id": "ch10-s2",
+    "chapter": 10,
+    "title": "SNR, Gürültü Bütçesi ve Ortalama",
+    "text": "Bir ölçümün kalitesini sinyalin gürültüye oranı belirler. Gerilim oranlarında desibel, yirmi logaritma sinyal bölü gürültü ile hesaplanır. Bir voltluk etkin sinyal, sıfır virgül elli sekiz mikrovoltluk gürültünün yüz binlerce katıdır; bu da yaklaşık yüz yirmi beş desibellik bir dinamik aralık demektir. Gürültüyü azaltmanın pratik bir yolu ortalamadır: birbirinden bağımsız N ölçümün ortalaması gürültüyü karekök N kat azaltır. On altı ölçüm ortalaması sinyal-gürültü oranını on iki desibel iyileştirir; yüz ölçüm ise yirmi desibel kazandırır. Ancak bu yalnızca gürültü rastgele ve girişim periyodik değilse işe yarar. Kazanç katmanlarını sıralarken ilk katın gürültüsü baskın olduğu için düşük gürültülü ön yükselteç şarttır."
+  },
+  {
+    "id": "ch10-s3",
+    "chapter": 10,
+    "title": "Bozulma: THD, Harmonikler ve ENOB",
+    "text": "Doğrusal olmayan bir yükselteç sinüse kendi harmoniklerini ekler: ikinci, üçüncü ve daha yüksek katlar temel frekansın tam katlarında belirir. Toplam harmonik bozulma, harmoniklerin etkin değerlerinin kareleri toplamının karekökünün temel bileşene oranıdır. Temel yüzde üç ikinci, yüzde bir üçüncü harmonik içeriyorsa toplam bozulma yüzde üç virgül on altıdır. Bozulma ve gürültüyü birlikte ölçen büyüklük THD artı N dir; binde bir, yani eksi altmış desibel olduğunda sinyal-gürültü ve bozulma oranı altmış desibeldir. Bir analog-dijital çeviricinin etkin bit sayısı bu değerden bir virgül yetmiş altı çıkarılıp altı virgül sıfır ikiye bölünerek bulunur; altmış desibel yaklaşık dokuz virgül yedi bit eder. Kırpılan bir sinüsün tepe noktaları bu harmonikleri en belirgin şekilde üretir."
+  },
+  {
+    "id": "ch10-s4",
+    "chapter": 10,
+    "title": "CMRR, PSRR ve Toprak Döngüsü",
+    "text": "Gerçek op-amp iki girişe aynı anda gelen ortak mod gerilimini tamamen yok edemez. CMRR, diferansiyel kazancın ortak mod kazancına oranıdır; doksan desibel, ortak modun yalnızca otuz iki binde birinin çıkışa ulaştığı anlamına gelir. Benzer şekilde PSRR, besleme dalgalanmasının çıkışa ne kadar sızdığını ölçer; seksen desibel iyi bir değerdir. Gerçek dünyanın en sinsi düşmanı ise toprak döngüsüdür: bir amperlik dönüş akımı, on miliohm'luk ortak toprak yolunda yüz milivoltluk elli hertz gürültüsü doğurur ve bu doğrudan hassas sensör sinyaline biner. Yıldız topraklama, diferansiyel ölçüm, izolasyon ve tek noktadan referans bu döngüyü kırar; gürültüyü yok etmek değil, yolunu kesmek gerekir."
+  },
+  {
+    "id": "ch11-s1",
+    "chapter": 11,
+    "title": "Trafo ve Doğrultucu: Şebekeden DC’ye",
+    "text": "Bir güç kaynağı önce şebeke gerilimini güvenli ve uygun bir seviyeye indirir. İki yüz otuz voltu on iki volta düşüren bir trafoda sarım oranı yaklaşık on dokuz virgül iki birdir; ideal güç korunumu gereği sekonderden iki amper çekilirse primerden yalnızca yüz dört miliamper çekilir. On iki volt efektif, on altı virgül doksan yedi volt tepe yapar. Köprü doğrultucuda iki diyotluk düşüşü çıkarınca tepe çıkış on beş virgül elli yedi volt kalır. Çıkışa iki bin iki yüz mikrofaradlık bir kondansatör ve yüz ohm luk yük koyarsak dalgalanma yüz hertzde küçülür; ortalama çıkış on beş virgül iki volt, tepe arası dalgalanma ise yaklaşık sıfır virgül altmış dokuz volt olur."
+  },
+  {
+    "id": "ch11-s2",
+    "chapter": 11,
+    "title": "Lineer Regülatör: 7805 ve Isı",
+    "text": "Doğrultulmuş gerilim hâlâ dalgalıdır ve yükle değişir; regülatör bu farkı soğurur. Klasik 7805 lineer regülatörü girişinden en az iki volt fazla ister ve çıkışı beş voltta tutar. Dokuz volt girişten yarım amper çekiyorsak regülatörün üzerinde dört volt kalır; iki vat ısı üretir. Verim yalnızca beş bölü dokuz, yani yüzde elli beş virgül altıdır. Bu ısıyı atmak için termal direnç hesabı yaparız: ortam sıcaklığı yirmi beş derece ve birleşim-ortam termal direnci elli derece bölü vat ise iki vat yüz derece sıcaklık artışı demektir ve birleşim yüz yirmi beş dereceye çıkar. Soğutucu veya daha verimli bir topoloji gerekir; regülatörün girişine ve çıkışına kondansatör koymak da kararlılık için zorunludur."
+  },
+  {
+    "id": "ch11-s3",
+    "chapter": 11,
+    "title": "LDO ve Verimlilik",
+    "text": "Düşük düşüşlü regülatör yani LDO, giriş ile çıkış arasındaki farkı yüz milivoltler seviyesine indirir. Böylece aradaki gerilim farkı küçülür, ısı azalır ve verim yükselir. Beş volt çıkış için 7805 en az yedi voltla beslenmek zorundayken verim yüzde yetmiş bir civarındadır; bir amperde düşüşü sıfır virgül iki volt olan LDO beş virgül iki voltla beslenirse verim yüzde doksan altıya çıkar. LDO'nun bedeli, yüksek akımda geçiş elemanının direnci ve kararlılık için gereken uygun çıkış kondansatörüdür. Ayrıca pil gerilimi düştükçe LDO çalışmaya devam eder ama ısısı artar. Düşük gürültülü analog ve RF beslemelerde LDO hâlâ ilk tercihtir. LDO'nun verimlilik avantajı yalnız giriş-çıkış farkı küçükken geçerlidir. Aradaki fark büyüdükçe lineer regülatör de diğerleri gibi ısı üretir; beş volttan on iki volta çıkan farkta verim yüzde kırk bir virgül yediye düşer. Bu yüzden giriş gerilimi çıkışa ne kadar yakın seçilebiliyorsa verim o kadar yüksek olur; ancak düşük düşüş, dalgalanmaya karşı payı da azalttığı için giriş kondansatörü ve regülasyon marjı dikkatle hesaplanır. Ayrıca LDO'nun kendi çalışma akımı, hafif yüklerde verimi belirleyen başka bir etkendir; mikroamper seviyesindeki bu akım, pille çalışan cihazların bekleme süresini uzatır. Doğru topoloji seçimi, giriş gerilimi aralığı, yük akımı ve ısı bütçesinin birlikte değerlendirilmesiyle yapılır."
+  },
+  {
+    "id": "ch11-s4",
+    "chapter": 11,
+    "title": "Buck, Boost ve Anahtarlamalı Güç",
+    "text": "Verim yüzde doksanın üzerine çıkmak istiyorsak transistörü anahtar gibi kullanmalıyız. Buck yani düşürücü dönüştürücüde anahtar yüksek frekansta açılıp kapanır, bobin akımı darbeleri yumuşatır ve kondansatör çıkışı düzler. İdeal sürekli iletimde görev döngüsü çıkış bölü giriştir; on iki volttan beş volta bu oran sıfır virgül kırk iki olur. Yirmi iki mikrohenri bobin ve beş yüz kilohertz anahtarlama frekansıyla bobin akımı dalgalanması sıfır virgül iki yüz altmış beş amper, kırk yedi mikrofaradlık çıkış kondansatörüyle gerilim dalgalanması yalnızca bir virgül dört milivolt olur. Boost yükselticide çıkış, giriş bölü bir eksi görev döngüsüdür. Anahtarlamalı kaynaklar verimlidir ama anahtarlama gürültüsü ve düzen hassasiyeti ister."
+  },
+  {
+    "id": "ch12-s1",
+    "chapter": 12,
+    "title": "Breadboard: Lehimden Önce",
+    "text": "Devre denemenin en hızlı yolu breadboard'dur. İçindeki yaylı metal klipler, orta oluk etrafında beşerli sıralar hâlinde dikey olarak bağlıdır: aynı sütundaki beş delik birbirine bağlıdır, orta oluk ise iki yanı ayırır. Entegreler bu oluğun üzerine oturtulur; böylece iki sıradaki bacaklar kısa devre olmaz. Delikler arası mesafe iki virgül elli dört milimetredir, yani bir onda bir inçtir. Kenarlardaki uzun raylar besleme ve toprak için kullanılır. Breadboard hızlıdır ama her klipte onlarca miliohm temas direnci, kablolarda ise küçük parazit kapasitesi vardır; yüksek frekanslı ve hassas devrelerde son sözü PCB söyler. Breadboard üzerinde yüksek akım taşıyan güç hatlarını kısa tutmak ve aynı rayı hem beslemeye hem sinyale ortak kullanmamak önemlidir. Entegre bacaklarını yerleştirirken orta oluğun doğru yanda kalmasına dikkat edilir; aksi hâlde bacaklar aynı klip sırasına düşer ve kısa devre olur. Uzun atlama kabloları anten gibi davranıp gürültü toplayabilir, bu yüzden sinyal kablolarını kısa ve toprak dönüşüne yakın tutmak gerekir. Ayrıca breadboard'daki temas direnci sıcaklıkla ve oksitlenmeyle artar; ölçüm sonuçları kararsız görünüyorsa bağlantıları yeniden bastırmak veya lehimli bir kartla doğrulamak gerekir. Prototip çalıştığında bir sonraki adım, şemayı ve yerleşimi PCB'ye taşımaktır."
+  },
+  {
+    "id": "ch12-s2",
+    "chapter": 12,
+    "title": "Lehim: Metalurji ve Isı",
+    "text": "Lehim, yalnızca yapıştırıcı değil, alaşım oluşturan bir metalürji işlemidir. Kalay-kurşun ötektik lehimi yüz seksen üç derecede erir; kurşunsuz SAC305 alaşımı ise iki yüz on yedi ila iki yüz yirmi derecede yumuşar. Bu yüzden kalaylı lehimde havya ucu üç yüz yirmi-üç yüz elli derece, kurşunsuzda üç yüz elli-üç yüz seksen derece civarında tutulur. İyi bir lehim parlak, koni biçimli ve ıslaktır; soğuk lehim matt ve grenlidir, köprü ise iki pad'i birleştirir. Önce pad ve bacak birlikte ısıtılır, sonra lehim beslenir ve hemen çekilir; uzun ısıtma pad'i kaldırır. Flux oksidi temizler, havalandırma ve koruyucu gözlük şarttır. ESD bileklik ve topraklanmış mat, statik yükten duyarlı parçaları korur."
+  },
+  {
+    "id": "ch12-s3",
+    "chapter": 12,
+    "title": "Decoupling ve Toprak: Sessiz Güç",
+    "text": "Bir entegre her anahtarlandığında besleme akımını nanoboyutlu darbeler hâlinde çeker; bu darbeleri yoldaki endüktans karşılamaya çalışırsa besleme gerilimi titrer. Çözüm decoupling kondansatörüdür: her entegrenin besleme bacağının hemen yanına yüz nanofaradlık seramik bir kondansatör ve biraz uzağa on mikrofaradlık bir tampon koyarız. Yüz nanofarad on megahertzde yaklaşık sıfır virgül on altı ohm empedans gösterir; yüksek frekansta kısa devre gibidir. Kritik olan kondansatörün varlığı değil, akım döngüsünün alanıdır: gidiş ve dönüş izleri ne kadar yakınsa endüktans o kadar küçüktür. Toprak, tek bir noktada birleşen yıldız düzeninde veya kesintisiz bir düzlem olarak tasarlanır; dijital ve analog dönüş yolları ayrılır."
+  },
+  {
+    "id": "ch12-s4",
+    "chapter": 12,
+    "title": "PCB Tasarımı ve Termal Yönetim",
+    "text": "Breadboard'dan PCB'ye geçerken amaç yalnızca lehimi kalıcı kılmak değil, parazitleri ve ısıyı yönetmektir. Bakır izlerin her milimetresi yaklaşık bir nanohenri endüktans taşır; bir via da yaklaşık aynı mertebede endüktans ekler. Bu yüzden yüksek akımlı yollar kısa ve geniş, geri dönüş yolu ise hemen altındaki toprak düzlemidir. Akım ölçümlerinde gerilim düşüşünü ölçen Kelvin bağlantısı kullanılır: güç yolu ile ölçüm yolu ayrılır. Isı için bakır alanı ve termal via dizileri bir ısı yayıcı gibi çalışır; güçlü transistörlerin altına çok sayıda via koymak birleşim sıcaklığını düşürür. Tasarım kuralları, bileşen yerleşimi ve okunabilir silkscreen, ilk kartın çalışma şansını artırır."
+  },
+  {
+    "id": "ch12-s5",
+    "chapter": 12,
+    "title": "Ölçmek ve Hata Avlamak",
+    "text": "Çalışmayan bir kartın önünde ilk kural panik yapmamaktır: önce besleme raylarını ölçün, sonra önyargı noktalarını, ardından sinyal yolunu izleyin. Multimetre on megaohm giriş direnciyle yavaş işaretleri iyi okur; osiloskop ise dalga şeklini ve zamanlamayı gösterir. On katlı probun giriş direnci yine on megaohm, kapasitesi on iki pikofarad civarındadır; yüz megaherzlik bir osiloskobun yükselebileceği en kısa kenar süresi yaklaşık üç virgül beş nanosaniyedir. Sıcak bir parça kısa devreye, soğuk bir bölge ise kopuk bağlantıya işaret eder. Sinyal enjeksiyonu, böl-ve-yönet yöntemi ve karşılaştırmalı ölçüm, hata avının en güvenilir araçlarıdır. Artık kendi devrenizi kurmaya hazırsınız."
+  }
+]

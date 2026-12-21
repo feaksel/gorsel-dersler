@@ -1,0 +1,76 @@
+{
+  "order": 5,
+  "title1": "SIFIRDAN",
+  "title2": "ELEKTRONİĞE",
+  "name": "Sıfırdan Elektroniğe",
+  "short": "Elektroniğe",
+  "fullTitle": "Sıfırdan Elektroniğe — Dirençten Yükseltece",
+  "category": "Analog Elektronik",
+  "track": "temel",
+  "kicker": "DİRENÇTEN YÜKSELTECE · ANALOG TEMELLER",
+  "desc": "Gerilim, akım ve dirençten başlayıp diyot, transistör, op-amp ve filtrelere uzanan analog elektroniğin tamamı: sesli anlatım, özel çizilmiş devre sahneleri ve 6 interaktif laboratuvarla devreleri görerek anla.",
+  "blurb": "Dirençten yükseltece: devre yasaları, diyot, BJT/MOSFET, op-amp, filtreler ve gürültü — devreleri görerek öğren.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "opamp",
+  "accent": "#ff8f6b",
+  "accent2": "#ffd166",
+  "grad": ["#ffc2a8", "#ff7a52"],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan Elektroniğe kapak görseli: koyu laboratuvar zemininde parlayan op-amp devresi, giriş ve geri besleme dirençleri, canlı osiloskop ekranı ve altta akan sinyal dalgası.",
+  "features": ["Sesli anlatım", "Karaoke altyazı", "6 lab", "KaTeX derinleşme"],
+  "cardStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "54", "l": "sahne" },
+    { "v": "46:16", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" }
+  ],
+  "modalStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "54", "l": "sahne" },
+    { "v": "46:16", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" },
+    { "v": "26", "l": "soru" },
+    { "v": "174", "l": "terim" }
+  ],
+  "learn": [
+    "Devre yasaları ve ağ teoremleriyle her DC devresini sistematik çözmek",
+    "Kapasitör ve indüktörün geçici davranışı, RC/RL zaman sabitleri ve empedans",
+    "Diyot, BJT ve MOSFET'in fiziksel çalışması; doğrultucular ve anahtarlama",
+    "Küçük sinyal yükselteçleri, geri besleme, op-amp devreleri ve aktif filtreler",
+    "Gürültü, bozulma, regüleli güç kaynakları ve breadboard'dan PCB'ye geçiş"
+  ],
+  "labs": [
+    "Devre Çözücü & Thevenin",
+    "RC Zaman Sabiti Osiloskobu",
+    "Diyot Doğrultucu Tezgâhı",
+    "Transistör Karakteristik & Q Noktası",
+    "Op-Amp Laboratuvarı",
+    "Aktif Filtre Tasarımcısı"
+  ],
+  "extras": [
+    { "k": "Derinleşme", "v": "13 bölüm · KaTeX'li notlar" },
+    { "k": "Mini test", "v": "26 açıklamalı soru" },
+    { "k": "Sözlük", "v": "174 terimlik sözlük" },
+    { "k": "Tarihçe", "v": "16 duraklı görselli zaman çizelgesi" },
+    { "k": "Anlatım", "v": "46:16 Türkçe nöral ses · kelime bazlı altyazı" },
+    { "k": "Arşiv", "v": "Wikimedia Commons'tan 21 gerçek fotoğraf" }
+  ],
+  "chapters": [
+    { "n": "00", "t": "Elektriğin ABC'si", "meta": "4 sahne · 03:05", "sub": "Yük, gerilim, akım, direnç, güç ve ölçüm." },
+    { "n": "01", "t": "Devre Yasaları ve Ağ Teoremleri", "meta": "4 sahne · 03:06", "sub": "KCL/KVL, seri-paralel, bölücü, Thevenin, süperpozisyon.", "lab": "Devre Çözücü & Thevenin" },
+    { "n": "02", "t": "Kapasitör ve İndüktör: Enerjinin Geçici Hâli", "meta": "4 sahne · 03:17", "sub": "Enerji deposu, RC/RL zaman sabitleri ve empedans.", "lab": "RC Zaman Sabiti Osiloskobu" },
+    { "n": "03", "t": "Yarı İletkenin Doğuşu: Diyot", "meta": "4 sahne · 03:20", "sub": "PN eklem, I-V eğrisi, doğrultma, zener ve LED.", "lab": "Diyot Doğrultucu Tezgâhı" },
+    { "n": "04", "t": "BJT: Akımla Kontrol", "meta": "4 sahne · 03:12", "sub": "Yapı, beta, çalışma bölgeleri, Q noktası ve sıcaklık.", "lab": "Transistör Karakteristik & Q Noktası" },
+    { "n": "05", "t": "MOSFET: Gerilimle Kontrol", "meta": "4 sahne · 03:33", "sub": "Eşik, kare yasası, anahtar ve CMOS.", "lab": "Transistör Karakteristik & Q Noktası" },
+    { "n": "06", "t": "Küçük Sinyal ve Yükselteçler", "meta": "4 sahne · 03:34", "sub": "Hibrit-π, kazanç, bant genişliği, kaskat ve güç sınıfları." },
+    { "n": "07", "t": "Geri Besleme ve Kararlılık", "meta": "4 sahne · 03:28", "sub": "Negatif geri besleme, dört topoloji, faz marjı ve osilatörler.", "lab": "Op-Amp Laboratuvarı" },
+    { "n": "08", "t": "Op-Amp: Analogun İsviçre Çakısı", "meta": "5 sahne · 04:10", "sub": "İdeal op-amp, eviren/evirmeyen, toplayıcı, integral ve karşılaştırıcı.", "lab": "Op-Amp Laboratuvarı" },
+    { "n": "09", "t": "Filtreler ve Frekans Dünyası", "meta": "4 sahne · 03:43", "sub": "RC/LC, rezonans, Sallen-Key, Butterworth/Chebyshev ve Bode.", "lab": "Aktif Filtre Tasarımcısı" },
+    { "n": "10", "t": "Gürültü, Bozulma ve Gerçek Dünya", "meta": "4 sahne · 03:42", "sub": "Termal gürültü, SNR, THD/ENOB, CMRR/PSRR ve toprak döngüsü." },
+    { "n": "11", "t": "Güç Kaynağı ve Regülasyon", "meta": "4 sahne · 03:40", "sub": "Trafo, doğrultucu, 7805, LDO, buck ve boost." },
+    { "n": "12", "t": "PCB'ye Doğru: Breadboard'dan Ürüne", "meta": "5 sahne · 04:26", "sub": "Breadboard, lehim, decoupling, PCB, termal, ölçüm ve hata avı." }
+  ],
+  "keywords": "elektronik analog devre direnc ohm kirchhoff thevenin kapasitor induktor diyot bjt mosfet transistor opamp filtre osilator gurultu",
+  "metrics": { "chapters": 13, "scenes": 54, "audioSec": 2776, "labs": 6, "questions": 26, "terms": 174 }
+}
