@@ -1,0 +1,338 @@
+[
+  {
+    "id": "ch00-s1",
+    "chapter": 0,
+    "title": "Analog Dünyadan Bitlere",
+    "text": "Bir mikrofonun önünde konuştuğunuzu düşünün. Hava basıncı sürekli değişiyor; mikrofon bu değişimi sürekli bir gerilime çeviriyor. Bu gerilimin her an sonsuz sayıda olası değeri vardır. Dijital sistem ise yalnızca iki kararlı durumu tanır: sıfır ve bir. Aradaki köprü analog-dijital çeviricidir. Önce belirli aralıklarla örnek alır, sonra her örneği sonlu sayıda seviyeye yuvarlar. Saniyede kırk dört bin yüz örnek ve on altı bitlik çözünürlük, ses için altmış beş bin beş yüz otuz altı ayrı seviye demektir. Bitlere dönüştüğümüzde bilgi artık kopyalanabilir, saklanabilir ve gürültüye karşı daha dayanıklı olur. Bu çevrimin ilk adımı örnekleme, ikincisi kuantizasyon ve kodlamadır."
+  },
+  {
+    "id": "ch00-s2",
+    "chapter": 0,
+    "title": "Lojik Seviyeler ve Gürültü Payı",
+    "text": "Dijital dünyada sıfır ve bir soyut kavramlardır; gerçekte voltajlarla temsil edilirler. Üç virgül üç voltluk bir ailede girişin mantıksal sıfır sayılması için sıfır virgül sekiz voltun altında, mantıksal bir sayılması için iki voltun üstünde olması gerekir. Çıkışlar ise sıfır için sıfır virgül dört voltun altına, bir için iki virgül dört voltun üstüne iner. Aradaki boşluklar gürültü payıdır: kötü niyetli parazit, seviyeyi karar eşiğinden uzak tutar. Yüksek gürültü payı, güvenilir dijital sistemin ilk şartıdır. Bu seviyeleri üreten aygıt, 1947'de Bell Laboratuvarları'nda icat edilen transistördür. Böylece dijital tasarım, voltajın kesin değeriyle değil, güvenli bantlarla ilgilenir."
+  },
+  {
+    "id": "ch00-s3",
+    "chapter": 0,
+    "title": "Neden FPGA?",
+    "text": "Aynı mantığı üç farklı yolla kurabilirsiniz. İşlemci, hazır donanımı üzerinde yazılımı sırayla çalıştırır: esnektir ama her komut için birkaç çevrim harcar. ASIC, tam istediğiniz devreyi silikondan döker: en hızlı ve en verimli çözümdür, ancak tasarım aylar sürer ve milyonlarca dolarlık başlangıç maliyeti ister. FPGA ise içindeki yapılandırılabilir mantık bloklarını ve yönlendirme ağını bir bit akışıyla yeniden bağlar. Üzerine istediğiniz paralel devreyi kurar, dakikalar içinde yeniden programlar, hatayı düzeltebilirsiniz. Bu yüzden prototipler, haberleşme sistemleri ve küçük seriler için vazgeçilmezdir. Şimdi kapıdan başlayıp kendi RISC-V işlemcimize kadar ilerleyeceğiz. Bu ders boyunca her adımı canlı devreler ve dalga formlarıyla izleyeceğiz."
+  },
+  {
+    "id": "ch01-s1",
+    "chapter": 1,
+    "title": "Boolean Cebri ve Üç Temel Kapı",
+    "text": "Dijital tasarımın alfabesi yalnızca iki harften oluşur: sıfır ve bir. George Boole'un on dokuzuncu yüzyılda kurduğu mantık cebri, bu iki değer üzerinde üç temel işlem tanımlar. AND, yani VE işlemi, ancak bütün girişler bir ise bir verir; çarpma gibi yazılır. OR, yani VEYA işlemi, girişlerden en az biri bir ise bir verir; toplama gibi yazılır. NOT ise girişi ters çevirir. Üç değişkenli bir fonksiyonun doğruluk tablosu sekiz satırdır; her satır bir minterimi, yani o girdi birleşimini temsil eder. Devre tasarımı, işte bu tabloyu en az kapıyla gerçekleştirme sanatıdır. Bir kapının giriş sayısı arttıkça doğruluk tablosunun satırları ikiye katlanır."
+  },
+  {
+    "id": "ch01-s2",
+    "chapter": 1,
+    "title": "De Morgan ve NAND’ın Evrenselliği",
+    "text": "De Morgan yasaları, bir AND kapısını çevirileriyle birlikte OR'a dönüştürmenin yolunu gösterir: çarpımın tersi, terslerin toplamına eşittir. Aynı şekilde toplamın tersi de terslerin çarpımıdır. Bu kural, devre şemalarındaki kabarcıkları istediğiniz gibi taşımanızı sağlar. Daha şaşırtıcı olan NAND'ın evrenselliğidir: yalnızca NAND kapıları kullanarak NOT, AND ve OR üretebilirsiniz; dolayısıyla her dijital devreyi kurabilirsiniz. 7400 serisi bir tümleşik devrede dört adet iki girişli NAND kapısı bulunur. Bu yüzden NAND, mantık devrelerinin en çok kullanılan yapı taşıdır. Bir tümleşik devre içindeki bütün kapılar aynı NAND ailesinden üretilebilir."
+  },
+  {
+    "id": "ch01-s3",
+    "chapter": 1,
+    "title": "CMOS Kapılarının İçi",
+    "text": "Bir CMOS evirici iki tür transistörle kurulur. Üstteki PMOS, giriş sıfır olduğunda iletir ve çıkışı pozitif besleme gerilimine bağlar. Alttaki NMOS, giriş bir olduğunda iletir ve çıkışı toprağa çeker. Kararlı durumda bu iki yol aynı anda açık olmadığı için neredeyse hiç sürekli akım akmaz; CMOS'un düşük güç tüketiminin sırrı budur. NAND kapısında PMOS'lar paralel, NMOS'lar seri bağlanır; böylece girişlerden biri sıfır olduğunda çıkış yukarı çekilir. Kapının gecikmesi, yük kapasitesini doldurabilme hızına bağlıdır; güçlü sürücü daha hızlıdır. Giriş gerilimi eşiği geçerken kısa süre her iki transistör de iletime girer; bu kısa devre akımı dinamik gücün bir parçasıdır."
+  },
+  {
+    "id": "ch01-s4",
+    "chapter": 1,
+    "title": "Karnaugh Haritası ve Sadeleştirme",
+    "text": "Doğruluk tablosundan devreye giden en kısa yol Karnaugh haritasıdır. Değişkenler satır ve sütunlara Gray koduyla dizer: komşu hücreler yalnızca bir bitte farklıdır. Tablodaki birleri ikili, dörtlü ya da sekizli gruplar hâlinde çerçeveleriz; her grup, değişen değişkeni eleyip tek bir çarpım terimi bırakır. Örneğin A'nın tersi çarpı B ile A çarpı B terimleri, B tek başına kalacak şekilde sadeleşir. Daha az terim ve daha az değişken, daha az kapı, daha az gecikme ve FPGA'da daha az LUT demektir. Bulguların en sade hâlini doğrulamak için cebirsel dönüşümlerle de karşılaştırmak gerekir. Büyük fonksiyonlarda sezgisel gruplama yerine algoritmalar en sade kapsamayı arar."
+  },
+  {
+    "id": "ch02-s1",
+    "chapter": 2,
+    "title": "MUX ve Decoder",
+    "text": "Bir çoklayıcı, yani MUX, birden çok veri girişinden yalnızca birini seçip çıkışa aktarır. Dört girişli bir MUX'un seçim uçları iki bittir; seçim kodu hangi girişin geçeceğini belirler. İçeride her giriş bir AND kapısıyla kapılanır, dört yol bir OR kapısında birleşir. Seçim bitleri n ise MUX'un 2 üzeri n girişi olur. Decoder ise bunun tersini yapar: n bitlik kodu alıp 2 üzeri n çıkıştan yalnızca birini etkinleştirir. İki girişli bir decoder, dört ayrı kayıtçının ya da bellek bankasının adresini seçmek için kullanılır. MUX ve decoder, veri yollarının trafik polisleridir. MUX’lar işlemcinin veri yolunda ALU girişlerini ve kayıt yollarını seçmek için her yerde kullanılır."
+  },
+  {
+    "id": "ch02-s2",
+    "chapter": 2,
+    "title": "Yarım ve Tam Toplayıcı",
+    "text": "İki biti toplamak için yarım toplayıcı yeterlidir: toplam biti XOR ile, elde biti AND ile bulunur. Ancak gerçek toplamada alt basamaktan gelen bir elde daha vardır. Tam toplayıcı üç giriş alır: A, B ve elde girişi. Toplam, üç girişin XOR'udur; elde çıkışı ise A ve B'nin birlikte bir olduğu ya da elde girişinin ikisinden biriyle birlikte bir olduğu durumda bir olur. Sekiz satırlık doğruluk tablosunu Ezberlemek yerine, iki yarım toplayıcıyı art arda bağlayarak da kurabilirsiniz. Dört bitlik bir toplayıcı için dört tam toplayıcıyı basamak basamak zincirlersiniz; buna dalgalı elde, yani ripple-carry denir. Elde girişi ve elde çıkışı sayesinde aynı blok, istediğiniz genişlikte zincirleme toplama yapar."
+  },
+  {
+    "id": "ch02-s3",
+    "chapter": 2,
+    "title": "Ripple-Carry’den Carry-Lookahead’a",
+    "text": "Dalgalı elde toplayıcının zayıf noktası, eldenin her basamakta bir öncekini beklemesidir. Dört bit için en kötü durumda dört kapı gecikmesi, otuz iki bit için otuz iki basamak boyunca yayılan bir zincir oluşur. Elde ileriye bakma, yani carry-lookahead devresi bu zinciri kırar. Her basamak kendi üretme ve yayma sinyalini hesaplar: üretme A çarpı B, yayma A XOR B'dir. Böylece her elde, önceki eldeleri beklemeden paralel olarak hesaplanır. Karşılığında daha fazla kapı ve daha karmaşık yönlendirme gerekir. Tasarımda hız, alan ve gecikme arasındaki bu ödünleşim her yerde karşımıza çıkacak. Pratikte dört, sekiz ve otuz iki bitlik toplayıcılar kademeli olarak birleştirilir."
+  },
+  {
+    "id": "ch02-s4",
+    "chapter": 2,
+    "title": "ALU ve PLA",
+    "text": "Aritmetik mantık birimi, yani ALU, bir işlem seçme koduna göre toplama, çıkarma, AND, OR, XOR ve karşılaştırma yapar. Girişlerindeki iki kelime bütün işlem birimlerine paralel gider; bir MUX sonucu seçer. Ayrıca sıfır, negatif, elde ve taşma bayrakları üretilir; dallanma kararları bu bayraklara bakar. Programlanabilir mantık dizisi PLA ise iki katmanlıdır: önce bir AND düzlemi çarpım terimlerini üretir, ardından OR düzlemi bunları toplar. Düzlemlerdeki kesişim noktaları programlanarak herhangi bir iki seviyeli AND-OR fonksiyonu elde edilir. CPLD'lerin ataları olan bu yapı, düzenli gecikme ve geniş fonksiyon kapasitesi sunar. Kontrol birimi de hangi işlemin seçileceğini belirleyen kodları üretir ve bayrakları dallanma mantığına taşır."
+  },
+  {
+    "id": "ch03-s1",
+    "chapter": 3,
+    "title": "Latch’ten Flip-Flop’a",
+    "text": "Şimdiye kadarki devrelerin hafızası yoktu; çıktı yalnızca o anki girdiye bağlıydı. Çapraz bağlanmış iki NAND kapısıyla kurulan SR mandalı bu kuralı ilk kez bozar: girişler çekildikten sonra bile çıkış son durumunu korur. Ancak mandal, kapı açıkken girişteki her değişikliği çıkışa geçirir. Bunu önlemek için iki mandal art arda bağlanır ve kenar tetiklemeli D flip-flopu elde edilir. Flip-flop, veriyi yalnızca saat kenarının geldiği anda örnekler; diğer zamanlarda çıkış değişmez. Böylece eşzamanlı dijital sistemin temel hücresi doğar. Saat kenarı geldiğinde girişteki değer Q çıkışına taşınır. Bir flip-flop aynı zamanda bir bitlik hafıza ve saatli bir kapıdır."
+  },
+  {
+    "id": "ch03-s2",
+    "chapter": 3,
+    "title": "Kurulum ve Tutma Sözleşmesi",
+    "text": "Bir flip-flopun girişine veri, saat kenarı gelmeden belirli bir süre önce kararlı olmalıdır. Bu süreye kurulum zamanı, yani setup time denir. Veri, kenardan sonra da bir süre daha değişmemelidir; buna da tutma zamanı, yani hold time denir. Bu pencere bir sözleşmedir: veri pencerenin içinde değişirse flip-flop kararsız kalabilir, çıkışı sıfır ile bir arasında asılı kalır. Verinin kenardan sonra çıkışa ulaşması ise saatten çıkışa gecikme, yani clock-to-Q olarak ölçülür. Aşağıdaki dalga formunda saat kenarları, veri geçişleri ve gölgeli kurulum-tutma pencereleri gerçek zaman ekseninde görülüyor. Kararlı bir devrede bütün yollar bu sözleşmeye uymak zorundadır."
+  },
+  {
+    "id": "ch03-s3",
+    "chapter": 3,
+    "title": "Sonlu Durum Makinesi",
+    "text": "Sonlu durum makinesi, sistemin geçmişini sonlu sayıda durumda özetler. Üç parçadan oluşur: durumu saklayan yazmaç, bir sonraki durumu hesaplayan birleşimsel mantık ve çıkışı üreten mantık. Saatin her kenarında makine, girişlere ve o anki durumuna bakarak yeni bir duruma geçer. Otomat örneğinde beş lira, on lira ve on beş lira atımlarını durumlar olarak tutarız; toplam on beş liraya ulaşınca kahve çıkar ve makine başa döner. Dört durum iki bit ile kodlanır. Durum diyagramı, durum tablosu ve dalga formu aynı hikâyenin üç farklı anlatımıdır. Kodlama seçimi, kullanılan flip-flop sayısını ve çıkış mantığının sadeliğini doğrudan etkiler."
+  },
+  {
+    "id": "ch03-s4",
+    "chapter": 3,
+    "title": "Moore mu, Mealy mi?",
+    "text": "Sonlu durum makineleri çıkışı nasıl ürettiğine göre ikiye ayrılır. Moore makinesinde çıkış yalnızca mevcut duruma bağlıdır; bu yüzden çıkış yazmaçla saklanabilir ve girişteki anlık değişikliklerden etkilenmez, ancak girişe bir saat gecikmeyle tepki verir. Mealy makinesinde çıkış hem duruma hem de girişe bağlıdır; aynı çevrimde tepki verir ve daha az durumla çözülebilir, fakat girişteki bir sıçrama çıkışta parazit üretebilir. Bir bire bir sıfır bir dizisini tanıyan dedektörde Moore beş, Mealy dört durum kullanır. Doğru seçim, gecikme, durum sayısı ve çıkışın temizliği arasındaki dengeye bağlıdır. Çıkışı yazmaçtan geçirmek ise Mealy hız avantajını azaltıp glitch sorununu çözer."
+  },
+  {
+    "id": "ch03-s5",
+    "chapter": 3,
+    "title": "Vardiya Yazmacı ve Sayaç",
+    "text": "Art arda bağlanmış flip-floplardan oluşan vardiya yazmacı, içindeki bitleri her saat kenarında bir sağa kaydırır. Seri giren bit, n kenar sonra seri çıkışta görünür; böylece yazmaç aynı zamanda n saatlik bir gecikme hattıdır. Çıkışlardan geri besleme alıp XOR ile birleştirirseniz doğrusal geri beslemeli vardiya yazmacı, yani LFSR elde edilir; n bit ile iki üzeri n eksi bir uzunlukta yalancı rastgele dizi üretir. Sayıcı ise her kenarda bir artar; n bitlik ikili sayıcı iki üzeri n durumu dolaşır. Yüz megahertzlik bir saatten yavaş bir kalp atışı üretmek için yirmi altı bitlik sayacın uygun bitini çıkışa bağlamak yeterlidir. Sayaçlar adres üreteçleri, zamanlayıcılar, frekans bölücüler ve durum makinelerinin kalbi için vazgeçilmezdir."
+  },
+  {
+    "id": "ch04-s1",
+    "chapter": 4,
+    "title": "Kurulum-Tutma Bütçesi",
+    "text": "Bir yazmaçtan diğerine giden veri yolunu düşünün. Başlatan flip-flop saat kenarından sonra veriyi çıkışa ancak saatten çıkışa gecikme kadar sürede verir. Ardından aradaki birleşimsel mantık ve yönlendirme gecikmesi gelir. Hedef flip-flop, verinin kenardan önce kurulum zamanı kadar erken kararlı olmasını ister. Saat iki yazmaca tam aynı anda ulaşmıyorsa aradaki fark, yani saat kayması da bütçeye eklenir. Dolayısıyla saat periyodu bu dört terimin toplamından küçük olamaz. Örneğin yüz megahertzde on nanosaniyelik periyotta bir virgül iki artı altı virgül beş artı sıfır virgül sekiz artı sıfır virgül dört, toplam sekiz virgül dokuz nanosaniye eder; geriye bir virgül bir nanosaniye artı zaman kalır. Kurulum denetimi bu tek eşitsizlikle bütün yolları aynı anda tarar; en küçük artı zaman en yavaş yolu gösterir."
+  },
+  {
+    "id": "ch04-s2",
+    "chapter": 4,
+    "title": "Kritik Yol ve Saat Kayması",
+    "text": "Bir devredeki en yavaş yazmaçtan yazmaca yol kritik yoldur ve ulaşılabilir en yüksek saati belirler. En yüksek frekans, kritik yol gecikmesinin tersine eşittir. Saat kayması yalnızca kurulumu bozmaz; tam tersi yönde olursa tutma ihlaline de yol açabilir. Çok hızlı bir yoldan gelen veri, hedef yazmacın tutma penceresini ihlal edebilir. Bu yüzden hızlı yollara yapay gecikme eklemek gerekebilir. Pozitif kayma kurulumu zorlaştırırken tutmayı kolaylaştırır; negatif kayma ise tersini yapar. Dengeli bir saat ağacı, her iki denetimi de güvenli tutmanın temelidir. Bu yüzden sentez sonrası raporlarda hem kurulum hem de tutma özeti ayrı ayrı incelenir."
+  },
+  {
+    "id": "ch04-s3",
+    "chapter": 4,
+    "title": "Metastabilite: İki Dünya Arasında",
+    "text": "Kurulum ya da tutma penceresi ihlal edildiğinde flip-flopun ne olacağını düşünelim. Giriş gerilimi tam karar eşiğindeyken yazmaç, sıfır ile bir arasındaki kararsız bir denge noktasında asılı kalabilir. Bu duruma metastabilite denir. Çıkış belirsiz bir gerilimde durur ve rastgele bir süre sonra bir tarafa düşer. Bu yavaş süreç üstel bir dağılım izler; belirli bir süre içinde çözülmeme olasılığı, çözülmeye ayrılan süre arttıkça üstel olarak azalır. Çözüm için yeterli süre vermek gerekir. İki olası ihlal arasındaki ortalama süreye MTBF denir ve çözüm süresi arttıkça hızla büyür. Bu yüzden iki ayrı saat alanından gelen sinyal asla doğrudan bir karşılaştırma kapısına girmemelidir."
+  },
+  {
+    "id": "ch04-s4",
+    "chapter": 4,
+    "title": "İki FF Senkronizasyonu",
+    "text": "Dış dünyadan gelen, saatimizle ilgisiz bir sinyali doğrudan mantığa sokmak yasaktır. Önce birinci flip-flop örnekler; çıkışı metastabil kalabilir. Hemen ardından ikinci bir flip-flop gelir: birinci flopun bir tam saat periyodu boyunca kararlı hâle gelmesini bekler. Bu iki floplu senkronizatör, pratikte en yaygın CDC devresidir. Yeterli süre verilemezse zincire üçüncü bir flop eklenir. Çok bitli bir sayaç veya adres verisini her biti ayrı ayrı senkronize etmek yanlıştır; bitler arasındaki gecikme farkı yanlış kodlar üretir. Bunun yerine Gray kodlu sayaç, el sıkışma veya asenkron FIFO kullanılır. Pratikte iki flop genellikle yeterlidir; ancak çok yüksek saat hızlarında üçüncü flop hesaba katılmalıdır."
+  },
+  {
+    "id": "ch04-s5",
+    "chapter": 4,
+    "title": "CDC Desenleri: Handshake ve Async FIFO",
+    "text": "İki ayrı saat alanı arasında veri geçirirken sorun yalnızca tek bir bit değildir; verinin bütün olarak doğru yakalanması gerekir. Hızlı saatten yavaş saate veri gönderirken dört fazlı el sıkışma kullanılır: gönderici istek sinyalini seviye olarak kaldırır, alıcı kendi saatinde senkronize edip veriyi alır ve onay üretir. Yavaştan hızlıya tek bir darbe gönderilecekse, darbe seviye değişimiyle yakalanıp alıcı tarafta kenar algılanır. Yüksek hızlı sürekli akış için asenkron FIFO kurulur; yazma ve okuma işaretçileri Gray koduyla karşı alana geçirilir. Bu yapılarda senkronizatör flopları arasına mantık koyulmaz ve tasarım kısıtlarıyla saat alanları ayrılır. Kısıt dosyasındaki sahte yol ve asenkron kayıtçı tanımları bu geçişlerin doğru denetlenmesini sağlar."
+  },
+  {
+    "id": "ch05-s1",
+    "chapter": 5,
+    "title": "Ada Denizi: LUT ve FF",
+    "text": "Bir FPGA, boş bir çip değil, üzerinde yüz binlerce küçük ve özdeş adanın dizildiği programlanabilir bir kumaştır. Her yapılandırılabilir mantık bloğunun içinde bir ya da birkaç arama tablosu ve flip-flop bulunur. Blokların arasındaki yatay ve dikey kanallar, anahtarlama kutularıyla istenen yönde bağlanır. Hangi bağlantının kurulacağı ve LUT'ların hangi doğruluk tablosunu tutacağı, SRAM hücrelerine yüklenen yapılandırma bitleriyle belirlenir. Güç açıldığında bit akışı bu hücrelere yüklenir ve çip, sizin çizdiğiniz devreye dönüşür. Aynı silikon, yeni bir bit akışıyla tamamen başka bir sistem olabilir. Bu nedenle tasarımın her satırı, sonunda bir ada ve birkaç anahtar kutusuna dönüşür."
+  },
+  {
+    "id": "ch05-s2",
+    "chapter": 5,
+    "title": "LUT: Altmış Dört Bitlik Doğruluk Tablosu",
+    "text": "Arama tablosu, yani LUT, aslında küçük bir bellek parçasıdır. Altı girişli bir LUT'un içinde altmış dört SRAM hücresi ve bir seçici ağacı vardır. Altı giriş, sıfırdan altmış üçe kadar bir adres oluşturur; bu adresteki bit çıkışa iletilir. Girişlere bir mantıksal fonksiyonun doğruluk tablosunu yazdığınızda, LUT o fonksiyonu hesaplar. Altı değişkenli kaç farklı fonksiyon tanımlanabileceğini düşünün: iki üzeri altmış dört, yani on dokuz basamaklı bir sayı. Sentez aracı, yazdığınız Verilog mantığını bu LUT'ları en verimli dolduracak biçimde eşler. Aynı anda iki işlev isteniyorsa dilim içindeki iki beş girişli LUT paylaştırılabilir; böylece kaynak ile gecikme arasında ince bir denge kurulur."
+  },
+  {
+    "id": "ch05-s3",
+    "chapter": 5,
+    "title": "Blok RAM ve DSP48",
+    "text": "Büyük bellek dizilerini ve çarpma işlemlerini LUT'larla kurmak alanı boşa harcar. Bu yüzden modern FPGA'lar silikona hazır bloklar gömer. Blok RAM, tipik olarak otuz altı kilobitlik çift kapılı bir bellektir; genişliği ve derinliği yapılandırılabilir, iki farklı port eşzamanlı okuyup yazabilir. DSP dilimi ise yirmi beş çarpı on sekiz bitlik bir çarpıcı, ön toplayıcı ve kırk sekiz bitlik bir akümülatör içerir. Böylece her saat çevriminde bir çarp-topla işlemi yapar. Filtreler, Fourier dönüşümleri ve yapay zekâ katmanları bu bloklar üzerinde çok daha hızlı ve düşük güçle çalışır. Kaynak kullanımı raporunda bu blokların kaç tanesinin dolduğu ayrı satırlarda görünür."
+  },
+  {
+    "id": "ch05-s4",
+    "chapter": 5,
+    "title": "Yönlendirme, Saat Ağacı ve Aileler",
+    "text": "FPGA'da gecikmenin büyük bölümü kapılardan değil, yönlendirmeden gelir. Bu yüzden her mantık bloğunun yanında hızlı elde zincirleri ve özel giriş çıkış hücreleri vardır. Saat sinyali ise sıradan yönlendirme yerine dengeli, düşük kaymalı özel bir ağaç ve faz kilitli döngülerle dağıtılır. Üreticiler maliyet ve performansa göre aileler sunar: Spartan ve Artix düşük maliyetli, Kintex orta segment, Virtex üst performans, Zynq ise kol üzerinde kendi ARM işlemcisini taşır. Basys 3 kartındaki Artix-7 otuz beş, beş bin iki yüz dilimde yirmi bin sekiz yüz LUT, kırk bir bin altı yüz flip-flop, doksan DSP ve elli blok RAM barındırır. Örneğin bir toplayıcının kritik yolu çoğunlukla LUT gecikmesinden değil, iki blok arasındaki yönlendirme yolundan gelir."
+  },
+  {
+    "id": "ch06-s1",
+    "chapter": 6,
+    "title": "Modül: Donanımın Tanımı",
+    "text": "Donanım tanımlama dili yazılım değildir; satırlar sırayla çalışan komutlar değil, aynı anda var olan yapılar tarif eder. En küçük birim modüldür: giriş ve çıkış portları, içindeki teller, yazmaçlar ve mantık blokları. Örneğin bir sayaç modülü saat, sıfırlama ve etkinleştirme girişleri alır; parametreyle genişliği değiştirilebilen bir çıkış üretir. Modülün içindeki her atama, sentez aracı için bir donanım parçasına karşılık gelir. Bir modül başka modüllerin içine örneklenerek hiyerarşik sistemler kurulur. İyi kod, hem insanın okuyabileceği hem de sentezcinin doğrudan kapıya çevirebileceği koddur. Port yönleri input, output ve isteğe bağlı inout olarak açıkça belirtilir; her port bir fiziksel bağlantıdır. Modül adı ve port listesi, sistemin en üst seviyeden okunabilen sözleşmesidir."
+  },
+  {
+    "id": "ch06-s2",
+    "chapter": 6,
+    "title": "always_ff ve always_comb",
+    "text": "Sentezlenebilir Verilog'un iki temel kalıbı vardır. always_ff bloğu saat kenarında tetiklenir; içindeki eşitlik işareti flip-flop oluşturur ve blok içinde bağlantısal olmayan atama, yani non-blocking atama kullanılır. always_comb bloğu ise girişlerden herhangi biri değiştiğinde çalışır; içindeki bloklayan atamalar bir LUT bulutu üretir. Birleşimsel blokta bir değişkene bütün yollarda değer atamazsanız sentezci \"saklamalı\" bir devre, yani istenmeyen bir mandal çıkarır. Sıfırlama senkron ya da asenkron seçilebilir; ancak her zaman aynı kalıbı kullanmak ve kodun niyetini açık yazmak gerekir. Kurallar basittir, fakat bu disiplin bütün projenin okunabilirliğini belirler. İyi kodda bir yazmaç yalnızca tek bir always_ff bloğunda sürülür; iki bloktan sürmek birden çok sürücü hatasıdır."
+  },
+  {
+    "id": "ch06-s3",
+    "chapter": 6,
+    "title": "Sentezlenebilir Alt Küme",
+    "text": "Verilog'un tamamı silikona dönüşmez. Modüller, tel ve mantık vektörleri, parametreler, statik sınırlı for döngüleri, if ve case yapıları, assign ve iki always kalıbı sentezlenebilir. Buna karşılık bekleme geciktirmeleri, ekrana yazdırma, başlangıç blokları, gerçek sayılar, dinamik diziler ve rastgele sayı üreticileri genellikle donanıma dönüşmez; bunlar simülasyon ve testbench içindir. Sentezci bir yapıyı kabul etmiyorsa ya da beklenmedik mandal ve kombinasyon döngüsü üretiyorsa, sorun çoğu zaman bu ayrımı karıştırmaktan kaynaklanır. Kodu yazarken kendinize hep şunu sorun: bu satır hangi kabloya ya da hangi flip-flopa karşılık geliyor? Sentez aracı bu nedenle her zaman kullanılan hedefin kılavuzundaki desteklenen yapı listesini esas alır."
+  },
+  {
+    "id": "ch06-s4",
+    "chapter": 6,
+    "title": "Parametre ve Generate",
+    "text": "Sabitleri kodun içine gömmek yerine parametre kullanmak, aynı modülü farklı genişlik ve derinliklerde yeniden kullanmayı sağlar. Örneğin sekiz bit yerine on altı bit bir toplayıcı istediğinizde yalnızca parametre değerini değiştirirsiniz. Generate döngüsü ise kodu yazarken tekrar etmek zorunda kalmadan donanımı çoğaltır: genvar ile döndürülen her adım, elaborasyon sırasında ayrı bir kapı ya da kayıtçı örneği üretir. Böylece bit dilimli toplayıcılar, kaydırmalı yazmaç dizileri ve bellek örnekleri kısa ve hatasız tanımlanır. Parametreler sentez aşamasında sabitlenir; bu yüzden koşullar derleme zamanında bilinir ve donanımda ekstra seçici maliyet oluşturmaz. Aynı parametrelerle farklı örnekler oluşturmak da generate blokları sayesinde kısa ve okunur kalır."
+  },
+  {
+    "id": "ch06-s5",
+    "chapter": 6,
+    "title": "Testbench ve İlk Benzetim",
+    "text": "Yazdığınız modülün doğru çalıştığını görmek için onu bir testbench içine yerleştirirsiniz. Testbench'in portları yoktur; bir modül gibi sentezlenmez. İçinde saat üreten bir always bloğu, sıfırlama dizisini uygulayan bir görev, giriş sinyallerini süren atamalar ve çıkışları izleyen kontroller bulunur. Örneğimize yüz megahertzlik bir saat verir, sıfırlamayı bırakır ve etkinleştirmeyi açtığımızda sayaç her kenarda bir artmalıdır. Benzetim çalıştırıcısı dalga formunu kaydeder; artık sinyallerin zaman içindeki davranışını gerçek bir osiloskoptaki gibi okuyabiliriz. İlk benzetimde sayaç sıfırdan on beşe kadar sayıp başa döner. Testbench kendi başına bir modül gibi yazılır ama sentezlenmek üzere tasarlanmaz; yalnızca simülatörde çalışır."
+  },
+  {
+    "id": "ch07-s1",
+    "chapter": 7,
+    "title": "Testbench: Doğruluğun Aynası",
+    "text": "Doğrulama, tasarımın yalnızca \"derleniyor\" olmasıyla değil, her koşulda doğru sonucu üretmesiyle ilgilidir. Testbench, tasarımı kullanıcı gibi çevreleyen bir simülasyon ortamıdır. Bir uyarıcı katmanı saat, sıfırlama ve veri işlemlerini üretir; bir izleyici çıkışları örnekler; bir karşılaştırıcı beklenen sonuçla gerçek sonucu tutar. Tasarımın kendisine dokunmaz, onu yalnızca dışarıdan sürer ve gözler. İyi bir testbench ölçeklenebilir olmalıdır: rastgele testler, köşe durumları ve hata enjeksiyonu eklenebilmelidir. Simülasyonda yakalanan bir hata, kart üzerinde saatler kaybettiren bir hatadan binlerce kat ucuzdur. Ayrıca testbench, tasarımın doğru olduğunu değil, test edilen koşullarda yanlış yapmadığını gösterir; bu ayrımı akılda tutmak gerekir."
+  },
+  {
+    "id": "ch07-s2",
+    "chapter": 7,
+    "title": "Dalga Formu Okuma",
+    "text": "Dalga formu, dijital devrenin zaman içindeki hikâyesidir. Saat dalgasının her yükselen kenarı bir kalp atışıdır; sinyallerin bu kenarlara göre nerede değiştiğini okumak gerekir. Bir istek sinyali saat kenarından önce kararlı olmalı, cevap ise belirli bir gecikmeden sonra gelmelidir. Veri yolu birden fazla bit taşıyorsa tek bir çizgi yerine zaman aralıklarıyla bölünen bir otobüs olarak çizilir. İmleçle ölçüm yaparken kurulum ihlaline, fazladan geçen çevrimlere ve yanlış anda örneklenen sinyallere dikkat edilir. Aşağıdaki sahnede bir istek ile onay arasındaki gecikme sayılıyor; uyuşmayan bir kenar kırmızıyla görünüyor. Ölçüm imleci iki kenar arasındaki süreyi doğrudan nanosaniye cinsinden gösterir. Bir sinyalin kırmızıya dönmesi ya da belirsiz değer alması çoğu zaman ihlalin ilk işaretidir."
+  },
+  {
+    "id": "ch07-s3",
+    "chapter": 7,
+    "title": "Self-Checking ve Golden Model",
+    "text": "Dalga formuna tek tek bakmak küçük devrelerde işe yarar; büyük tasarımlarda testlerin kendini denetlemesi gerekir. Bunun için altın model denilen, davranışı yüksek seviyeli bir dilde yazılmış bir referans kullanılır. Aynı rastgele uyaranlar hem altın modele hem de sentezlenebilir tasarıma uygulanır; bir skor tahtası çıkışları karşılaştırır. Uyuşmazlık olduğunda test durur ve zamansal iz, girişler ve beklenen değer raporlanır. Testin geçmesi için hata sayacının sıfır kalması ve beklenen işlem sayısına ulaşılması gerekir. Tohum değeri sabit tutularak aynı rastgele test her zaman tekrar üretilebilir. Hata mesajına tohum değerini eklemek, bulunan sorunun aynı koşullarla tekrar üretilmesini sağlar."
+  },
+  {
+    "id": "ch07-s4",
+    "chapter": 7,
+    "title": "Kapsam ve Formal",
+    "text": "Bir testin geçmesi, test edilen durumların hepsinin doğru olduğunu göstermez. Kapsam, hangi durumların gerçekten ziyaret edildiğini ölçer: komut tipleri, durum makinesinin her durumu, taşma ve sıfır gibi sınır değerleri ve bunların çapraz birleşimleri. Kapsam delikleri yeni kısıtlı rastgele testlerle kapatılır. Formal doğrulama ise simülasyonun aksine örnekleme yapmaz; matematiksel olarak bütün olası davranışları arar ve bir iddianın her zaman doğru olduğunu kanıtlamaya çalışır. Simülasyon hatanın varlığını gösterebilir; formal ise belirli bir derinliğe kadar hatanın yokluğunu gösterebilir. Kapsam yüzde yüze yaklaşsa bile kapsamın kendisi doğruluk kanıtı değildir; yalnızca hangi durumların sınandığını gösterir."
+  },
+  {
+    "id": "ch08-s1",
+    "chapter": 8,
+    "title": "Kritik Yol: Saatin Hızını Belirleyen",
+    "text": "Bir senkron devrenin hızı, kristalin frekansıyla değil, en yavaş yazmaçtan yazmaca giden yolun gecikmesiyle belirlenir. Bu yola kritik yol denir. Gecikme üç parçadan oluşur: başlatan flip-flopun saatten çıkışa süresi, aradaki LUT'lar ve yönlendirme telleri, hedef flip-flopun kurulum zamanı. Saat kayması da eklenince en küçük saat periyodu bulunur. Örneğin bir virgül iki, üç virgül dört, sıfır virgül sekiz ve sıfır virgül dört nanosaniyelik parçalar toplam beş virgül sekiz nanosaniye eder; bu da en fazla yüz yetmiş iki virgül dört megahertz demektir. Daha hızlı saat istiyorsanız ya mantığı sadeleştirmeli ya da yolu bölmelisiniz. Bu nedenle bir tasarımın çalıştığı frekans, sentez sonrası statik zamanlama raporundan okunur."
+  },
+  {
+    "id": "ch08-s2",
+    "chapter": 8,
+    "title": "Pipeline: İşi Bölmek",
+    "text": "Kritik yolu kısaltmanın en güçlü yolu, uzun birleşimsel zincirin ortasına yazmaçlar yerleştirmektir. Böylece iş, ardışık aşamalara bölünür; her aşama bir saat çevriminde tamamlanır ve aynı anda farklı işler farklı aşamalarda ilerler. Buna pipeline, yani boru hattı denir. Tek bir işin ilk aşamadan son aşamaya ulaşması aşama sayısı kadar çevrim sürer; gecikme değişmez. Ancak kararlı durumda her çevrimde bir iş tamamlanır ve verim aşama sayısıyla adeta çarpılır. n iş ve k aşama için hızlanma, n çarpı k bölü n artı k eksi bir ifadesiyle hesaplanır ve n büyüdükçe k'ya yaklaşır. Bedeli ise fazladan yazmaç alanı, güç ve tehlike yönetimidir. Boru hattı doldurulurken ilk çıktı aşama sayısı kadar beklemenin ardından gelir; bu ısınma sürecine dolum denir."
+  },
+  {
+    "id": "ch08-s3",
+    "chapter": 8,
+    "title": "Gecikme mi, Verim mi?",
+    "text": "Pipeline'ın kazancı sınırsız değildir. Her yeni aşama, yolun gecikmesini kabaca aşama sayısına böler; fakat araya eklenen her yazmaç kendi saatten çıkışa ve kurulum gecikmesini ekler. Sekiz nanosaniyelik bir mantık yığınını iki aşamaya böldüğünüzde dört artı sıfır virgül dört, yani dört virgül dört nanosaniye kalır; dört aşamada iki virgül dört nanosaniye, sekiz aşamada bir virgül dört nanosaniye olur. Kazanç giderek azalır; on altı aşamada sıfır virgül dokuz nanosaniyeye inmek için çok daha fazla yazmaç ve karmaşıklık gerekir. Ayrıca tek bir talimatın gecikmesi aşama sayısı çarpı periyot kadar artar. Doğru derinlik, verim ile gecikme arasındaki dengeyi gözetir. Tasarımcı çoğu zaman dengeli aşamalar kurmaya çalışır; çünkü en yavaş aşama bütün hattın hızını sınırlar."
+  },
+  {
+    "id": "ch08-s4",
+    "chapter": 8,
+    "title": "Alan–Frekans Ödünleşimi",
+    "text": "FPGA'da her kaynak sınırlıdır: Bin sekiz yüz bin bit blok RAM, doksan DSP dilimi, yirmi bin sekiz yüz LUT ve kırk bir bin altı yüz flip-flop. Bir devreyi hızlandırmanın iki yolu vardır: ya işlemleri paralelleştirip aynı anda çalıştırırsınız, ya da pipeline ile saati hızlandırırsınız. İkisi de daha fazla kaynak ve daha fazla güç tüketir. Buna karşılık kaynak paylaşımı alanı küçültür, ama seçici ekler ve gecikmeyi artırır. Sentez araçlarının alan mı hız mı önceliği seçmesi sonucu değiştirir. Deneyimli tasarımcı, hedef frekansı yüzde yirmi emniyet payıyla belirler ve kaynak kullanımını raporlayarak ödünleşimi bilinçli seçer. Bu yüzden kaynak raporu ile zamanlama raporu her derlemede birlikte yorumlanmalıdır."
+  },
+  {
+    "id": "ch09-s1",
+    "chapter": 9,
+    "title": "Bellek Hiyerarşisi ve BRAM",
+    "text": "Dijital bir sistemde bellek tek parça değil, hız ve kapasiteye göre katmanlıdır. Yazmaçlar en hızlıdır ama yalnızca birkaç on bit tutar. LUT'ların içindeki küçük dağınık RAM'ler birkaç yüz bitlik küçük tamponlar sunar. Blok RAM ise otuz altı kilobitlik gerçek çift kapılı bellek bloklarıdır; bir tarafta veri yazılırken diğer taraftan bağımsız okuma yapılabilir. Dışarıdaki DDR bellek veya flash ise gigabaytlarca kapasite sunar, ancak erişim gecikmesi yüzlerce çevrimdir. İyi tasarım, sık kullanılan veriyi hızlı katmana koyar, geri kalanı yavaş ama geniş katmanda tutar. Artix-7 otuz beşte elli adet otuz altı kilobitlik blok RAM, toplam bin sekiz yüz kilobit eder. Blok RAM okuması bir saat çevrimi gecikmelidir; çıkış kayıtçılıdır ve ardışık adreslerde güvenle boru hattına sokulabilir."
+  },
+  {
+    "id": "ch09-s2",
+    "chapter": 9,
+    "title": "FIFO: Yuvarlak Tampon",
+    "text": "FIFO, ilk giren ilk çıkar anlamına gelen bir tampon kuyruğudur. Fiziksel olarak bir bellek dizisi ve iki işaretçiyle kurulur: yazma işaretçisi bir sonraki boş gözü, okuma işaretçisi bir sonraki dolu gözü gösterir. İşaretçiler dizinin sonuna gelince başa sarar; bu yüzden tampon yuvarlak halka gibi çalışır. İşaretçilerin bir fazla biti, yani sarma biti doluluk ve boşluk ayrımını yapar. Neredeyse dolu bayrağı, göndericiye önceden geri basınç uygulamak için kullanılır. Aynı saat çevriminde hem okuma hem yazma yapılabilir. Farklı saat alanları arasında kullanılacaksa işaretçiler Gray koduna çevrilip iki floplu senkronizatörle karşı tarafa geçirilir. Doluluk sayacı yerine yalnızca işaretçi karşılaştırması kullanmak donanımı küçültür ve karşılaştırmayı hızlandırır."
+  },
+  {
+    "id": "ch09-s3",
+    "chapter": 9,
+    "title": "UART ve SPI",
+    "text": "UART, iki cihazın ayrı saatlerle ve yalnızca iki tel üzerinden konuştuğu asenkron seri protokoldür. Hat boştayken yüksektir; bir başlangıç biti düşüşüyle çerçeve başlar, ardından genellikle sekiz veri biti en az anlamlı bitten başlayarak gelir ve bir durdurma bitiyle biter. Sekiz-N-bir çerçevesi on bittir; yüz on beş bin iki yüz baudda her bit sekiz virgül altmış sekiz mikrosaniye sürer. Alıcı on altı kat hızlı bir saatle bitin ortasını örnekler. SPI ise saat, iki veri ve seçim teliyle tam çift yönlü, çok daha hızlı bir protokoldür. Saatin boş seviyesi ve örnekleme kenarı dört ayrı mod tanımlar; sıfırıncı modda veri yükselen kenarda örneklenir. Her iki protokolde de veri hattı ile saat hattının doğru anda örneklenmesi güvenilir haberleşmenin temelini oluşturur."
+  },
+  {
+    "id": "ch09-s4",
+    "chapter": 9,
+    "title": "AXI-Lite ve El Sıkışma",
+    "text": "Çekirdek içindeki birimler birbirleriyle ve işlemciyle ortak bir veri yolu protokolüyle konuşur. AXI-Lite, bellek eşlemeli kayıtlara basit okuma yazma için beş bağımsız kanal kullanır: yazma adresi, yazma verisi, yazma cevabı, okuma adresi ve okuma verisi. Her kanal iki sinyalle el sıkışır: gönderici geçerli sinyalini kaldırır ve alıcı hazır sinyalini verene kadar adres ile veriyi sabit tutar. Transfer yalnızca iki sinyal aynı anda bir olduğunda gerçekleşir. Alıcı meşgulse hazır sinyalini düşük tutarak göndericiye geri basınç uygular. Bu kural sayesinde farklı hızlarda çalışan birimler veri kaybetmeden konuşur; geçerli sinyalinin kabul edilmeden geri çekilmesi ise protokol ihlalidir. Okuma ve yazma kanalları ayrı olduğu için işlemci aynı anda hem yeni bir okuma başlatabilir hem de önceki yazmanın cevabını alabilir."
+  },
+  {
+    "id": "ch10-s1",
+    "chapter": 10,
+    "title": "RISC-V: Açık Bir Sözleşme",
+    "text": "RISC-V, California Üniversitesi Berkeley'de Krste Asanović, Andrew Waterman, Yunsup Lee ve David Patterson önderliğinde geliştirilen açık komut seti mimarisidir. Kimseye lisans ücreti ödemeden kendi işlemcinizi tasarlayabilir, üretebilir ve yazılım geliştirebilirsiniz. En temel 32 bitlik taban olan RV32I, otuz iki adet genel amaçlı yazmaç içerir; sıfır numaralı yazmaç her zaman sıfır okunur. Komutlar sabit otuz iki bit uzunluğundadır ve kırk temel komut, altı biçim olan R, I, S, B, U ve J formatlarına yayılır. Çarpma, bölme, kayan nokta ve sıkıştırılmış komutlar isteğe bağlı eklentilerdir. Bu sadelik, küçük bir FPGA'da bile gerçek bir işlemci kurmayı mümkün kılar. Yazmaç adları da gelenekseldir: yığın işaretçisi x2, dönüş adresi x1, sıfır yazmacı x0 gibi. Açık standart, üniversite projelerinden ticari yongalara kadar aynı komut setini paylaştırır."
+  },
+  {
+    "id": "ch10-s2",
+    "chapter": 10,
+    "title": "Tek Döngü Veri Yolu",
+    "text": "Tek döngülü bir işlemci her komutu bir saat çevriminde tamamlar. Veri yolu program sayacıyla başlar: adres komut belleğine gider, okunan otuz iki bitlik komut yazmaç dosyasından iki kaynağı okur, hemen değer üretilir, ALU işlemi yapar, gerekirse veri belleğine erişilir ve sonuç yazmacıya geri yazılır. Kontrol birimi opcode, funct3 ve funct7 alanlarına bakarak her çoklayıcının seçimini ve bellek yazma iznini belirler. En uzun yol genellikle yükleme komutudur: komut belleği, yazmaç dosyası, ALU, veri belleği ve geri yazma art arda gelir. Bu yüzden saat periyodu bu uzun yola göre seçilmek zorundadır. Kontrol sinyalleri kayıtçı yazma, bellek okuma, bellek yazma, dal ve ALU işlemi seçimidir. Bu sinyallerin hepsi paralel çalışır; başarısız bir zamanlama tek bir komutu bile bozabilir."
+  },
+  {
+    "id": "ch10-s3",
+    "chapter": 10,
+    "title": "Komut Formatları ve Kod Çözme",
+    "text": "Her RV32I komutunun en düşük yedi biti opcode, yani işlem kodudur. R formatında iki kaynak yazmaç, hedef yazmaç, işlem seçen funct3 ve funct7 alanları vardır. I formatında on iki bitlik işaretli bir hemen değer bulunur; yükleme, addi ve jalr bu biçimdedir. S formatı saklama komutları içindir ve hemen değeri iki parçaya bölünür. B ve J formatlarındaki dallanma ve atlama ofsetleri ise donanımı basitleştirmek için bilinçli olarak karıştırılmış bit sıralarıyla kodlanır. Bütün hemen değerler işaret genişletmeye tabidir. Kod çözücü, otuz iki telden opcode ve işlev alanlarını ayırıp kontrol sinyallerine çeviren bir LUT ağıdır. Böylece hedef adres ve atlama hedefi aynı toplama ağını kullanır; bu da donanımı küçültür."
+  },
+  {
+    "id": "ch10-s4",
+    "chapter": 10,
+    "title": "Çok Döngülü ve Pipeline’lı",
+    "text": "Tek döngülü işlemci basit ve doğrulanması kolaydır, ancak her komut en yavaş komut kadar bekler. Çok döngülü tasarım ALU'yu ve belleği birden fazla çevrimde yeniden kullanır; saat daha kısa olur, fakat komut başına üç ile beş çevrim harcanır. Beş aşamalı pipeline ise komut getirme, kod çözme, yürütme, bellek ve geri yazma aşamalarını üst üste bindirir. Ideal koşullarda her çevrim bir komut tamamlanır ve saat kısa kalır. Böylece komut başına ortalama çevrim bir olsa bile başarım tek döngüyü kat kat aşar. Bedeli, veri ve dal tehlikelerini çözen ileri besleme, durdurma ve tahmin donanımıdır. Pipeline’ın avantajını görmek için komut sayısı büyüdükçe çevrim başına tamamlanan işe bakmak gerekir."
+  },
+  {
+    "id": "ch10-s5",
+    "chapter": 10,
+    "title": "Kendi İşlemcin: Hello RV32I",
+    "text": "Şimdi bir programı bizim küçük işlemcimizde çalıştıralım. Amaç birden ona kadar sayıları toplamak: sonuç elli beş, yani on altılık tabanda otuz yedi olmalı. Program bir sayacı artırır, toplama ekler, bellekte bir karşılaştırma değeri tutar ve dal komutuyla döngüyü sürdürür. Her komut gerçek RV32I kodlamasıyla komut belleğine yazılır. İşlemci çalıştıkça yazmaçların ve belleğin nasıl değiştiğini adım adım izleyebiliriz. Sonuç, bellek eşlemeli genel amaçlı çıkış kaydına yazıldığında LED'ler yanar. Bu küçük sistem; işlemci, komut belleği, veri belleği ve giriş çıkış birimiyle gerçek bir çipin minyatür bir örneğidir. Aynı programı tek döngülü, çok döngülü ve beş aşamalı pipeline üzerinde çalıştırıp çevrim sayılarını karşılaştırmak öğreticidir."
+  },
+  {
+    "id": "ch11-s1",
+    "chapter": 11,
+    "title": "Veri Tehlikeleri",
+    "text": "Pipeline'da komutlar üst üste binerken bir sonraki komut, henüz geri yazılmamış bir yazmacı okumak isteyebilir. Buna okuma sonrası yazma tehlikesi, yani RAW denir. Örneğin bir toplama komutunun x1'e yazdığı sonucu hemen ardından gelen çıkarma komutu kullanacaksa, x1 hâlâ eski değerini taşıyor olabilir. İleri besleme yoksa pipeline, sonuç yazmaç dosyasına yazılana kadar beklemek zorunda kalır ve araya iki balon çevrim eklenir. Savaş sonrası yazma ve yazma sonrası yazma tehlikeleri sıralı işlemcilerde genellikle sorun olmaz. Asıl mücadele, veriyi üreten aşamadan tüketecek aşamaya en kısa yoldan ulaştırmaktır. Bazı mimarilerde bu görevleri derleyiciye bırakmak için gecikme yuvaları tanımlanır; RISC-V bunu donanımın çözmesini tercih eder."
+  },
+  {
+    "id": "ch11-s2",
+    "chapter": 11,
+    "title": "İleri Besleme ve Durdurma",
+    "text": "İleri besleme birimi, yürütme aşamasındaki ALU girişlerine giden yolda bir çoklayıcı ekler. Üretilen sonuç yürütme bellek ya da bellek yazma yazmacında hazırsa, yazmaç dosyasını beklemeden doğrudan ALU'ya yönlendirilir. Böylece ardışık ALU komutları ek çevrim harcamadan çalışır. Ancak yükleme komutunun sonucu ancak bellek aşamasının sonunda çıkar; hemen sonraki komut bunu kullanamaz. Tehlike algılama birimi bu durumda program sayacını ve getirme-kod çözme yazmacını bir çevrim dondurur, yürütme aşamasına kabarcık ekler. Tek çevrimlik bu ceza, yükleme-kullanma bağımlılığının pratik maliyetidir; derleyici de komutları yeniden sıralayarak bu cezayı azaltabilir. İleri besleme yollarının doğru seçilmesi, hem hız hem de doğruluk için kritik bir tasarım kararıdır."
+  },
+  {
+    "id": "ch11-s3",
+    "chapter": 11,
+    "title": "Dal Tehlikesi ve Tahmin",
+    "text": "Koşullu bir dal komutunun sonucu kesinleşene kadar pipeline, yanlış yoldan getirilmiş komutlarla doludur. Dal yönü yanlış tahmin edilmişse bu komutlar iptal edilir ve doğru hedeften yeniden getirme yapılır. İki bitlik doyuran sayaç, her dal için zayıf ve güçlü olarak tutulan bir tahmin durumu tutar; iki kez üst üste yanılırsa ancak o zaman yön değiştirir. Bu yüzden döngülerde çok yüksek isabet oranı sağlar. Dalları kod çözme aşamasında çözmek cezayı aza indirir; hedef önbelleği ise hedef adresi önceden sağlar. RISC-V'de ayrı koşul kodu kaydı yoktur; karşılaştırma ve dal tek komutta birleşir. Dal tahmininin başarısı, işlemcinin gerçek program üzerindeki başarımını tek başına büyük ölçüde değiştirebilir."
+  },
+  {
+    "id": "ch11-s4",
+    "chapter": 11,
+    "title": "Önbellek: Hızın Gizli Katmanı",
+    "text": "İşlemci her veri erişiminde yavaş dış belleğe gitseydi saat hızı anlamsız kalırdı. Önbellek, yakın zamanda kullanılan veri ve komutları küçük ve hızlı bir bellekte tutar. Bellek otuz iki baytlık bloklar, yani satırlar hâlinde taşınır; adres etiket, küme indeksi ve satır içi ofset alanlarına bölünür. Doğrudan eşlemeli önbellekte her adres tek bir yere gidebilir; iki yollu küme ilişkisel önbellekte aynı indekse iki satır sığar ve çakışma azalır. İsabet birkaç çevrim, ıskalama ise elli ila yüz çevrim sürebilir. Ortalama bellek erişim süresi, isabet süresi artı ıskalama oranı çarpı ıskalama cezasıyla hesaplanır. Yazma politikası ve değiştirme algoritması da başarımı etkiler; yazılımın erişim deseni ise önbelleğin kaderini belirler."
+  },
+  {
+    "id": "ch11-s5",
+    "chapter": 11,
+    "title": "Soft-Core SoC: Donanım + Yazılım",
+    "text": "Sonunda bütün parçaları bir araya getiriyoruz. FPGA üzerine yerleştirilen yumuşak çekirdek bir işlemci; PicoRV32, VexRiscv ya da MicroBlaze gibi hazır bir tasarımla kurulabilir. Çevresinde blok RAM'de kod ve veri belleği, bir zamanlayıcı, GPIO, UART ve SPI gibi çevre birimleri bulunur. Hepsi ortak bir veri yolu standardıyla, örneğin AXI-Lite ya da Wishbone ile bağlanır. Yazılım derlenip makine koduna çevrilir ve bellek başlangıç dosyasına yazılır. Bir çevre birimi eklemek için Verilog modülü yazıp adres haritasına ekler, sürücüsünü de C dilinde yazarsınız. Donanım ile yazılımı birlikte tasarlamak, FPGA'in en güçlü yanıdır. Böylece aynı FPGA kartı üzerinde hem özel hızlandırıcı hem de onu yöneten yazılım birlikte geliştirilip sınanabilir."
+  },
+  {
+    "id": "ch12-s1",
+    "chapter": 12,
+    "title": "Sentez ve Yerleştirme-Yönlendirme",
+    "text": "Yazdığınız Verilog, çipe yüklenen bit akışına birkaç aşamada dönüşür. Önce elaborasyon modülleri açar, parametreleri çözer ve genel bir mantık ağı üretir. Sentez bu ağı hedef aileye özgü LUT, flip-flop, blok RAM ve DSP bloklarına eşler. Ardından yerleştirme, her hücreyi çipteki fiziksel bir konuma atar; yönlendirme ise aralarındaki telleri yönlendirme kanallarından geçirir. Son olarak yapılandırma bitleri bit akışı dosyasına yazılır. Saat kısıtı, pin konumları ve zamanlama öncelikli yerleştirme bu aşamaların sonucunu doğrudan etkiler. Raporlardaki kaynak kullanımı ve zamanlama özeti, tasarımın hedefe uygun olup olmadığını söyler. Her aşama bir rapor üretir; kaynak kullanımı ve zamanlama özeti bir sonraki denemenin başlangıç noktasıdır."
+  },
+  {
+    "id": "ch12-s2",
+    "chapter": 12,
+    "title": "Statik Zamanlama Analizi (STA)",
+    "text": "Statik zamanlama analizi, bütün yazmaçtan yazmaca yolları tek tek benzetim yapmadan tarar. Her yol için başlama anına gecikmeler eklenir ve gerekli varış zamanıyla karşılaştırılır. Kurulum denetiminde fark, gereken süreden varış süresi çıkarılarak bulunur; negatif değer ihlal demektir. Örneğin on nanosaniyelik periyotta varış on virgül üç yüz on iki nanosaniye ise en kötü negatif zaman payı eksi sıfır virgül üç yüz on iki nanosaniyedir. Tutma denetimi ise aynı kenarda verinin çok erken gelmesini engeller. Rapor, kritik yolu ve ara gecikmeleri gösterir; çözüm için mantığı sadeleştirmek, aşama eklemek ya da yerleştirmeyi sıkılaştırmak gerekir. Zamanlama kısıtı olmadan sentez aracı hızı değil yalnızca alanı en aza indirmeye çalışır; bu yüzden kısıt dosyası zorunludur."
+  },
+  {
+    "id": "ch12-s3",
+    "chapter": 12,
+    "title": "ILA: Çipin İçine Osilaskop",
+    "text": "Simülasyonda mükemmel çalışan bir tasarım, gerçek kartta beklenmedik davranabilir. Böyle anlarda çipin içine bir osilaskop koymak gerekir. Tümleşik mantık analizörü, yani ILA, seçtiğiniz iç sinyalleri gerçek saat hızında örnekleyip blok RAM'de saklayan bir çekirdektir. Bir tetikleme koşulu yazarsınız: örneğin geçerli sinyali bir iken durum üçe eşit olsun. Koşul sağlandığında ILA, öncesi ve sonrası ile birlikte belirli sayıda örneği yakalar ve JTAG üzerinden bilgisayara gönderir. Artık gerçek donanımın dalga formunu inceleyebilirsiniz. ILA blok RAM ve mantık kaynağı harcar; bu yüzden ölçülü kullanılmalıdır. Ölçüm penceresi ve tetik koşulu doğru seçilmezse değerli bir hata yakalanmadan kaçıp gidebilir."
+  },
+  {
+    "id": "ch12-s4",
+    "chapter": 12,
+    "title": "Basys3’te İlk Işık",
+    "text": "Son durağımız gerçek bir geliştirme kartı: Basys 3. Üzerinde Artix-7 ailesinden otuz beş bin mantık hücreli bir FPGA, yüz megahertzlik bir osilatör, on altı anahtar, on altı LED, beş düğme ve dört haneli yedi parçalı gösterge bulunur. İlk deneyimiz kalp atışı: yirmi altı bitlik bir sayacı her yüz megahertzlik kenarda artırırız. Sayaç yirmi beşinci bitine ulaştığında LED'in durumunu değiştiririz. Otuz üç milyon beş yüz elli dört bin dört yüz otuz iki çevrimlik bu yarım periyot, saniyenin yaklaşık üç yüz otuz beş milisaniyesidir; yani LED yaklaşık bir virgül kırk dokuz hertzle yanıp söner. RTL, kısıt dosyası, sentez, bit akışı ve yükleme: artık siz de bir FPGA tasarımcısısınız. Bu noktadan sonra yapılacaklar bitmez: PWM ile LED parlaklığı, yedi parçalı gösterge sürücüsü, UART terminali ve kendi işlemciniz."
+  }
+]
