@@ -1,0 +1,76 @@
+{
+  "order": 8,
+  "title1": "SIFIRDAN",
+  "title2": "GÜCE",
+  "name": "Sıfırdan Güce",
+  "short": "Güce",
+  "fullTitle": "Sıfırdan Güce — Anahtardan Şebekeye",
+  "category": "Güç Elektroniği",
+  "track": "donanim",
+  "kicker": "ANAHTARDAN ŞEBEKEYE · GÜÇ ELEKTRONİĞİ",
+  "desc": "Bir MOSFET'in anahtarlamasından şebekeye bağlı invertere: buck/boost, izoleli topolojiler, PWM kontrolü, harmonikler, çok seviyeli inverterler, motor sürücüleri ve SiC/GaN çağı. Dalga formlarını canlı görerek tasarla.",
+  "blurb": "Anahtardan şebekeye: buck/boost, izoleli topolojiler, PWM, çok seviyeli inverterler, FOC ve SiC/GaN.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "bolt",
+  "accent": "#ffb347",
+  "accent2": "#ff7a4d",
+  "grad": ["#ffd98a", "#ff9a2e"],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Koyu laboratuvar zemininde 'Sıfırdan Güce' başlığı; sağda canlı osiloskop dalga formları, yarım köprü güç katı ve toroid bobin çizimi.",
+  "features": ["Sesli anlatım", "Karaoke altyazı", "6 lab", "KaTeX derinleşme"],
+  "cardStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "54", "l": "sahne" },
+    { "v": "45:52", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" }
+  ],
+  "modalStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "54", "l": "sahne" },
+    { "v": "45:52", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" },
+    { "v": "26", "l": "soru" },
+    { "v": "158", "l": "terim" }
+  ],
+  "learn": [
+    "Anahtarlamalı güç dönüşümünün temel ilkelerini ve yarı iletken anahtarları tanımak",
+    "Buck, boost ve izoleli topolojilerin dalga formlarını ve tasarım denklemlerini çözmek",
+    "PWM kontrolü, geri besleme, kayıp bütçesi ve termal tasarım yapmak",
+    "Harmonikleri anlamak; NPC/CHB gibi çok seviyeli inverterleri sentezlemek",
+    "FOC ile motor sürmek; şebekeye bağlı inverter ve PLL akışını kurmak"
+  ],
+  "labs": [
+    "Buck/Boost Dalga Formu Laboratuvarı",
+    "PWM Harmonik & Kayıp Laboratuvarı",
+    "Çok Seviyeli CHB İnverter Sentezi",
+    "Kayıp & Verim Bütçesi Laboratuvarı",
+    "FOC Vektör Kontrol Tezgâhı",
+    "Şebeke Bağlantılı İnverter & PLL Laboratuvarı"
+  ],
+  "extras": [
+    { "k": "Derinleşme", "v": "13 bölüm · KaTeX'li notlar (124.824 karakter)" },
+    { "k": "Mini test", "v": "26 açıklamalı soru" },
+    { "k": "Sözlük", "v": "158 terimlik sözlük" },
+    { "k": "Tarihçe", "v": "16 duraklı görselli zaman çizelgesi" },
+    { "k": "Anlatım", "v": "45:52 Türkçe nöral ses · kelime bazlı altyazı" },
+    { "k": "Arşiv", "v": "Wikimedia Commons'tan 21 gerçek fotoğraf (16'sı tarihçede)" }
+  ],
+  "chapters": [
+    { "n": "00", "t": "Güç Elektroniğine Giriş", "meta": "3 sahne · 02:35", "sub": "Neden anahtarlamalı? Lineer vs anahtarlamalı, dönüşüm haritası ve dört yapı taşı" },
+    { "n": "01", "t": "Yarı İletken Anahtarlar", "meta": "5 sahne · 03:58", "sub": "Diyot, MOSFET, IGBT, tristör, SiC/GaN, sürme ve kayıplar", "lab": "PWM Harmonik & Kayıp Laboratuvarı" },
+    { "n": "02", "t": "Doğrultucular ve Güç Faktörü", "meta": "4 sahne · 03:23", "sub": "Yarım/tam dalga, köprü ve kapasitör filtresi, PF/THD, aktif PFC" },
+    { "n": "03", "t": "Buck, Boost, Buck-Boost", "meta": "5 sahne · 04:03", "sub": "Volt-saniye dengesi, dört dönüşüm oranı, CCM/DCM sınırı, senkron doğrultma", "lab": "Buck/Boost Dalga Formu Laboratuvarı" },
+    { "n": "04", "t": "İzoleli Topolojiler", "meta": "4 sahne · 03:29", "sub": "Flyback, forward, push-pull, yarım/köprü, LLC rezonans ve yalıtım" },
+    { "n": "05", "t": "PWM, Kontrol ve Döngü", "meta": "4 sahne · 03:23", "sub": "PWM grameri, gerilim/akım modu, Tip III kompanzasyon, ölü zaman ve dijital gecikme", "lab": "PWM Harmonik & Kayıp Laboratuvarı" },
+    { "n": "06", "t": "Manyetikler ve Termal", "meta": "4 sahne · 03:28", "sub": "Endüktör doygunluğu, transformatör/Steinmetz, deri etkisi, ısı yönetimi", "lab": "Kayıp & Verim Bütçesi Laboratuvarı" },
+    { "n": "07", "t": "Harmonikler ve Çok Seviyeli İnverterler", "meta": "5 sahne · 04:21", "sub": "THD, NPC, CHB hücre sentezi, basamak ekleme ve MMC", "lab": "Çok Seviyeli CHB İnverter Sentezi" },
+    { "n": "08", "t": "AC Motor Sürücüleri ve FOC", "meta": "4 sahne · 03:15", "sub": "DC/AC motor, V/f, alan zayıflatma, Clarke/Park ve FOC döngüsü", "lab": "FOC Vektör Kontrol Tezgâhı" },
+    { "n": "09", "t": "Şebeke Bağlantılı İnverterler", "meta": "4 sahne · 03:26", "sub": "SRF-PLL, aktif/reaktif güç, LCL filtre ve şebeke kodları, ada modu", "lab": "Şebeke Bağlantılı İnverter & PLL Laboratuvarı" },
+    { "n": "10", "t": "DC-DC Dönüştürücü Tasarımı", "meta": "4 sahne · 03:36", "sub": "48 V → 12 V / 10 A senkron buck: spesifikasyon, endüktör, snubber, Bode", "lab": "Buck/Boost Dalga Formu Laboratuvarı" },
+    { "n": "11", "t": "EMC, Koruma ve Güvenilirlik", "meta": "4 sahne · 03:24", "sub": "dv/dt gürültüsü, EMI filtreleri ve topraklama, koruma, arıza modları ve güvenilirlik" },
+    { "n": "12", "t": "Gücün Geleceği", "meta": "4 sahne · 03:31", "sub": "SiC/GaN, kablosuz güç, EV/V2G/batarya, veri merkezi, HVDC ve uzay" }
+  ],
+  "keywords": "guc elektronigi inverter buck boost pwm mosfet igbt sic gan konvertor harmonik thd foc motor surucu sebekeye bagli inverter chb cok seviyeli pll lcl rezonans flyback llc emc pfc dogrultucu",
+  "metrics": { "chapters": 13, "scenes": 54, "audioSec": 2752, "labs": 6, "questions": 26, "terms": 158 }
+}
