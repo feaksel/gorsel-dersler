@@ -68,8 +68,9 @@ Her lab canvas + HTML kontroller + anlık sayısal çıktı üretir; “İlgili 
 - [x] `npm run build` — başarılı
 - [x] `npm run qa:shots -- --all --ui --labs --device` — 54 sahne + kapak + 8 UI + 6 lab + 7 cihaz görüntüsü; 0 konsol hatası
 - [x] `node scripts/build-site.mjs --only=sertifikasyon --skip-install` (worktree kökü) — alt yol derlemesi
-- [x] `docs/QA-RAPORU.md` — iki rötüş turu bulgu → düzeltme → doğrulama tabloları
-- [ ] PR + CI + merge (teslim adımı)
+- [x] `docs/QA-RAPORU.md` — iki rötüş turu + final spot-check; bulgu → düzeltme → doğrulama tabloları
+- [x] PR #16 açıldı — <https://github.com/feaksel/gorsel-dersler/pull/16> (depodaki `Build & Deploy` workflow'u yalnızca `main`'e push'ta çalışır; PR üzerinde kontrol üretmez)
+- [ ] Squash merge + `main` CI doğrulaması — PR kapatılırken yapılır (workflow `main`'e push'ta tetiklenir)
 
 ## 8. Durum
-İçerik, ses (47:17), fotoğraflar, lablar, testler ve dokümantasyon tamamlandı; görsel rötüş turları uygulandı. Teslim: commit + push + PR + CI + squash merge.
+İçerik, ses (47:17), fotoğraflar, lablar, testler ve dokümantasyon tamamlandı; iki tam görsel rötüş turu ve final spot-check uygulandı. Teslim: PR #16 (squash merge) ve `main` üzerinde Build & Deploy çalışmasının doğrulanması.
