@@ -1,0 +1,212 @@
+{
+  "order": 21,
+  "title1": "SIFIRDAN",
+  "title2": "SERTİFİKASYONA",
+  "name": "Sıfırdan Sertifikasyona",
+  "short": "Sertifikasyona",
+  "fullTitle": "Sıfırdan Sertifikasyona — DO-178C'den DO-254'e",
+  "category": "Havacılık Uyumluluğu",
+  "track": "donanim",
+  "kicker": "DO-178C'DEN DO-254'E · HAVACILIK SERTİFİKASYONU",
+  "desc": "Bir uçağın uçuşa elverişli olması için yazılımın, donanımın ve kablajın geçtiği yollar: ARP4754A, ARP4761, DO-178C, DO-254, DO-160G, EWIS, TSO/STC ve izlenebilirlik. Sertifikasyonun mühendislik dilini adım adım öğrenin. İçerik eğitim ve farkındalık amaçlıdır; resmî sertifikasyon eğitimi veya onaylı prosedür yerine geçmez.",
+  "blurb": "DO-178C'den DO-254'e: ARP4754A/4761, DO-160G, EWIS, TSO/STC, DAL ve izlenebilirlik.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "badge-check",
+  "accent": "#d6c7a1",
+  "accent2": "#f6b64e",
+  "grad": [
+    "#f0e4c3",
+    "#c9b27a"
+  ],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan Sertifikasyona kapak görseli: uçak silueti, sertifikasyon mührü, standart etiketleri ve akan kanıt hattı",
+  "features": [
+    "Sesli anlatım",
+    "Karaoke altyazı",
+    "6 lab",
+    "KaTeX derinleşme"
+  ],
+  "cardStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "54",
+      "l": "sahne"
+    },
+    {
+      "v": "47:17",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    }
+  ],
+  "modalStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "54",
+      "l": "sahne"
+    },
+    {
+      "v": "47:17",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    },
+    {
+      "v": "26",
+      "l": "soru"
+    },
+    {
+      "v": "189",
+      "l": "terim"
+    }
+  ],
+  "learn": [
+    "Havacılık sertifikasyon ekosistemini (ICAO/FAA/EASA/SHGM, TSO/STC) tanımak",
+    "ARP4754A/ARP4754B ve ARP4761/ARP4761A ile gereksinim, güvenlik ve DAL belirlemek",
+    "DO-178C yazılım seviyelerini, planlarını, doğrulama ve kapsama hedeflerini açıklamak",
+    "DO-254 donanım akışı ile DO-160G çevre testlerini eşleştirmek",
+    "EWIS kuralları, konfigürasyon yönetimi ve izlenebilirlik pratiğini uygulamak"
+  ],
+  "labs": [
+    "DAL Seviyesi Belirleyici",
+    "Gereksinim–İzlenebilirlik Matrisi",
+    "DO-178C Yaşam Döngüsü Kapıları",
+    "DO-160G Test Profil Seçici",
+    "DO-254 Akışı & Araç Nitelendirme",
+    "EWIS Kontrol Listesi"
+  ],
+  "extras": [
+    {
+      "k": "Derinleşme",
+      "v": "13 bölüm · KaTeX'li notlar"
+    },
+    {
+      "k": "Mini test",
+      "v": "26 açıklamalı soru"
+    },
+    {
+      "k": "Sözlük",
+      "v": "189 terimlik sözlük"
+    },
+    {
+      "k": "Tarihçe",
+      "v": "15 duraklı görselli zaman çizelgesi"
+    },
+    {
+      "k": "Anlatım",
+      "v": "47:17 Türkçe nöral ses · kelime bazlı altyazı"
+    },
+    {
+      "k": "Arşiv",
+      "v": "Wikimedia Commons'tan 17 gerçek fotoğraf"
+    }
+  ],
+  "chapters": [
+    {
+      "n": "00",
+      "t": "Neden Sertifikasyon?",
+      "sub": "Uçuşa elverişlilik, kanıt zinciri, onay türlerine giriş",
+      "meta": "3 sahne · 02:37"
+    },
+    {
+      "n": "01",
+      "t": "Havacılık Düzenleyici Çerçeve",
+      "sub": "ICAO, FAA, EASA, SHGM; Part-21, CS ve onay türleri",
+      "meta": "4 sahne · 03:42"
+    },
+    {
+      "n": "02",
+      "t": "Sistem Mühendisliği ve ARP4754A",
+      "sub": "V modeli, validation/verification, FDAL/IDAL ve izlenebilirlik",
+      "meta": "4 sahne · 03:44",
+      "lab": "DAL Seviyesi Belirleyici"
+    },
+    {
+      "n": "03",
+      "t": "Güvenlik Değerlendirmesi ve ARP4761",
+      "sub": "FHA, PASA, ASA, FTA, FMEA, CCA ve güvenlik hedefleri",
+      "meta": "4 sahne · 03:41",
+      "lab": "DAL Seviyesi Belirleyici"
+    },
+    {
+      "n": "04",
+      "t": "DO-178C Yazılım",
+      "sub": "Seviyeler A–E, hedefler, planlar, doğrulama, kapsama, SOI",
+      "meta": "5 sahne · 04:23",
+      "lab": "DO-178C Yaşam Döngüsü Kapıları"
+    },
+    {
+      "n": "05",
+      "t": "DO-178C Ekleri",
+      "sub": "DO-330 araç nitelendirme, DO-331/332/333 ve birlikte kullanım",
+      "meta": "4 sahne · 03:24"
+    },
+    {
+      "n": "06",
+      "t": "DO-254 Donanım",
+      "sub": "FPGA/ASIC/CBA, basit-karmaşık, PHAC/HVP/HAS, araç değerlendirmesi",
+      "meta": "4 sahne · 03:43",
+      "lab": "DO-254 Akışı & Araç Nitelendirme"
+    },
+    {
+      "n": "07",
+      "t": "DO-160G Çevre Koşulları",
+      "sub": "Bölüm 4–26, kategoriler, titreşim, EMC, yıldırım, profil seçimi",
+      "meta": "5 sahne · 04:06",
+      "lab": "DO-160G Test Profil Seçici"
+    },
+    {
+      "n": "08",
+      "t": "EWIS ve 14 CFR 25.1701",
+      "sub": "Kablaj sistemi, ayrım, tanımlama, bağlama, bakım ve 40 maddelik denetim",
+      "meta": "4 sahne · 03:13",
+      "lab": "EWIS Kontrol Listesi"
+    },
+    {
+      "n": "09",
+      "t": "TSO, ETSO ve Cihaz Onayı",
+      "sub": "TSOA/LODA, ETSO/CS-ETSO, kalifikasyon ve kurulum onayının ayrımı",
+      "meta": "4 sahne · 03:28"
+    },
+    {
+      "n": "10",
+      "t": "Konfigürasyon ve Veri Yönetimi",
+      "sub": "Baseline, değişiklik kontrolü, problem raporları, izlenebilirlik matrisi",
+      "meta": "4 sahne · 03:25",
+      "lab": "Gereksinim–İzlenebilirlik Matrisi"
+    },
+    {
+      "n": "11",
+      "t": "Araçlar, Otomasyon ve Gelecek",
+      "sub": "CI/CD, model tabanlı geliştirme, yapay zekâ tartışmaları, açık kaynak",
+      "meta": "4 sahne · 03:29"
+    },
+    {
+      "n": "12",
+      "t": "Vaka: Bir Kartın Sertifikasyonu",
+      "sub": "Uçtan uca temsilî uçuş kontrol kartı: gereksinimden onaya yaşayan güvence",
+      "meta": "5 sahne · 04:22",
+      "lab": "Gereksinim–İzlenebilirlik Matrisi"
+    }
+  ],
+  "keywords": "sertifikasyon havacilik do-178c do-254 do-160g arp4754a arp4754b arp4761 arp4761a ewis tso etso stc dal ucus elverisliligi izlenebilirlik dog-178c dog-254",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 54,
+    "audioSec": 2837,
+    "labs": 6,
+    "questions": 26,
+    "terms": 189
+  }
+}
