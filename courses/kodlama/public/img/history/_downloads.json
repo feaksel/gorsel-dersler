@@ -1,0 +1,128 @@
+{
+  "shannon": {
+    "file": "img/history/shannon.webp",
+    "width": 284,
+    "height": 400,
+    "license": "CC BY-SA 2.0 DE",
+    "author": "Konrad Jacobs / MFO (Oberwolfach)",
+    "title": "Claude E. Shannon, 1975 dolayları",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/ClaudeShannon_MFO3807.jpg"
+  },
+  "viterbi": {
+    "file": "img/history/viterbi.webp",
+    "width": 300,
+    "height": 450,
+    "license": "CC BY-SA 4.0",
+    "author": "Canyigitozen",
+    "title": "Andrew J. Viterbi (2005)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/10-08ViterbiBIG.jpg"
+  },
+  "gallager": {
+    "file": "img/history/gallager.webp",
+    "width": 478,
+    "height": 640,
+    "license": "CC BY-SA 4.0",
+    "author": "Marie Gallager",
+    "title": "Robert G. Gallager (2014)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Robert_Gallager.jpg"
+  },
+  "mackay": {
+    "file": "img/history/mackay.webp",
+    "width": 720,
+    "height": 1138,
+    "license": "CC BY-SA 4.0",
+    "author": "David Stern",
+    "title": "David J. C. MacKay (2008 dolayları)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/David_John_Cameron_MacKay_by_David_Stern.jpg"
+  },
+  "voyager": {
+    "file": "img/history/voyager.webp",
+    "width": 900,
+    "height": 653,
+    "license": "Public domain (PD-USGov-NASA)",
+    "author": "NASA",
+    "title": "Voyager uzay aracı çizimi (NASA)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Voyager_spacecraft_model.png"
+  },
+  "goldstone": {
+    "file": "img/history/goldstone.webp",
+    "width": 1000,
+    "height": 668,
+    "license": "Public domain (PD-USGov-NASA)",
+    "author": "NASA / JPL",
+    "title": "Goldstone Derin Uzay İletişim Kompleksi (1990)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Goldstone_Deep_Space_Communication_Complex_-_GPN-2000-000506.jpg"
+  },
+  "dish": {
+    "file": "img/history/dish.webp",
+    "width": 1000,
+    "height": 750,
+    "license": "CC BY-SA 4.0",
+    "author": "Vsatinet",
+    "title": "Uydu TV çanakları (2017)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Sat_TV_dishes.jpg"
+  },
+  "tower5g": {
+    "file": "img/history/tower5g.webp",
+    "width": 1000,
+    "height": 750,
+    "license": "CC BY-SA 4.0",
+    "author": "Yumikember",
+    "title": "o2 5G baz istasyonu antenleri, Münih (2023)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Antennes_5G_o2_Munich.jpg"
+  },
+  "tower5g2": {
+    "file": "img/history/tower5g2.webp",
+    "width": 800,
+    "height": 1791,
+    "license": "CC BY 4.0",
+    "author": "Jeffrey Beall",
+    "title": "5G baz istasyonu kulesi, Denver (2021)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/5G_cell_tower.JPG"
+  },
+  "cd": {
+    "file": "img/history/cd.webp",
+    "width": 900,
+    "height": 900,
+    "license": "CC BY-SA 2.5",
+    "author": "Arun Kulshreshtha",
+    "title": "Compact Disc",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Compact_Disc.jpg"
+  },
+  "fiber": {
+    "file": "img/history/fiber.webp",
+    "width": 900,
+    "height": 720,
+    "license": "CC BY-SA 4.0",
+    "author": "Stalinets",
+    "title": "Optik fiber demeti",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Optical_fiber.jpg"
+  },
+  "ssd": {
+    "file": "img/history/ssd.webp",
+    "width": 1000,
+    "height": 392,
+    "license": "CC BY-SA 4.0",
+    "author": "Jacek Halicki",
+    "title": "Kingston NV2 2 TB NVMe SSD (2023)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/2023_Dysk_SSD_Kingston_NV2_2TB.jpg"
+  },
+  "eniac": {
+    "file": "img/history/eniac.webp",
+    "width": 1000,
+    "height": 764,
+    "license": "Public domain (PD-USGov-Military-Army)",
+    "author": "U.S. Army (isimsiz)",
+    "title": "Glen Beck ve Betty Snyder ENIAC başında (1940'lar)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg"
+  },
+  "transistor": {
+    "file": "img/history/transistor.webp",
+    "width": 500,
+    "height": 448,
+    "license": "Public domain (PD-USGov-POTUS)",
+    "author": "Federal employee / Lucent (1997 kopyası)",
+    "title": "İlk nokta-temaslı transistörün 50. yıl kopyası (1997)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Replica-of-first-transistor.jpg"
+  }
+}
