@@ -1,0 +1,326 @@
+[
+  {
+    "id": "ch00-s1",
+    "chapter": 0,
+    "title": "Navigasyon Problemi",
+    "text": "Telefonunuzdaki harita sizi mavi bir noktayla gösterir, bir İHA hedefini kendi kendine bulur, bir gemi bulutların arkasında bile rotasında kalır. Bütün bu sistemlerin yanıtladığı tek bir soru vardır: Neredeyim, nereye gidiyorum ve hangi yöne bakıyorum? Bu soruya sayısal yanıt vermek için üç konum, üç hız ve üç tutum açısı, yani dokuz büyüklük kestirmek gerekir. Pusula, ivmeölçer, jiroskop ve uydu alıcısı aynı gerçeğe farklı gürültülerle bakar. Navigasyon mühendisliği, bu eksik ve gürültülü ölçümleri tek bir tutarlı durum kestiriminde birleştirme sanatıdır."
+  },
+  {
+    "id": "ch00-s2",
+    "chapter": 0,
+    "title": "Referans Çerçeveleri",
+    "text": "Bir yeri tarif etmek için önce nereye göre ölçtüğünüzü söylemelisiniz. Dünyanın merkezine göre ECEF, yıldızlara göre ECI, bulunduğunuz noktadaki teğet düzleme göre kuzey-doğu-aşağı yani NED, aracın kendi gövdesine göre ise body eksenleri kullanılır. Aynı hız vektörü bir çerçevede kuzeye bakar, başka bir çerçevede sıfır görünür. Hesapların çoğu eksenler karıştırıldığı için değil, dönüşüm matrisinin yönü ters çevrildiği için yanlış olur. Bu derste her büyüklüğü hangi çerçevede tanımlandığını yazarak takip edeceğiz; dönüşümlerin yönünü ve birim vektörleri asla atlamayacağız."
+  },
+  {
+    "id": "ch00-s3",
+    "chapter": 0,
+    "title": "Pusuladan Kalman'a",
+    "text": "Navigasyonun tarihi, tek bir soruya verilen yanıtların tarihidir. İki bin yıl önce Çin'de manyetik yön bulma araçları belirdi; ancak boylamı bulmak için güvenilir bir saat gerekiyordu ve Harrison'ın kronometresi bunu denizlerde mümkün kıldı. Yirminci yüzyılda jiroskop pusulası, V-2 güdüm sistemi ve Apollo'nun atalet navigasyonu hareketli araçlarda konum kestirdi. Sputnik'in radyo sinyalleri uydu navigasyonunu başlattı; GPS, 1978'de ilk uydularıyla yörüngeye girdi. Aynı yıllarda Rudolf Kalman'ın 1960'taki özyinelemeli filtre makalesi, gürültülü ölçümlerle belirsiz dinamik sistemleri birleştirmenin evrensel dilini yazdı. Bugün cebimizdeki tek bir çip, bu zincirin tamamını saniyede yüzlerce kez çalıştırır."
+  },
+  {
+    "id": "ch01-s1",
+    "chapter": 1,
+    "title": "ECEF ve Jeodezik Koordinatlar",
+    "text": "Dünya mükemmel bir küre değil, kutuplardan basık bir elipsoiddir. WGS-84 elipsoidinin yarı büyük ekseni altı milyon üç yüz yetmiş sekiz bin yüz otuz yedi metre, basıklığı iki yüz doksan sekiz virgül iki yüz elli yedide birdir. Bir noktayı enlem, boylam ve yükseklikle tarif ettiğimizde jeodezik koordinatları kullanırız: enlem, ekvator düzlemiyle yerel normal arasındaki açıdır. Aynı noktayı ECEF çerçevesinde X, Y, Z ile göstermek için elipsoidin normal yarıçapı N hesaplanır ve üç denklem yazılır. Ankara için kuzey 39,93 derece, doğu 32,86 derece ve 890 metre yükseklik, Dünya merkezine göre yaklaşık dört bin kilometre komşuluğunda bir X, Y, Z üçlüsüne dönüşür. Bu dönüşüm, uydu yörüngeleriyle yer ölçümlerini aynı dilde konuşturmanın ilk adımıdır."
+  },
+  {
+    "id": "ch01-s2",
+    "chapter": 1,
+    "title": "Yerel Düzlem: NED ve ENU",
+    "text": "Uydu mesafeleri Dünya'nın merkezinden yapılan hesapları sever; ama bir aracın gördüğü dünya kendi çevresindeki yatay düzlemdir. Bir referans noktasına çizilen teğet düzlemde kuzey, doğu ve aşağı eksenlerinden oluşan NED ya da doğu, kuzey ve yukarı eksenlerinden oluşan ENU çerçevesini kurarız. ECEF fark vektörünü bu çerçeveye taşıyan matris, referans enlemi ve boylamının sinüs ve kosinüslerinden oluşan bir döndürmedir. Ankara'dan İstanbul'a giden 350 kilometrelik bir yer değiştirme, NED'de kuzeybatı yönünde iki bileşene ayrılır. GPS alıcıları çoğunlukla ECEF çözümünü bu dönüşümle NED veya ENU'ya çevirir; harita, rota açısı ve irtifa karşılaştırmaları bu yerel eksenlerde anlam kazanır."
+  },
+  {
+    "id": "ch01-s3",
+    "chapter": 1,
+    "title": "Euler, DCM ve Kuaterniyon",
+    "text": "Bir aracın yönelimini tarif etmek için gövde eksenlerini navigasyon eksenlerine bağlayan bir döndürme gerekir. Euler açıları yaw, pitch ve roll olarak sezgiseldir; standart Z-Y-X sırasıyla üç dönüş matrisinin çarpımı bir yön kosinüs matrisi verir. Ancak pitch tam doksan dereceye ulaştığında yaw ile roll birbirine karışır: bu tekillik gimbal lock adıyla bilinir. Kuaterniyonlar dört birim bileşenle dönüşü temsil eder, tekillik taşımaz ve iki yönelim arasında yumuşak geçiş sağlar. Bir kuaterniyonun türevi, açısal hız vektörüyle cebirsel olarak çarpılarak güncellenir. Jiroskop verisini tutuma çeviren her modern sistem, içeride ya dönüş matrisi ya da kuaterniyon taşır."
+  },
+  {
+    "id": "ch01-s4",
+    "chapter": 1,
+    "title": "Hız, İvme ve Rota Açısı",
+    "text": "Navigasyonda hız, yalnızca göstergedeki bir sayı değildir; kuzey ve doğu bileşenlerine ayrılır. Yer hızı bu iki bileşenin karekök toplamıdır; rota açısı ise doğu bileşeninin kuzey bileşenine oranının ark tanjantıdır ve kuzeyden saat yönünde ölçülür. Aracın burnunun baktığı yön olan heading ile gerçekte izlediği rota açısı rüzgâr ya da akıntı nedeniyle farklı olabilir: buna sürüklenme açısı denir. İvmeölçer ise hızın zamana göre değişimini değil, özgül kuvveti ölçer; yerçekiminden arındırılmış ivme entegre edilerek hız güncellenir. Dünya'nın dönüşü ve eğrilik terimleri yüksek hızlı uzun uçuşlarda ihmal edilemez. Kinematik, sensör ölçümleriyle konum arasındaki köprüdür."
+  },
+  {
+    "id": "ch02-s1",
+    "chapter": 2,
+    "title": "Dünya Manyetik Alanı ve Manyetometre",
+    "text": "Dünyanın sıvı dış çekirdeğindeki hareketler, gezegeni dev bir mıknatısa çevirir. Manyetik alan çizgileri güney yarımküreden çıkıp kuzeyde içeri girer; ekvatorda yatay, kutuplara yakın dikey uzanır. Yüzeydeki alan şiddeti yaklaşık 25 ile 65 mikrotesla arasındadır. Üç eksenli bir manyetometre, bu alanın gövde eksenlerine düşen bileşenlerini ölçer. Tek bir vektör ölçümü kâğıt üzerinde üç sayıdır; ama işin içine sensörün kendi sapmaları, aracın demir aksamı ve yerel manyetik bozulmalar girince yön bulmak bir kalibrasyon problemine dönüşür. Bu bölümde önce alanın geometrisini, ardından sapma ve eğim açılarını, son olarak da hard ve soft iron bozulmalarını modelleyeceğiz."
+  },
+  {
+    "id": "ch02-s2",
+    "chapter": 2,
+    "title": "Sapma, Eğim ve Hakiki Kuzey",
+    "text": "Pusula iğnesi manyetik kuzeye bakar; oysa harita ve rota hesapları hakiki kuzeye göre yapılır. Bu iki kuzey arasındaki yatay açıya manyetik sapma denir ve coğrafi konuma göre birkaç derece doğu ya da batı olabilir. Manyetik alan vektörünün yatay düzlemle yaptığı açı ise eğimdir; Ankara çevresinde eğim yaklaşık 56 derece, sapma yaklaşık 5,5 derece doğudur. Yatay bileşen H eşittir B çarpı kosinüs eğim olduğundan eğim büyüdükçe yön bilgisi zayıflar. Tilt dengelenmiş bir manyetometre çözümünde önce gövde ölçümü yatay düzleme döndürülür, sonra ark tanjant ile manyetik baş açısı bulunur ve sapma çıkarılır. Sapma modeli jeomanyetik referans modelleriyle yıllık güncellenmelidir."
+  },
+  {
+    "id": "ch02-s3",
+    "chapter": 2,
+    "title": "Hard Iron, Soft Iron ve Kalibrasyon",
+    "text": "Bir telefonu ya da İHA'yı masaya koyduğunuzda manyetometrenin okuduğu vektör, Dünya'nın alanına sabit bir ofset ve bozulmuş bir ölçek eklenmiş hâlidir. Sabit ofsete hard iron denir ve hoparlör mıknatısı, pil ya da çelik vida gibi kaynaklardan gelir. Soft iron ise çevredeki ferromanyetik malzemenin alanı yönlere göre farklı oranda bükmesidir ve simetrik bir üçe üç matrisle modellenir. Ölçüm denklemi, gerçek alanın matrisle çarpımı artı ofset artı gürültüdür. Kalibrasyon için sensör sekiz çizer gibi birden çok yönde döndürülür; toplanan noktalar elipsoide oturtulur, merkez ofseti, eksen uzunlukları soft iron düzeltmesini verir. Düzeltmeden sonra nokta bulutu düzgün bir küreye oturur ve yön hatası birkaç dereceye iner."
+  },
+  {
+    "id": "ch03-s1",
+    "chapter": 3,
+    "title": "MEMS: Silikondan Duyu Organlarına",
+    "text": "Modern atalet sensörleri, bir kredi kartından küçük silikon çiplerde mekanik hareketi elektriğe çevirir. İvmeölçerde sismik kütle, yaylar üzerinde asılıdır ve ivme onu yerinden oynattığında tarak biçimli kapasitörlerin arasındaki mesafe değişir; değişim kapasite, sonra gerilim olur. Jiroskopta ise titreyen bir kütle, döndüğünde Coriolis kuvvetiyle dik yönde sapar ve bu sapma açısal hızı verir. Üç eksenli bir IMU, üç ivmeölçer ve üç jiroskobu tek pakette birleştirir; manyetometre eklendiğinde dokuz eksenli sensör olur. Mikroelektromekanik sistemlerin küçük boyutu, düşük maliyeti ve düşük gücü, navigasyonu laboratuvarlardan cebe taşıdı. Ama bu küçük kütleler, gürültü ve sıcaklığa karşı da hassastır."
+  },
+  {
+    "id": "ch03-s2",
+    "chapter": 3,
+    "title": "İvmeölçer: Yerçekimini Ölçmek",
+    "text": "İvmeölçer hızı ya da konumu değil, özgül kuvveti ölçer. Durgun bir masa üstündeki sensör, yerçekimine karşı destek kuvvetini hissettiği için yaklaşık bir g yerçekimi ivmesi okur; serbest düşen bir asansörde ise sıfır görür. Bu ayrım navigasyonun en sık karıştırılan noktasıdır. z ekseni aşağı olan bir gövdede durgun okuma eksi g'dir; buradan roll ve pitch açıları yerçekimi vektörünün yönünden hesaplanabilir. Ancak araç hızlandığında ya da döndüğünde ölçüme merkezcil ivme ve titreşim karışır; ivmeölçer tek başına hem yerçekimini hem hareket ivmesini ayırt edemez. Bu yüzden tilt kestirimi için jiroskopla birleştirilir, uzun süreli yönelim için de manyetometre ve uydu çözümlerinden destek alınır."
+  },
+  {
+    "id": "ch03-s3",
+    "chapter": 3,
+    "title": "Jiroskop: Açısal Hızı Entegre Etmek",
+    "text": "Jiroskop bir açıyı doğrudan ölçmez; gövdenin üç ekseni etrafındaki açısal hızını, saniyede radyan ya da derece cinsinden ölçer. Açıyı bulmak için ölçüm zamanla entegre edilir: küçük açı değişimi açısal hız çarpı zaman adımıdır. Saniyede yüz örnek alan bir sensör, bir saniyelik dönüşü yüz küçük yamukla toplayarak izler. Bu yöntem kısa vadede son derece hassastır; ama her örnekteki küçük sabit sapma, yani bias, toplanarak büyür. Bir derece bölü saatlik bir sapma, bir saatlik entegrasyondan sonra bir derecelik yön hatası demektir. Dahası, sıcaklık değişimi ve gürültü bu sapmayı zamanla değiştirir. Bu nedenle jiroskop entegrasyonu her zaman bir referans ölçümle desteklenmek zorundadır."
+  },
+  {
+    "id": "ch03-s4",
+    "chapter": 3,
+    "title": "Bias, Ölçek Faktörü ve Gürültü",
+    "text": "Gerçek bir jiroskobun ölçüm modeli tek bir katsayıdan ibaret değildir: ölçülen değer, gerçek açısal hızın ölçek faktörüyle çarpımına, sabit bir sapma, eksen kaçıklığı ve rastgele gürültü eklenmiş hâlidir. Bias sıcaklıkla değişir, açılışta oturana kadar kayar; ölçek faktörü hatası ise yalnızca dönüş varken ortaya çıkar. Gürültünün iki temel ölçüsü vardır: açısal rastgele yürüyüş, kısaca ARW, gürültünün karekök zamanla büyümesini belirtir ve derece bölü karekök saat birimiyle verilir; bias kararsızlığı ise Allan varyansı eğrisinin düz bölgesinden okunur. Bir derece bölü saat, saniyede yaklaşık 4,85 mikroradyan demektir. Bu birimleri doğru çevirmek, veri sayfası okumaktan tasarıma geçişin ilk şartıdır."
+  },
+  {
+    "id": "ch03-s5",
+    "chapter": 3,
+    "title": "Entegrasyon ve Sürüklenme",
+    "text": "Jiroskop verisini toplamak kolay görünür: her adımda açısal hızı zaman adımıyla çarpıp önceki açıya ekleyin. Eğer ölçüm mükemmel olsaydı, sonuç gerçek dönüşü birebir verirdi. Ama ölçümde bir derece bölü saatlik bir sapma varsa, açı hatası her saat bir derece büyür; on derece bölü saatlik sapmada bir derecelik hata yalnızca altı dakikada oluşur. Gürültü ise sıfır ortalamalı olsa bile karekök zamanla büyüyen bir belirsizlik yaratır: yarım derece bölü karekök saatlik ARW, dört saatte bir derecelik standart sapmaya ulaşır. Bu yüzden gyro entegrasyonu tek başına konum için kullanılmaz. Çözüm ya durgun anlarda biası kestirmek, ya manyetometre ve ivmeölçerle kısa vadeli sapmayı düzeltmek, ya da GNSS ve yıldız izleyici gibi mutlak referanslarla hatayı sınırlamaktır."
+  },
+  {
+    "id": "ch04-s1",
+    "chapter": 4,
+    "title": "Hata Bütçesi: Sistematik mi, Rastgele mi?",
+    "text": "Bir IMU'nun hatasını anlamak için onu kaynaklarına ayırmak gerekir. Sistematik hatalar tekrarlanabilir: sabit bias, ölçek faktörü hatası, eksenler arası kaçıklık ve sıcaklıkla değişen kayma. Bunlar kalibrasyonla büyük ölçüde azaltılabilir. Rastgele hatalar ise her açılışta ve her örnekte farklıdır: beyaz gürültü, bias rastgele yürüyüşü ve bias kararsızlığı. Hata bütçesi kurulurken hangi hatanın konum üzerinde ne kadar büyüdüğüne bakılır: ivmeölçer biası entegrasyonda zamanın karesiyle, jiroskop biası ise yerçekimi yönünü bozarak yine zamanın karesiyle büyüyen bir konum hatasına dönüşür. Küçük bir açı hatası yerçekiminin yatay bileşenini doğurur; bir miligalin civarındaki ivme hatası bir saatte onlarca kilometreye varan bir sapma yaratabilir. Bu yüzden hata bütçesi, sensör seçiminin ilk adımıdır."
+  },
+  {
+    "id": "ch04-s2",
+    "chapter": 4,
+    "title": "Gürültü ve Rastgele Yürüyüş: Allan Varyansı",
+    "text": "Rastgele gürültüyü tek bir sayıyla tarif etmek yetmez; ölçümün farklı zaman ölçeklerinde nasıl davrandığına bakmak gerekir. Allan varyansı bunun standart aracıdır: veri, uzunluğu tau olan bloklara bölünür, ardışık blok ortalamalarının fark karelerinin yarısı hesaplanır. Logaritmik grafikte beyaz gürültü eksi yarım eğimle iner; yatay bölge bias kararsızlığını, artı yarım eğimle tırmanan bölge ise oran rastgele yürüyüşünü gösterir. Açısal rastgele yürüyüş, entegre açının standart sapmasının karekök zamanla büyüme katsayısıdır. Yarım derece bölü karekök saatlik bir sensör, bir saat sonra yarım derece, dört saat sonra bir derece belirsizlik verir. Allan eğrisi aynı zamanda sensörün hangi süre boyunca güvenle entegre edilebileceğini de söyler."
+  },
+  {
+    "id": "ch04-s3",
+    "chapter": 4,
+    "title": "Sıcaklık, Ölçek Faktörü ve Açılış Kararlılığı",
+    "text": "Bir IMU'yu masaya koyduğunuz anda verdiği değer, dakikalar sonra verdiğinden farklıdır. Farkın iki kaynağı vardır: açılışta çipin ısınmasıyla ortaya çıkan geçici bias kayması ve ölçüm eksenlerinin ideal ölçekten sapması. Ölçek faktörü hatası yüzde onda bir olan bir jiroskop, saniyede iki yüz derecelik bir dönüşte saniyede virgül iki derecelik hata üretir. Sıcaklık katsayısı, biasın derece başına kaç derece bölü saat kaydığını belirtir; bu yüzden birçok sistem açılışta birkaç saniye bekler ve sıcaklık ölçümüyle birlikte polinom düzeltmesi uygular. Laboratuvar koşullarında farklı sıcaklıklarda ölçüm alıp bias ve ölçek eğrilerini çıkarmak, arazide yapılacak en ucuz iyileştirmedir. Yüksek doğruluk isteyen sistemlerde sıcaklık kontrollü mahfazalar da kullanılır."
+  },
+  {
+    "id": "ch04-s4",
+    "chapter": 4,
+    "title": "Altı Konum Kalibrasyonu ve Allan Analizi",
+    "text": "İvmeölçer biasını ve ölçek faktörünü yalnızca masada dik tutarak bulmak mümkün değildir; çünkü yerçekiminin yalnızca bir bileşeni görülür. Altı konum kalibrasyonunda sensör kutu gibi sırayla altı yüzü üzerine konur; her yönde okunan değerler artı bir g ve eksi bir g referanslarıyla karşılaştırılarak eksen başına bias ve ölçek çözülür. Jiroskop için ise dönmeyen bir sistemde uzun süre veri toplanır; Allan varyansı ve ortalama çıkarılarak bias kararsızlığı ile rastgele yürüyüş katsayısı kestirilir. Kalibrasyon sabitleri katsayılara yazılır ve çalışma sırasında sıcaklıkla birlikte uygulanır. Bu adımlar, sonraki bölümlerdeki tutum ve Kalman filtrelerinin sağlıklı çalışması için sağlam bir zemin hazırlar; çünkü filtrenin varsaydığı gürültü modeli gerçek sensörle uyuşmazsa kestirim yanlı ya da aşırı özgüvenli olur."
+  },
+  {
+    "id": "ch05-s1",
+    "chapter": 5,
+    "title": "Tutum Entegrasyonu: Jiroskoptan Yönelime",
+    "text": "Bir aracın yönelimini adım adım güncellemek için jiroskopun ölçtüğü açısal hızı kullanırız. Dönüş matrisinin türevi, matrisin açısal hızın çarpım işlemcisiyle çarpımına eşittir; kuaterniyon dilinde ise türev, kuaterniyonun saf kuaterniyon biçimindeki açısal hızla çarpımının yarısıdır. Sayısal tarafta her örnekte açısal hız, zaman adımının küçük yamuklarıyla birleştirilir; yüksek hızlı dönüşlerde birden fazla alt adım kullanmak doğruluğu artırır. Güncelleme sonunda kuaterniyon birim uzunluğa normalize edilir, çünkü yuvarlama hataları zamanla normu kaydırır. Bu işlem, ivme ve uydu verisi olmadan kısa süre için çok kemerli bir yönelim sağlar; ama başlangıçtaki açı hatası ve sensör biası hemen ilk saniyelerden itibaren birikmeye başlar. Bu nedenle gerçek sistemlerde entegrasyon daima bir düzeltme katmanıyla birlikte çalışır."
+  },
+  {
+    "id": "ch05-s2",
+    "chapter": 5,
+    "title": "Dead Reckoning: Ölü Hesap",
+    "text": "Ölü hesap, bilinen bir başlangıç noktasından yön ve hız ölçümlerini toplayarak yeni konumu bulmaktır: denizciler yüzyıllarca pusula kerterizi ve hızı zamana çarparak rota çizdi. Ataletsel navigasyonda ise ivmeölçer ölçümünden yerçekimi çıkarılır, kalan ivme bir kez entegre edilerek hız, bir kez daha entegre edilerek konum bulunur. Jiroskop yönelimi sağlar, konumda tutar; ama hatalar büyümeye başlar. Sabit bir ivme biası konum hatasını zamanın karesiyle, yerçekimi yönündeki bir açı hatası ise daha da hızlı büyütür. On miligal, yani saniyede karede yüzde bir metrelik bir bias, altmış saniyede on sekiz metre, bir saatte altmış dört kilometre hata yapar. Bu yüzden ölü hesap kısa süreli bir köprüdür; mutlak bir referans gelinceye kadar güvenilirdir."
+  },
+  {
+    "id": "ch05-s3",
+    "chapter": 5,
+    "title": "Gimbal Lock, Euler ve Kuaterniyon",
+    "text": "Euler açıları insan için rahattır ama matematiğin bazı köşelerinde tökezler. Yaw, pitch ve roll sırasıyla çarpılan üç dönüşte pitch tam doksan dereceye geldiğinde birinci ve üçüncü eksenler çakışır; yaw ile roll artık aynı düzlemde döndürür ve iki açının değeri tek başına belirlenemez. Buna gimbal lock, yani çerçeve kilitlenmesi denir. Fiziksel bir gimbal sisteminde bu bir serbestlik kaybıdır; yazılımda ise açı hızları sonsuza yaklaşır. Kuaterniyon dört sayıyla dönüşü temsil eder, birim küre üzerinde yaşar ve tekillik taşımaz; her dönüşü iki farklı işaretli kuaterniyon temsil eder. İki yönelim arasında geçiş için küresel doğrusal interpolasyon kullanılır. Bu yüzden uçuş kontrolü, İHA ve uzay araçları içeride kuaterniyon, kullanıcıya ise Euler açıları gösterir."
+  },
+  {
+    "id": "ch05-s4",
+    "chapter": 5,
+    "title": "Tamamlayıcı Filtre: Madgwick ve Mahony",
+    "text": "Jiroskop kısa vadede hızlı ve gürültüsüz, uzun vadede sürüklenir; ivmeölçer ve manyetometre ise yerçekimi ve kuzey yönüne göre mutlak ama gürültülü ölçüm verir. Tamamlayıcı filtre, bu iki karakteri tek satırda birleştirir: önceki açı jiroskopla ilerletilir, ardından ivmeölçerden hesaplanan açıyla küçük bir ağırlıkla harmanlanır. Ağırlık katsayısı alfa bire yakınsa ve zaman adımı sabitse, filtrenin etkin zaman sabiti alfa çarpı dt bölü bir eksi alfa olur; kesim frekansı bu zaman sabitinin tersinin iki pi katıdır. Alfa 0,98 ve adım 10 milisaniye için zaman sabiti yarım saniye, kesim frekansı yaklaşık 0,32 hertzdir. Mahony ve Madgwick filtreleri bu fikri üç boyuta taşır; hata vektörünü geri besleme terimi olarak jiroskopa uygular. Hesaplama maliyeti çok düşük olduğu için mikrodenetleyicilerde yaygındır."
+  },
+  {
+    "id": "ch06-s1",
+    "chapter": 6,
+    "title": "Uydu Takımyıldızları ve Yörüngeler",
+    "text": "Uydu navigasyonu, Dünya'nın etrafında saat gibi işleyen bir yapay takımyıldızla başlar. GPS uyduları yerden yaklaşık yirmi bin iki yüz kilometre yüksekte, yarı zamanlı bir yörüngede döner; bir tur yaklaşık on bir saat elli sekiz dakika sürer. Böylece her gün aynı geometri tekrar eder ve ufkun üzerinde çoğu zaman altı ila on uydu görünür. Uydular 1575,42 megahertz gibi L bandı frekanslarında kod ve taşıyıcı yayınlar; sinyalin yolu üzerindeki gecikmeleri ölçmek için kendi atom saatleriyle zaman damgası basarlar. Bugün GPS'in yanında Galileo, GLONASS ve BeiDou takımyıldızları da çalışır; farklı sistemlerin birleşimi görülebilir uydu sayısını ve geometrinin sağlamlığını artırır. Uydu yörüngesi ve saati bir kez bilinirse, alıcı için geriye tek bir iş kalır: mesafelerden kendi yerini çözmek."
+  },
+  {
+    "id": "ch06-s2",
+    "chapter": 6,
+    "title": "Trilaterasyon: Kürelerin Kesişimi",
+    "text": "Bir uyduya olan mesafeyi ölçmek için sinyalin uçtan uca uçuş süresi ışık hızıyla çarpılır. Tek bir mesafe sizi bir küre yüzeyine koyar; iki uydu iki kürenin kesiştiği bir çembere, üç uydu ise genellikle iki noktaya indirir. Bu noktalardan biri Dünya'nın dışında kalır, diğeri sizin konumunuzdur. Ama alıcının saati pahalı bir atom saati değildir; ortak bir saat sapması bütün mesafeleri aynı miktarda yanlış yapar. Bu bilinmeyen saat sapmasıyla birlikte toplam dört bilinmeyen, yani üç konum koordinatı ve bir saat farkı vardır. Dördüncü uydu denklemi tamamlar ve hem konumu hem de saat sapmasını çözer. Ölçümler doğrusal olmadığından çözüm yinelemeli en küçük kareler ya da Kalman filtresiyle bulunur."
+  },
+  {
+    "id": "ch06-s3",
+    "chapter": 6,
+    "title": "Kod, Taşıyıcı ve Konum Çözümü",
+    "text": "Uydudan gelen sinyalin iki farklı katmanı vardır: üzerine veri binilen yavaş bir kod ve çok daha hassas bir taşıyıcı dalga. GPS'in açık C/A kodu saniyede bir milyon yirmi üç bin çip yayar; her çip ışık hızında yaklaşık iki yüz doksan üç metre yol alır. Alıcı, kendi kopya kodunu kaydırarak en yüksek korelasyonu yakalar ve kod gecikmesini ölçer; bu yöntem sağlam ve belirsizliksizdir ama metre düzeyinde gürültülü olabilir. Taşıyıcı faz ise 1575,42 megahertzlik dalganın yaklaşık 19 santimetrelik dalga boyunu ölçer; milimetre hassasiyeti verir ama tam dalga sayısı, yani tamsayı belirsizliği bilinmez. Konum çözümünde dört uydunun doğrusallaştırılmış denklemleri geometri matrisi H altında toplanır ve düzeltme vektörü H transpoze H'in tersi çarpı H transpoze çarpı artık ile bulunur. Geometri iyi olduğunda dört ölçüm dört bilinmeyeni saniyede onlarca kez çözer."
+  },
+  {
+    "id": "ch06-s4",
+    "chapter": 6,
+    "title": "DOP ve Uydu Geometrisi",
+    "text": "Aynı gürültüdeki mesafe ölçümleri, uyduların gökyüzündeki dizilimine göre çok farklı konum belirsizliği üretir. Geometri matrisinden elde edilen kovaryans matrisi, konum ve saat belirsizliğini ölçekler; bu matrisin köşegeninden konum seyreltme çarpanı DOP değerleri hesaplanır. HDOP yatay, VDOP düşey, PDOP üç boyutlu konum, TDOP ise zaman belirsizliğini gösterir. Uydular gökyüzüne geniş bir açıyla yayıldığında DOP birden iki aralığında kalır ve kovaryans elipsi küçüktür. Hepsi aynı yönden, sıkışık bir küme hâlinde gelirse DOP yükselir, elips uzar; konum çözümü aynı gürültüyle çok daha belirsiz hâle gelir. Ölçülen UERE değeri beş metre ise HDOP bir buçuk iken yatay standart sapma yedi buçuk metre olur. Bu yüzden alıcılar yalnızca uydu sayısına değil, geometriye de bakar."
+  },
+  {
+    "id": "ch06-s5",
+    "chapter": 6,
+    "title": "Hata Kaynakları ve Çoklu Yol",
+    "text": "Uydu mesafesi ölçümünü bozan pek çok etki vardır. İyonosferin serbest elektronları sinyali yavaşlatır ve bu gecikme gündüz, düşük açılı uydularda onlarca metreye çıkabilir; çift frekanslı alıcılar iki ölçümü birleştirerek bu terimi büyük ölçüde yok eder. Troposferdeki su buharı da deniz seviyesinde birkaç metre, ufka yakın uydularda yirmi metreye varan gecikme ekler. Uydu saati ve yörünge kestirim hataları, alıcı gürültüsü ve en önemlisi çoklu yol yansımaları diğer kaynaklardır: binaların yanında sinyal duvardan yansıyarak daha uzun yoldan gelir ve mesafeyi şişirir. Bütün bu hataların toplamı, açık gökyüzünde birkaç metre konum belirsizliğine karşılık gelir. Orman, tünel ve kentsel kanyonlar ise hem sinyali keser hem de yansımaları artırarak GNSS'i zorlar."
+  },
+  {
+    "id": "ch07-s1",
+    "chapter": 7,
+    "title": "Diferansiyel GNSS: Ortak Hataları Çıkarmak",
+    "text": "Standart GNSS'in hatası çoğunlukla uydudan gelmeyen, atmosferden ve yörünge bilgisinden gelen ortak bir hatadır. Birkaç on kilometre ötedeki sabit bir referans istasyonu kendi konumunu tam olarak bildiği için uydulardan gelen mesafelerin fazlalığını hesaplayabilir. Bu düzeltmeler RTCM formatında radyo ya da internet üzerinden yakındaki alıcıya iletilir. Alıcının ölçtüğü koddan aynı düzeltme çıkarıldığında iyonosfer, troposfer ve saat hatalarının büyük kısmı sadeleşir. Kod tabanlı diferansiyel GNSS, yani DGPS, doğruluğu birkaç metreden yaklaşık yarım ile bir metreye indirir. Aynı fikir açık denizlerde yüzer şamandıralar ve havaalanlarında yerel düzeltme ağlarıyla da kullanılır. Ancak DGPS kod ölçümüyle sınırlı kaldığı için santimetre hassasiyetine ulaşamaz."
+  },
+  {
+    "id": "ch07-s2",
+    "chapter": 7,
+    "title": "RTK: Taşıyıcı Fazla Santimetreye İnmek",
+    "text": "Gerçek zamanlı kinematik, yani RTK, düzeltmeyi kodun değil taşıyıcı fazın üzerine kurar. Referans istasyonu ve gezici alıcı aynı uyduların taşıyıcı fazını ölçer; iki ölçüm arasındaki fark alındığında uydu saati ve çoğu atmosferik hata neredeyse tamamen silinir. Geriye dalga boyu 19 santimetre olan bir faz ve tam dalga sayısını gösteren tamsayı belirsizliği kalır. Bu belirsizlikler tamsayı en küçük kareler yöntemleriyle, örneğin LAMBDA algoritmasıyla aranır; tamsayılar doğru bulunduğunda çözüm sabit, yani fixed olur. Fixed RTK doğruluğu yaklaşık bir santimetre artı baz uzunluğunun milyonda biri kadardır; on kilometrelik bazda bu iki santimetreye karşılık gelir. Belirsizlikler henüz tamsayıya bağlanmadığında çözüm float kalır ve genellikle desimetre düzeyindedir. Baz uzadıkça iyonosfer farkı büyür, sabit çözüm için gereken süre uzar ve uydu sayısı kritik hâle gelir."
+  },
+  {
+    "id": "ch07-s3",
+    "chapter": 7,
+    "title": "PPP, SBAS ve Hassas Nokta Konumlama",
+    "text": "RTK yerel bir referans istasyonu gerektirirken PPP, yani hassas nokta konumlama, dünya çapında yayımlanan hassas uydu yörüngeleri ve saat düzeltmeleriyle tek alıcıdan konum çözer. Uluslararası GNSS Servisi'nin ürünleri uydu saatlerini nanosaniye altı doğrulukla verir; alıcı çift frekanslı ölçümlerle iyonosferi de yok ettiğinde birkaç santimetreye inebilir. Bedeli başlangıç yakınsama süresidir: klasik PPP'de tamsayı belirsizliklerinin oturması on ile otuz dakika sürebilir. PPP-RTK, bölgesel düzeltmelerle bu süreyi saniyelere indirmeyi amaçlar. SBAS ise daha mütevazı bir hedef taşır: jeostasyoner uydular üzerinden yayımlanan bütünlük ve iyonosfer düzeltmeleriyle GPS doğruluğunu bir ile üç metreye çıkarır. Avrupa'da EGNOS, Kuzey Amerika'da WAAS ve Hindistan'da GAGAN bu hizmeti verir; havacılıkta yaklaşma prosedürlerini destekler."
+  },
+  {
+    "id": "ch07-s4",
+    "chapter": 7,
+    "title": "Çoklu Takımyıldız, L5 ve Bütünlük",
+    "text": "Modern alıcılar artık tek bir takımyıldıza bağlı değildir. GPS, Galileo, GLONASS ve BeiDou'nun birlikte kullanılması gökyüzünde görülebilir uydu sayısını otuz kırkın üzerine çıkarır, iyi geometri olasılığını artırır ve kentsel kanyonlarda bile çözümü ayakta tutar. L5 gibi ikinci ve üçüncü sivil frekanslar iyonosferi doğrudan yok etmenin yanında daha yüksek güç ve daha geniş bant sağlar. Ancak askeri ve sivil altyapılar için asıl mesele yalnızca doğruluk değil, güvenilirliktir. Alıcı, sinyal bütünlüğünü izleyerek bozuk uyduları dışlar; gelişmiş alıcı otonom bütünlük izleme algoritmaları hata sınırlarını garanti eder. Karıştırma ve aldatma saldırılarına karşı çoklu frekans, çoklu takımyıldız, atalet navigasyonu ve açı anten dizileri birlikte kullanılır. Bu yüzden yeni nesil GNSS bir doğruluk yarışı olduğu kadar bir dayanıklılık mühendisliğidir."
+  },
+  {
+    "id": "ch08-s1",
+    "chapter": 8,
+    "title": "Belirsizliği Sayıyla Konuşmak",
+    "text": "Navigasyon yalnızca tek bir doğru sayı üretmez; her kestirimin yanında ne kadar emin olduğunu da söyler. Rastgele bir büyüklük, olası değerlerin üzerinde bir olasılık dağılımıyla tanımlanır; en yaygın model ortalaması mu ve varyansı sigma kare olan Gauss çan eğrisidir. Bu eğrinin altındaki alanın yüzde 68'i ortalamanın bir standart sapma çevresinde, yüzde 95'i iki standart sapma çevresinde toplanır. İki boyutlu bir konumda belirsizlik bir elipsle gösterilir; elipsin yönü ve uzunluğu kovaryans matrisinin öz değerlerinden gelir. Dikkat edilmesi gereken ince nokta şudur: iki boyutlu bir sigma elipsi, olasılığın yalnızca yüzde 39'unu içerir; yüzde 95 güven elipsi için ölçek yaklaşık 2,45 olur. Kalman filtresi dediğimiz şey de aslında bu Gauss dağılımlarının dilbilgisiyle konuşur."
+  },
+  {
+    "id": "ch08-s2",
+    "chapter": 8,
+    "title": "Bayes: Kanıtla İnancı Güncellemek",
+    "text": "Bayes teoremi, bir ölçüm geldiğinde inancımızı nasıl güncelleyeceğimizi söyler. Ölçümden önceki bilgimize önsel, ölçümün bize ne kadar olası göründüğüne olabilirlik, ölçümden sonraki güncellenmiş inancımıza ise sonsal dağılım denir. Sonsal, önsel ile olabilirliğin çarpımıyla orantılıdır. Gauss dünyasında bu çarpımın sihirli bir yanı vardır: iki Gauss dağılımının çarpımı yine bir Gauss dağılımdır. Yeni ortalama, önsel ortalama ile ölçümün, belirsizliklerinin tersine göre ağırlıklandırılmış ortalamasıdır; daha kesin olan kaynağa daha çok güvenilir. Yeni varyans ise iki bilgi kaynağının birleşmesiyle her ikisinden de küçük olur. Kalman filtresinin düzeltme adımı, tam olarak bu Gauss çarpımının dinamik sistemler için yazılmış hâlidir. Bu yüzden Kalman'ı anlamak için önce iki çan eğrisinin çarpımını anlamak gerekir."
+  },
+  {
+    "id": "ch08-s3",
+    "chapter": 8,
+    "title": "Kovaryans, Korelasyon ve Elipsler",
+    "text": "İki boyutlu bir kestirimde belirsizlik yalnızca x ve y'nin ayrı ayrı varyanslarıyla tarif edilemez; aralarındaki korelasyon da önemlidir. Kovaryans matrisinin köşegeni varyansları, köşegen dışı elemanı ise iki eksenin birlikte nasıl değiştiğini taşır. Korelasyon katsayısı eksi bir ile artı bir arasındadır; sıfırdan farklı olduğunda güven elipsi eksenlere göre yatık durur. Matrisin öz vektörleri elipsin uzun ve kısa eksenlerinin yönünü, öz değerleri ise bu eksenlerdeki varyansları verir. Örneğin x ve y standart sapması on metre iken korelasyon 0,8 ise elips yaklaşık 45 derece eğik ve uzundur; korelasyon sıfırlanınca elips eksenlere paralel bir daireye döner. Ölçüm güncellemeleri genellikle elipsi küçültür, hareket tahmini ise onu büyütür ve döndürür. Bu geometriyi gözle görmek, Kalman filtresinin ne yaptığını anlamanın en kısa yoludur."
+  },
+  {
+    "id": "ch08-s4",
+    "chapter": 8,
+    "title": "MAP, MMSE ve En Küçük Kareler",
+    "text": "Bir kestirici seçmek, hangi hatayı nasıl cezalandıracağımıza karar vermektir. En küçük kareler, ölçüm uydurma hatasının kareler toplamını en aza indirir ve ölçümler Gauss gürültülü olduğunda en çok olabilirlik kestiricisiyle çakışır. En çok olabilirlik, verilen ölçüm altında en olası parametreyi arar; maksimum sonrasal olasılık, yani MAP ise önsel bilgiyi de hesaba katar. Minimum ortalama kare hata kestiricisi, sonsal dağılımın ortalamasını alır ve Gauss dağılımında MAP ile aynı sonucu verir. Doğrusal Gauss sistemlerinde bu dört yaklaşım tek bir ortak cevaba yakınsar: önsel ve ölçümün belirsizlikleriyle ağırlıklandırılmış ortalama. Kalman filtresi bu ortak cevabı her adımda yeniden hesaplar. Farklı yaklaşımlar, doğrusal olmayan veya Gauss olmayan problemlerde ayrışmaya başlar; o zaman hangi kaybı önemsediğinizi bilmek kritik olur."
+  },
+  {
+    "id": "ch08-s5",
+    "chapter": 8,
+    "title": "Dinamik Sistemler ve Durum Uzayı",
+    "text": "Gerçek navigasyon problemlerinde bilinmeyen büyüklük zamanla değişir; bu yüzden durum vektörünü bir geçiş modeliyle ilerletiriz. Durum denklemi, bir sonraki durumun mevcut durumun doğrusal bir dönüşümü artı kontrol girişi artı süreç gürültüsü olduğunu söyler. Ölçüm denklemi ise sensörün gördüğünün durumun bir izdüşümü artı ölçüm gürültüsü olduğunu tanımlar. Konum ve hızı içeren sabit hızlı bir modelde geçiş matrisi, konuma hız çarpı zaman adımını ekler; süreç gürültüsü Q ise modelin ihmal ettiği ivmelerin belirsizliğini taşır. Kovaryans da bu geçişle birlikte taşınır: P eksi eşittir F çarpı P çarpı F transpoze artı Q. Ölçüm gürültüsü R ise sensörün güvenilirliğini söyler. Kalman filtresinin bütün ayarı, bu iki gürültü matrisi Q ve R'nin gerçek dünyayı ne kadar iyi temsil ettiğine bağlıdır."
+  },
+  {
+    "id": "ch09-s1",
+    "chapter": 9,
+    "title": "Tahmin + Düzeltme Sezgisi",
+    "text": "Kalman filtresi sihirli bir formül değil, iki basit adımın döngüsüdür: tahmin et ve düzelt. Elinizde bir konum tahmini ve onun belirsizliğini gösteren bir Gauss çan eğrisi olduğunu düşünün. Önce hareket modeliyle bu tahmini ileri taşırsınız; belirsizlik biraz büyür. Sonra sensörden gelen ölçümü, kendi belirsizliğiyle birlikte ikinci bir çan eğrisi olarak çizersiniz. Kalman'ın yaptığı tek şey bu iki Gauss'u çarpmaktır: kesişen bölge, yani sonsal tahmin, her ikisinden de daha kesin ve ortalamaları arasında, daha güvenilir olana daha yakın bir yerde durur. Kazanç denilen sayı, tam olarak ölçüme ne kadar kayacağınızı söyler. Bir saat sallandığında veya bir uydu gürültülü geldiğinde bu ağırlık otomatik değişir. Rudolf Kalman'ın 1960'taki bu fikri, bugün navigasyondan finanstan robotiğe kadar her yerde çalışır."
+  },
+  {
+    "id": "ch09-s2",
+    "chapter": 9,
+    "title": "Tahmin Adımı: Belirsizliği Taşımak",
+    "text": "Tahmin adımı, elimizdeki bilgiyi geleceğe taşır. Durum vektörü geçiş modeliyle ilerletilir: konum, hız çarpı zaman adımı kadar artar; hız sabit kalır. Aynı geçiş kovaryans matrisine de uygulanır: P eksi eşittir F çarpı P çarpı F transpoze. Bu dönüşüm belirsizliği yalnızca taşımaz, aynı zamanda eğer ve gerer; örneğin hızdaki belirsizlik, zaman geçtikçe konumdaki belirsizliğe karışır ve elipsi hareket yönünde uzatır. Ardından modelin kusurlarını temsil eden süreç gürültüsü Q eklenir; bu yüzden tahmin belirsizliği her adımda biraz büyür. Bu büyüme bir hata değil, dürüstlüktür: sensör gelmeden önce zamanın belirsizliği artırdığını kabul ederiz. Eğer hareket modeli bir araç için sabit hız değil de ivme içeriyorsa F matrisi ve Q bu modele göre yazılır. Kalman filtresinin gücü, herhangi bir doğrusal modelle aynı iki denklemle çalışabilmesinden gelir."
+  },
+  {
+    "id": "ch09-s3",
+    "chapter": 9,
+    "title": "Düzeltme Adımı: Yenilik ve Kazanç",
+    "text": "Düzeltme adımı, tahminin ölçümle buluştuğu yerdir. Önce ölçüm tahmini hesaplanır: H çarpı x eksi. Sensörden gelen z ölçümünden bu tahmin çıkarılır; aradaki farka yenilik, yani innovation denir. Yenilik, ölçümün bize getirdiği yeni bilgidir. Yeniliğin beklenen belirsizliği S eşittir H çarpı P eksi çarpı H transpoze artı R; burada P eksi tahmin kovaryansı, R ise ölçüm gürültüsüdür. Kalman kazancı K eşittir P eksi çarpı H transpoze çarpı S'nin tersi, tahmin ile ölçüm arasındaki dengeyi kurar. Eğer ölçüm çok gürültülüyse S büyür, K küçülür ve tahmine sadık kalınır; tahmin belirsizliği büyükse veya ölçüm temizse K bire yaklaşır ve ölçüm daha çok dinlenir. Son adımda durum, K çarpı yenilik kadar düzeltilir ve kovaryans P eşittir I eksi K H çarpı P eksi ile güncellenir. Bu beş denklem, Kalman filtresinin tamamıdır."
+  },
+  {
+    "id": "ch09-s4",
+    "chapter": 9,
+    "title": "1B Örnek: Sabit Konum Kestirimi",
+    "text": "Somut bir sayıyla görelim. Bir hedefin sabit olduğunu, önsel konum kestirimimizin sıfır metre ve standart sapmasının on metre olduğunu varsayalım; yani P yüz metrekaredir. Sensör on metre ölçüyor ve ölçümünün standart sapması iki metre, yani R dört metrekaredir. Yenilik on metre, yenilik varyansı S yüz dört olur. Kazanç yüz bölü yüz dört, yani yaklaşık 0,962 çıkar: ölçüm çok daha kesin olduğu için neredeyse tamamen ona güveniriz. Yeni konum 9,615 metre, yeni varyans 3,846 metrekare, yani yaklaşık 1,96 metrelik bir standart sapma olur. Dikkat edin, bu tek adımda belirsizlik beş kat azaldı. Bir sonraki ölçümde kazanç daha da küçülür ve kestirim ölçüm gürültüsünün izin verdiği sınıra oturur. Bu küçük örnek, Kalman filtresinin bütün sezgisini tek satırda gösterir."
+  },
+  {
+    "id": "ch09-s5",
+    "chapter": 9,
+    "title": "Q ve R Ayarı: Filtreye Güven",
+    "text": "Kalman filtresini iyi çalıştırmak, Q ve R matrislerini doğru seçmekle başlar. R, sensörün gerçek gürültüsüdür; veri sayfasından veya durgun ölçümlerden kestirilir. Q ise modelin ne kadar kusurlu olduğunu anlatır: gerçek sistem ivmeleniyorsa ama model sabit hız varsayıyorsa Q büyük tutulmalıdır. Q büyürse filtre ölçüme daha çok güvenir ve modele olan bağlılığı azalır; kazanç yükselir, takip hızlanır ama gürültü de içeri sızar. R'yi olduğundan küçük seçmek de kazancı yükseltir ve aynı sonucu doğurur; R'yi büyütmek filtrenin ölçümü daha az dinlemesine, yavaşlamasına ve gerçeği geride bırakmasına yol açar. İyi bir ayar, yenilik dizisinin istatistiklerini izlemekle bulunur: yenilikler ortalaması sıfır ve beklenen kovaryansı S kadar olmalıdır. Tutarlılık testleri, filtrenin ne kadar özgüvenli olduğunu değil, özgüveninin haklı olup olmadığını ölçer."
+  },
+  {
+    "id": "ch10-s1",
+    "chapter": 10,
+    "title": "Doğrusal Olmayan Dünyada Kalman: EKF",
+    "text": "Gerçek sensörler çoğunlukla doğrusal değildir: uydudan gelen mesafe, karekök içinde konum farkları; manyetometre açısı ise yay tanjantı içerir. Kalman filtresi doğrusal Gauss sistemleri için türetilmiştir; doğrusal olmayan modeli doğrudan çalıştırmak dağılımı bozar. Genişletilmiş Kalman filtresi, yani EKF, basit ama etkili bir çözüm kullanır: elde edilen kestirim noktasında doğrusal olmayan fonksiyonu birinci dereceden Taylor açılımıyla yakınlar. Durum geçiş fonksiyonunun Jacobian matrisi F, ölçüm fonksiyonunun Jacobian matrisi H, doğrusallaştırılmış sistemin matrisleri olur. Böylece aynı tahmin ve düzeltme denklemleri kullanılabilir; tek fark, her adımda matrislerin çalışma noktasında yeniden hesaplanmasıdır. EKF günlük hayatta en yaygın kullanılan filtre olmuştur; ancak doğrusallaştırma hataları büyük belirsizliklerde veya güçlü eğriliklerde kestirimi yanıltabilir."
+  },
+  {
+    "id": "ch10-s2",
+    "chapter": 10,
+    "title": "EKF Örneği: 2B Hareket ve GNSS",
+    "text": "İki boyutlu bir hareketi dört durumla modelleyelim: kuzey ve doğu konumu, kuzey ve doğu hızı. Sabit hızlı modelde geçiş matrisi, konuma hız çarpı zaman adımını ekler; süreç gürültüsü küçük bir ivme gürültüsüdür. GNSS yalnızca konumu ölçer, yani ölçüm matrisi H, konum satırlarını seçer. Her saniye tahmin adımında kovaryans elipsi hız yönünde sürüklenir ve biraz büyür; GNSS ölçümü geldiğinde yenilik vektörü elipsin merkezini ölçüme doğru çeker ve elipsi küçültür. Kazanç matrisi dört çarpı iki boyutludur çünkü hız, konum ölçümünden dolaylı olarak etkilenir. GNSS kesildiğinde tahmin adımı tek başına çalışır; elips hızla büyür ve konum belirsizliği artar. Bu sahne ve laboratuvar, matris işlemlerinin adım adım canlı olarak nasıl değiştiğini gösterecek."
+  },
+  {
+    "id": "ch10-s3",
+    "chapter": 10,
+    "title": "UKF: Sigma Noktalarıyla Doğrusallaştırma",
+    "text": "EKF'nin Jacobian türetme zorluğu ve büyük belirsizliklerde yanlış doğrusallaştırma sorunu, bazı problemlerde can sıkıcı olur. Unscented Kalman filtresi, yani UKF, dağılımı noktalarla temsil etme fikrine dayanır: n boyutlu bir Gauss için ortalamadan simetrik olarak yerleştirilmiş iki n artı bir adet sigma noktası seçilir ve ağırlıkları dağılımın ortalama ve kovaryansını birebir koruyacak biçimde belirlenir. Bu noktalar doğrusal olmayan fonksiyondan geçirilir, ardından dönüşmüş noktaların ağırlıklı ortalaması ve kovaryansı hesaplanır. Böylece türev almadan dağılımın şekli ve eğriliği yakalanır; doğrusal olmayan geçişlerde EKF'ten daha doğru sonuç verir. Bedeli daha fazla fonksiyon değerlendirmesidir, ama boyutlar mütevazıysa maliyet rahatlıkla göze alınır. UKF ayrıca kare kök formuyla sayısal kararlılığı artırılabilir."
+  },
+  {
+    "id": "ch10-s4",
+    "chapter": 10,
+    "title": "Hata Durumlu Kalman ve Tutum",
+    "text": "Yönelim gibi doğrusal olmayan uzaylarda doğrudan Kalman uygulamak zordur; çünkü üç açıyla temsil edilen bir yönelimde tekillik ve kısıtlar vardır. Hata durumlu Kalman filtresi, problemi ikiye ayırır: nominal bir durum vektörü, örneğin konum, hız, kuaterniyon tutum ve biaslar doğrusal olmayan denklemlerle ilerletilir; küçük hata terimleri ise doğrusal bir Kalman filtresiyle kestirilir. Tutum hatası üç boyutlu bir dönme vektörüyle temsil edilir ve kuaterniyona çarpımsal olarak uygulanır. Ölçüm güncellemesinden sonra hata kestirimi nominal duruma eklenir, yani enjekte edilir ve hata durumu sıfırlanır. Tipik bir ataletsel sistemde on beş boyutlu hata durumu bulunur: üç konum, üç hız, üç tutum, üç ivmeölçer biası ve üç jiroskop biası. Bu yapı, doğrusal Kalman denklemlerinin gücünü doğrusal olmayan yönelim geometrisiyle buluşturur ve modern INS yazılımlarının temelini oluşturur."
+  },
+  {
+    "id": "ch11-s1",
+    "chapter": 11,
+    "title": "Gevşek Bağlı Füzyon: En Sağlam İkili",
+    "text": "Ataletsel navigasyon ve GNSS birbirini mükemmel tamamlar. Ataletsel sistem saniyede yüzlerce kez, yüksek frekanslı ve gürültüsüz kısa vadeli hareket bilgisi verir; ama zamanla sürüklenir. GNSS ise saniyede bir ile on kez güncellenir, mutlaktır ve hata biriktirmez; ama gürültülü, yavaş ve sinyal kesintilerine açıktır. Gevşek bağlı füzyonda GNSS alıcısı kendi konum ve hız çözümünü üretir, bu çözüm Kalman filtresine ölçüm olarak verilir. Filtre her atalet adımında tahmini ilerletir, GNSS geldiğinde düzeltir. Kovaryans eğrisi testere dişi gibi görünür: ölçümler arasında büyür, düzeltmede küçülür. Gevşek bağlama kurulumu kolaydır ve modülerdir; ancak alıcı en az dört uyduyla kendi çözümünü üretemezse füzyona hiçbir ölçüm veremez."
+  },
+  {
+    "id": "ch11-s2",
+    "chapter": 11,
+    "title": "Sıkı Bağlı ve Derin Füzyon",
+    "text": "Sıkı bağlı füzyonda GNSS alıcısının son konum çözümü beklenmez; uydulardan gelen ham sözde mesafeler ve Doppler ölçümleri doğrudan Kalman filtresinin ölçüm modeline girer. Böylece yalnızca üç uydu göründüğünde bile, ataletsel kestirimin yardımıyla saat sapması ve konum birlikte çözülebilir; kentsel kanyonlarda, ağaç altında veya takip sırasında filtre çalışmaya devam eder. Ayrıca uydu bazında ölçüm kalitesi, yükseklik açısı ve sinyal-gürültü oranı kullanılarak gürültülü veya yansımalı ölçümler aşağı ağırlıklandırılabilir. Sıkı bağlamanın durumu daha karmaşıktır ve alıcı ile filtre arasındaki zaman senkronizasyonu titizlik ister. Derin bağlama ise GNSS sinyalinin kendi takip döngülerine atalet bilgisi enjekte eder; zayıf sinyallerde ve karıştırma altında bile taşıyıcı takibini koruyarak daha da yüksek dayanıklılık sağlar."
+  },
+  {
+    "id": "ch11-s3",
+    "chapter": 11,
+    "title": "Barometre, Manyetometre ve ZUPT",
+    "text": "Her yardımcı sensör GNSS'in yerini doldurmaz ama belirli bir eksiğini kapatır. Barometre basınçla yükseklik arasındaki ilişkiyi kullanarak düşey konumda metre altı kısa vadeli bilgi verir; hava değişince saatler içinde onlarca metre kaydığı için mutlak referans olarak GNSS'e ihtiyaç duyar. Manyetometre baş açısını sıfır hızda bile sınırlar; ama demir aksam ve manyetik bozulmalar dikkatle kalibre edilmelidir. Yaya navigasyonunda kullanılan sıfır hız güncellemesi ise çok etkilidir: ayak yere bastığı anda hızın sıfır olduğu bilinir ve bu sanal ölçüm hız hatalarını ve biasları sıfıra çeker. Adım algılama ve yön entegrasyonuyla birlikte ZUPT, GNSS'siz kapalı alanlarda bile onlarca metre düzeyinde yaya konumu sağlar. Bu yardımcılar, filtrenin gözlemlenebilirliğini artırır ve sürüklenmeyi dengeler."
+  },
+  {
+    "id": "ch11-s4",
+    "chapter": 11,
+    "title": "Faktör Grafikleri ve Modern Haritalama",
+    "text": "Klasik Kalman filtresi problemi ileri doğru, tek bir geçmişle çözer; geçmiş bir hata sonradan fark edildiğinde onu geriye dönük düzeltmek kolay değildir. Faktör grafiği yaklaşımı ise bütün zaman adımlarını düğüm, sensör ölçümlerini ve hareket kısıtlarını kenar olarak gören bir grafik kurar. IMU ön entegrasyonu, iki düğüm arasındaki yüzlerce ölçümü tek bir göreli hareket kısıtına indirger. GNSS, harita, döngü kapama ve görsel eşleştirme gibi ölçümler grafiğe faktör olarak eklenir; amaç bütün düğümlerin tutarlılığını bozan hata karelerinin toplamını en aza indirmektir. Bu en iyileme Gauss-Newton veya Levenberg-Marquardt ile çözülür. Görsel atalet ve LiDAR atalet odometrisi, döngü kapamayla biriken sürüklenmeyi geriye dönük sıfırlar. Modern İHA, otonom araç ve haritalama sistemleri bu yüzden filtrelerden grafik tabanlı düzleştiricilere geçmektedir."
+  },
+  {
+    "id": "ch12-s1",
+    "chapter": 12,
+    "title": "İHA, Sürü ve Otonom Araç",
+    "text": "Bir dört rotorlu İHA havada asılı kalabilmek için saniyede yüzlerce kez tutum ve konum kestirmek zorundadır. Gövdedeki IMU titreşim ve pervane gürültüsü altında çalışır; GNSS açık havada konum verir, barometre yüksekliği dengeler, manyetometre baş açısını destekler, optik akış düşük irtifada hızı ölçer. Kamera tabanlı görsel atalet odometrisi GNSS olmadan da kapalı alanda konum verebilir. Sürü hâlinde uçan İHA'lar konumlarını birbirleriyle paylaşarak göreli geometriyi güçlendirir; her biri mutlak uydudan yoksun kalsa bile sürü içinde konumunu koruyabilir. Otonom araçlarda ise katman daha da kalındır: çift frekanslı RTK GNSS, yüksek kaliteli IMU, LiDAR, kamera ve yüksek çözünürlüklü harita birlikte çalışır. Amaç yalnızca konumu bilmek değil, bunu her hava koşulunda ve arıza durumunda güvenle bilmektir."
+  },
+  {
+    "id": "ch12-s2",
+    "chapter": 12,
+    "title": "Gemi, Denizaltı ve Kutup Navigasyonu",
+    "text": "Denizde navigasyon yüzyıllar boyunca kerteriz, rota ve seyir defteriyle yapıldı; bugün köprüüstünde jiroskop pusulası, ataletsel sistem ve GNSS birlikte çalışır. Gemi yavaş döner, ama uzun süreler boyunca sabit bir rotada kalır; bu yüzden jiroskop pusulasının sürüklenmesi ve zamanla kuzey hatası özenle izlenir. Denizaltılar su altındayken GNSS sinyali alamaz; yüzeye yakın hâlde uyduyla konumlarını düzeltir, sonra saatlerce süren dalışlarda yalnızca ataletsel sistem, seyir hesabı ve gerekirse yıldız ya da deniz tabanı haritasıyla hareket eder. Kutuplara yaklaşıldığında boylam çizgileri kutuplarda birleşir, pusula hatları anlamını yitirir ve hakiki kuzey tanımsızlaşır; bu nedenle kutup bölgelerinde grid yönü veya ataletsel çerçeve kullanılır. Her deniz ortamı, sensörlerin hangi hata kaynağına karşı duyarlı olduğunu öğretir."
+  },
+  {
+    "id": "ch12-s3",
+    "chapter": 12,
+    "title": "Füzeler, Uçaklar ve Uzay Araçları",
+    "text": "Ataletsel navigasyonun en zorlu sınavı, dışarıdan hiçbir düzeltme sinyali almayan araçlardır. Balistik füzelerde güdüm, fırlatmadan itki kesilene kadar atalet ölçümleriyle hız ve konum kestirir; GNSS'e ihtiyaç duymaz ve karıştırılabilir bir sinyale güvenmez. Uçaklarda ataletsel referans sistemi, GNSS, barometrik irtifa ve yer istasyonları birlikte kullanılır; performansa dayalı navigasyon, belirli bir hava sahasında konum belirsizliğinin sınırlarını garanti eder. Uzay araçlarında ise ataletsel ünite, yıldız izleyiciler ve Dünya istasyonlarından gelen radyo ölçümleri birleşir. Apollo'nun yönlendirme bilgisayarı, sınırlı bellekle bu görevleri yerine getirmek için özel bir mimariyle tasarlandı. Ortak ders şudur: güvenilir navigasyon, tek bir sensöre değil, birbirini denetleyen farklı fiziksel ölçümlere dayanır."
+  },
+  {
+    "id": "ch12-s4",
+    "chapter": 12,
+    "title": "Pusuladan Kalman'a: Sentez ve Gelecek",
+    "text": "Başladığımız soruya dönelim: nerede olduğumuzu nasıl biliyoruz? Cevap, tek bir sensörde değil, belirsizliği dürüstçe taşıyan bir zincirde saklı. Koordinat çerçeveleri ölçümleri ortak bir dile çevirir; manyetometre yönü, ivmeölçer özgül kuvveti, jiroskop açısal hızı verir; kalibrasyon sistematik hataları temizler; GNSS mutlak konumu sınırlar; Kalman filtresi ve türevleri bu gürültülü parçaları olasılıksal bir sentezde birleştirir. Gelecekte soğuk atom interferometreli kuantum sensörleri, çip ölçeğinde atom saatleri, LEO takımyıldızlarıyla güçlenen PNT ve öğrenmeye dayalı modeller bu zinciri daha hassas ve daha dayanıklı kılacak. Ama temel sezgi aynı kalacak: ölç, güvenme, belirsizliği hesapla ve kanıtla inancını güncelle."
+  }
+]
