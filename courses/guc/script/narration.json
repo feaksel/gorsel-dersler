@@ -1,0 +1,326 @@
+[
+  {
+    "id": "ch00-s1",
+    "chapter": 0,
+    "title": "Neden Anahtarlamalı?",
+    "text": "Bir güç kaynağının işi basittir: yüksek gerilimi düşürmek ya da yükseltmek. Peki bunu neden bir dirençle değil de anahtarla yaparız? Lineer bir regülatörde transistör, ayarlı bir direnç gibi davranır. Örneğin on iki voltu beş volta düşürürken üç amper çekelim: transistörün üzerinde yedi volt kalır ve yirmi bir watt ısıya dönüşür; verim yalnızca yüzde kırk iki civarındadır. Oysa anahtarlamalı dönüştürücü, MOSFET’i ya tamamen kapatır ya da tamamen açar. Açıkken gerilim düşer, kapalıyken akım kesilir; kayıp her iki durumda da küçüktür. Enerjiyi kısa sürelerle endüktörde ve kondansatörde depolayıp yüke aktarırız. Böylece verim yüzde doksanlara çıkar; boyut ve ısı ciddi biçimde azalır. Isı yönetimi de bu yüzden anahtarlamalı tasarımın doğal parçasıdır."
+  },
+  {
+    "id": "ch00-s2",
+    "chapter": 0,
+    "title": "Güç Dönüşümünün Haritası",
+    "text": "Güç elektroniği dört temel dönüşümü yönetir. DC’den DC’ye: telefon şarjındaki buck dönüştürücü ya da elektrikli araçtaki yüksek gerilim dönüştürücüsü. DC’den AC’ye: güneş panellerini şebekeye bağlayan inverter, bataryalı bir evin şebeke beslemesi ya da asenkron motoru süren değişken frekanslı sürücü. AC’den DC’ye: prizden gelen şebeke gerilimini düzelten doğrultucu ve güç faktörü düzeltici. AC’den AC’ye: gerilimi ve frekansı yeniden kuran matris dönüştürücü ya da AC kıyıcı. Bu dönüşümlerin ölçeği mikrowattlardan gigawattlara uzanır. Arka planda hep aynı fikir vardır: enerjiyi yarı iletken anahtarlarla dilimleyip manyetik ve kapasitif elemanlarda depolayarak istenen biçime sokmak. Ölçek ne olursa olsun anahtar, enerji deposu, kontrol ve koruma dörtlüsü değişmez."
+  },
+  {
+    "id": "ch00-s3",
+    "chapter": 0,
+    "title": "Dört Yapı Taşı",
+    "text": "Her güç elektroniği devri dört yapı taşının dansıdır. Birincisi anahtar: MOSFET, IGBT ya da SiC ve GaN gibi yarı iletkenler; görevleri ya çok düşük dirençle iletmek ya da yüksek gerilimi bloke etmektir. İkincisi enerji deposu: endüktör, transformatör ve kondansatör; akımı ve gerilimi istenen biçimde şekillendirir. Üçüncüsü kontrol: PWM üreten bir denetleyici, sensörlerden gelen ölçümlerle geri besleme yapar ve döngüyü kararlı tutar. Dördüncüsü koruma ve termal tasarım: aşırı akım, aşırı gerilim ve ısı yönetimi olmadan hiçbir devre güvenilir değildir. Bu dörtlü, bir cep telefonu şarjından ülke şebekesine kadar her ölçekte tekrarlanır. Şimdi anahtardan başlayıp şebekeye doğru ilerliyoruz. Bu dersin her bölümü bu dörtlünün bir yüzünü derinleştirir."
+  },
+  {
+    "id": "ch01-s1",
+    "chapter": 1,
+    "title": "İdeal Anahtar ve Diyot",
+    "text": "Bir anahtarın iki durumu vardır: ya açıktır ve üzerinden akım geçmez, ya kapalıdır ve uçları arasında gerilim kalmaz. İdeal anahtarda kayıp sıfırdır; gerçek yarı iletken anahtarda ise iletimde direnç ya da doyma gerilimi, geçişte ise sınırlı akım ve gerilim aynı andadır. Diyot bu ailenin en basit üyesidir: akımı tek yöne geçirir, ters yönde bloke eder. İleri yönde yaklaşık sıfır virgül yedi voltluk bir gerilim düşürür; ters dönüşte azınlık taşıyıcıları boşalırken kısa süre ters akım akıtır. Buna ters toparlanma yükü denir. Serbest dolaşım diyodu, endüktör akımına anahtar kapalıyken bir yol açar; köprü doğrultucularda dört diyot birlikte çalışır. Bu yüzden diyot seçimi yalnızca akıma değil, anahtarlama hızına da bağlıdır."
+  },
+  {
+    "id": "ch01-s2",
+    "chapter": 1,
+    "title": "MOSFET: Kanaldan Akıma",
+    "text": "MOSFET, gerilimle sürülen tek kutuplu bir anahtardır. Kapı ile kaynak arasına eşik geriliminin üzerinde bir gerilim uyguladığınızda kanal açılır ve akım, iletim direnci kadar az gerilim düşümüyle akar. Bu direnç sıcaklıkla artar; tipik olarak her on santigrat derecede yüzde altı ile yedi yükselir. Örneğin beş miliohm dirençli bir MOSFET’ten yirmi amper geçerse iletim kaybı iki watt olur. Kapı gerilimi yükselirken geri besleme kapasitesi nedeniyle Miller platosu görülür. Giriş kapasitesi, çıkış kapasitesi ve toplam kapı yükü, sürme akımını ve anahtarlama hızını belirler. Yüz voltun altındaki uygulamalarda MOSFET rakipsizdir. Kanal direnci ile kapasite arasındaki denge, çip tasarımının temel ödünleşimidir."
+  },
+  {
+    "id": "ch01-s3",
+    "chapter": 1,
+    "title": "IGBT ve Tristör",
+    "text": "Gerilim ve akım büyüdükçe MOSFET’in dirençli kanalı pahalılaşır. IGBT, girişte bir MOSFET yapısıyla çıkışta bipolar bir transistörü birleştirir: kapı gerilimiyle kolayca sürülür, iletimde ise bipolar taşıyıcı yoğunluğu sayesinde yüzlerce amper yüksek gerilimde taşınır. Bedeli, doyma gerilimi ve kapanırken sönen kuyruk akımıdır; bu yüzden IGBT’ler birkaç kilohertzden yirmi kilohertze kadar verimlidir. Tristör ise dört katmanlı bir kilittir: kapı darbesiyle iletmeye başlar, akım sıfıra inene kadar açık kalır. Şebeke komütasyonlu HVDC vanaları ve büyük endüksiyon fırınları hâlâ tristörle çalışır. Tristörün avantajı, çok yüksek gerilim ve akımda düşük iletim kaybıdır."
+  },
+  {
+    "id": "ch01-s4",
+    "chapter": 1,
+    "title": "SiC ve GaN: Geniş Bant Aralığı",
+    "text": "Silisyumun bant aralığı yaklaşık bir virgül on iki elektronvolttur. Silisyum karbürde bu değer üç virgül iki altı, galyum nitrürde üç virgül dört elektronvolttur. Geniş bant aralığı, malzemenin on kat daha yüksek elektrik alanına dayanmasını sağlar; aynı gerilim için sürüklenme bölgesi on kat incelir, direnç ve kapasite düşer. SiC MOSFET’ler bin iki yüz ila bin yedi yüz volt sınıfında elektrikli araç çekiş inverterlerinde ve şarj istasyonlarında kullanılır. GaN HEMT’ler ise altı yüz elli voltun altında, megahertz mertebesinde anahtarlama frekansıyla veri merkezi güç kaynaklarında ve adaptörlerde öne çıkar. Zorluklar: kapı sürme hassasiyeti, hızlı kenarların doğurduğu EMI ve maliyettir. Malzeme kazancı, doğru sürücü ve yerleşimle birleşmeden sisteme yansımaz."
+  },
+  {
+    "id": "ch01-s5",
+    "chapter": 1,
+    "title": "Sürme, Ölü Zaman ve Koruma",
+    "text": "Bir güç anahtarı ancak doğru sürülürse vaat ettiğini verir. Kapı sürücüsü, MOSFET’in kapı yükünü kısa sürede şarj edecek akımı sağlar; örneğin altmış nanokülomluk bir kapı yükünü elli nanosaniyede yüklemek için bir amperin üzerinde tepe akım gerekir. Şebekeden yalıtılmış devrelerde sürücü galvanik yalıtım da sağlar. Yarım köprü kolunda iki anahtarın aynı anda iletime geçmesi kısa devre demektir; buna shoot-through denir ve ölü zaman eklenerek önlenir. Aşırı akımda ise desatrasyon algılaması anahtarı mikrosaniyeler içinde kapatır. Yavaş kapı direnci kayıpları, hızlı kapı direnci ise gerilim salınımlarını artırır. Sürücü tasarımı bir denge sanatıdır. Koruma ve sürme birlikte tasarlandığında anahtarın ömrü uzar."
+  },
+  {
+    "id": "ch02-s1",
+    "chapter": 2,
+    "title": "Yarım Dalga ve Tam Dalga",
+    "text": "Şebeke gerilimi sinüzoidaldir; yük ise çoğu zaman DC ister. İlk adım doğrultmadır. Tek diyotlu yarım dalga doğrultucu, sinyalin yalnızca pozitif yarısını geçirir; ortalama çıkış, tepe geriliminin yaklaşık yüzde otuz ikisine, yani pi bölü ikiye eşittir. İki diyotlu orta uçlu ve dört diyotlu köprü devreleri ise her iki yarıyı da yüke aktarır; ortalama çıkış tepe geriliminin iki bölü pi katı, yaklaşık yüzde altmış üç virgül yedisidir. 230 voltluk şebekenin tepe değeri 325 volttur; tam dalga ortalaması yaklaşık 207 volt eder. Dalgalanma frekansı yarım dalgada 50, tam dalgada 100 hertze çıkar. Köprüde daima iki diyot iletimdedir; doğrultulan gerilim doğru yönlüdür. Bu yüzden doğrultucu seçimi yalnızca gerilime değil, dalgalanma frekansına da bakar."
+  },
+  {
+    "id": "ch02-s2",
+    "chapter": 2,
+    "title": "Köprü Doğrultucu ve Kapasitör Filtresi",
+    "text": "Doğrultucunun ardından büyük bir bara kondansatörü gelir. Kondansatör, tepe gerilime yakın bir DC tutar; yalnızca şebeke anlık gerilimi kondansatörü aştığında diyotlar kısa bir süre iletime girer. Bu yüzden şebekeden çekilen akım dar, yüksek tepeli darbelerden oluşur; tepe akım faktörü yükselir. Dalgalanma gerilimi, yük akımının frekans ile kapasite çarpımına bölümüyle yaklaşık olarak bulunur. Örneğin 100 hertz dalgalanma frekansında 1,7 amper yük akımı ve 470 mikrofarad kondansatörle tepe-tepe dalgalanma yaklaşık 36 volt, yani 300 voltun yüzde on ikisi kadar olur. Açılışta boş kondansatör neredeyse kısa devre gibidir; ani akımı sınırlamak için NTC termistör veya röleli ön direnç kullanılır. Kondansatör seçimi, dalgalanma, tepe akım ve ömür arasında bir dengedir."
+  },
+  {
+    "id": "ch02-s3",
+    "chapter": 2,
+    "title": "Güç Faktörü ve Harmonik Bozulma",
+    "text": "Şebekeden çekilen akım sinüzoidal ve gerilimle aynı fazdaysa güç faktörü birdir. Kapasitörlü doğrultucuda ise akım kısa darbeler halinde aktığı için hem gerilimle faz kayması hem de ciddi harmonik bozulma vardır. Güç faktörü, aktif gücün görünen güce oranıdır; dalga şekli bozulduğunda akımın toplam harmonik bozulması yükselir ve aynı aktif güç için daha büyük akım çekilir. Örneğin 500 watlık bir yük, sıfır virgül altmış güç faktörüyle 833 voltamper görünür güç ister; 230 voltta akım 3,6 ampere çıkar. Güç faktörü bir olan aynı yükte akım 2,2 amperdir. Fazladan akım kablolarda ve transformatörde ek kayıp, gerilim düşümü ve harmonik kirlilik demektir. Harmonik akımlar ayrıca nötr iletkeni ve transformatörü gereksiz yere ısıtır."
+  },
+  {
+    "id": "ch02-s4",
+    "chapter": 2,
+    "title": "Aktif PFC: Akımı Şebekeye Benzetmek",
+    "text": "Pasif çözümler büyük endüktörlerle harmonikleri bir miktar yumuşatır, ama modern standartlar daha fazlasını ister. Aktif güç faktörü düzeltici, köprüden çıkan doğrultulmuş sinüsü bir boost dönüştürücüyle yükseltirken akımı gerilimle aynı şekle zorlar. Denetleyici, 400 voltluk DC bara gerilimini referansla karşılaştırır; hata yükseltecinin çıkışı, doğrultulmuş şebeke geriliminin dalga şekliyle çarpılarak akım referansı üretilir. Böylece şebeke akımı sinüsü taklit eder; güç faktörü yüzde 99’un üzerine, akım bozulması yüzde 5’in altına iner. Sürekli iletim, kritik iletim ve interleaved topolojiler vardır; SiC tabanlı köprüsüz totem direği PFC yüksek verim için tercih edilir. PFC, şebeke kalitesini yükseltirken dönüştürücüye bir kontrol döngüsü daha ekler."
+  },
+  {
+    "id": "ch03-s1",
+    "chapter": 3,
+    "title": "Buck: Volt-Saniye Dengesi",
+    "text": "Buck dönüştürücü, giriş gerilimini endüktör ve kondansatörle daha düşük bir DC seviyeye indirir. Anahtar iletimdeyken endüktörün sol ucu girişe, sağ ucu çıkışa bağlanır; endüktör üzerinde giriş eksi çıkış kadar gerilim kalır ve akım doğrusal yükselir. Anahtar kesildiğinde serbest dönen diyot sağ ucu toprağa çeker; endüktör eksi çıkış gerilimiyle boşalır ve akım doğrusal düşer. Kararlı durumda endüktörün bir periyottaki net volt-saniyesi sıfır olmalıdır. Bu denge, çıkış geriliminin girişin görev oranı katı olduğunu verir: görev oranı yüzde yirmi beşse çıkış, girişin dörtte biridir. Akım dalgalanması, giriş eksi çıkış gerilimi çarpı iletim süresinin endüktansa bölümüyle bulunur. Bu oran yalnızca sürekli iletimde ve ideal elemanlarla tam olarak geçerlidir."
+  },
+  {
+    "id": "ch03-s2",
+    "chapter": 3,
+    "title": "Boost: Gerilimi Yukarı Çekmek",
+    "text": "Boost dönüştürücü aynı elemanları kullanır ama farklı bir sırayla: endüktör girişe seri, anahtar endüktörün çıkışını toprağa, diyot ise çıkışa bağlanır. Anahtar iletimdeyken endüktör giriş gerilimiyle şarj olur; diyot kapalıdır ve yükü yalnızca çıkış kondansatörü besler. Anahtar kesildiğinde endüktör akımı diyot üzerinden çıkışa akar ve giriş gerilimi ile kendi gerilimini üst üste bindirerek çıkışı yükseltir. Volt-saniye dengesi, çıkış geriliminin giriş bölü bir eksi görev oranı olduğunu gösterir. Örneğin 12 voltu 48 volta çıkarmak için görev oranı yüzde 75’tir. Giriş akımı süreklidir; çıkış diyot akımı kesintilidir. Ayrıca sağ yarı düzlemde bir sıfır, geri besleme kontrolünü zorlaştırır. Bu yüzden yüksek çıkış gerilimi isteyen boost tasarımlarında görev oranı 0,9’un altında tutulur."
+  },
+  {
+    "id": "ch03-s3",
+    "chapter": 3,
+    "title": "Buck-Boost ve Dört Dönüşüm Oranı",
+    "text": "Buck-boost dönüştürücüde endüktör, anahtar iletimdeyken enerji biriktirir; anahtar kesildiğinde bu enerji diyot üzerinden yüke boşalır. Çıkış geriliminin işareti girişin tersidir; büyüklüğü giriş çarpı görev oranı bölü bir eksi görev oranıdır. Görev oranı yarım olduğunda çıkış büyüklüğü girişe eşit olur; yarımdan küçükse gerilim düşer, büyükse yükselir. Bu yüzden buck-boost hem düşürüp hem yükseltebilir; bedeli ters polarite ve kesintili çıkış akımıdır. Aynı ailede Cuk dönüştürücü kondansatörle enerji aktarır ve giriş-çıkış akımını sürekli tutar; SEPIC ve Zeta ise pozitif çıkışla çalışır. Dönüşüm oranı eğrilerini karşılaştırmak topoloji seçiminin ilk adımıdır. Ters polarite gerektirmeyen uygulamalarda SEPIC ya da iki aşamalı çözümler tercih edilir."
+  },
+  {
+    "id": "ch03-s4",
+    "chapter": 3,
+    "title": "CCM, DCM ve Sınır",
+    "text": "Endüktör akımı hiç sıfıra düşmüyorsa dönüştürücü sürekli iletim modunda, kısaca CCM’de çalışır. Yük hafifledikçe ortalama akım düşer ve akım dalgalanması sıfır çizgisine değdiğinde sınıra ulaşılır; altında kesintili iletim modu, yani DCM başlar. Buck için sınır endüktansı, bir eksi görev oranı çarp yük direnci bölü iki çarp frekanstır. Örneğin 24 volttan 12 volta, 6 ohm yükle, 100 kilohertzde çalışan bir buck için sınır endüktans 15 mikrohenridir. Bunun altında çıkış gerilimi görev oranından bağımsız olarak yükselir; kazanç değişir ve kontrol daha zorlaşır. Tasarımda genellikle nominal yükün biraz altında CCM’de kalmayı hedefleriz. Hafif yük verimi ve dinamik yanıt, iletim moduyla yakından ilişkilidir."
+  },
+  {
+    "id": "ch03-s5",
+    "chapter": 3,
+    "title": "Senkron Doğrultma ve Pratik Kayıplar",
+    "text": "Klasik buck devresinde anahtar kesilirken akımı diyot taşır; diyodun ileri gerilim düşümü, düşük çıkış gerilimlerinde verimin en büyük düşmanıdır. Örneğin 5 voltluk çıkışta 0,4 voltluk bir diyot düşümü tek başına yüzde sekiz kayıp demektir. Senkron buck, diyodun yerine kanalı düşük dirençli başka bir MOSFET koyar; akım, direnci birkaç miliohm olan kanaldan akar. Böylece 5 volt 3 amperlik bir çıkışta diyot kaybı yerine yalnızca onlarca miliwatt harcanır. İki anahtarın kısa süreliğine birlikte iletime geçmesini engellemek için ölü zaman bırakılır; bu aralıkta gövde diyodu iletime girer. Hafif yükte darbe atlama ve diyot benzetimi kayıpları azaltır. Doğru ölü zaman seçimi, senkron buck’ın verimini doğrudan etkiler."
+  },
+  {
+    "id": "ch04-s1",
+    "chapter": 4,
+    "title": "Neden İzolasyon? Flyback Dönüştürücü",
+    "text": "Güç kaynaklarının çoğunda çıkışın şebekeden galvanik olarak yalıtılması gerekir: hem kullanıcı güvenliği hem de toprak döngülerini kırmak için. Flyback dönüştürücü bunu tek bir transformatörle başarır. Transformatör burada aslında bir kuplaj endüktörü gibi çalışır: anahtar iletimdeyken enerji manyetik çekirdekte birikir, ikincil diyot kapalıdır. Anahtar kesildiğinde gerilim ters döner, diyot iletime girer ve enerji yüke ve çıkış kondansatörüne boşalır. Çıkış gerilimi, giriş çarpı sarım oranı çarpı görev oranı bölü bir eksi görev oranıdır. Kaçak endüktansın doğurduğu sıçramayı RCD kenetleme veya aktif kenetleme söndürür. Flyback, yüz elli watın altındaki adaptörlerin ve yardımcı güç kaynaklarının favorisidir. Flyback’in sadeliği, düşük maliyetli izole güç kaynaklarında onu hâlâ vazgeçilmez kılar."
+  },
+  {
+    "id": "ch04-s2",
+    "chapter": 4,
+    "title": "Forward, Push-Pull ve Köprü Topolojileri",
+    "text": "Flyback enerjiyi çekirdekte depolarken, forward dönüştürücü gücü doğrudan iletim süresince ikincile aktarır. Transformatörün birincil sargısını her periyotta sıfırlamak gerekir; yoksa çekirdek doygunluğa sürüklenir. Sıfırlama sargısı, aktif kenetleme veya rezonans sıfırlama bunun için kullanılır; çıkışta ise LC filtre bulunur. Push-pull topolojide ortası uçlu birincil sargıyı iki anahtar sırayla sürer; iki koldaki volt-saniyelerin dengeli olması şarttır, aksi halde akı kayması olur. Yarım köprüde iki anahtar ve iki bölücü kondansatör vardır; birincil yalnızca yarım giriş gerilimini görür. Tam köprü dört anahtarla birincile artı eksi giriş gerilimini uygular; yüksek güçlü uygulamalarda en verimli seçenektir. Akı dengesi bozulduğunda çekirdek doyar ve anahtarlar kısa sürede arızalanır."
+  },
+  {
+    "id": "ch04-s3",
+    "chapter": 4,
+    "title": "LLC Rezonans Dönüştürücü",
+    "text": "LLC rezonans dönüştürücü, yarım köprü anahtarlarını bir rezonans tankına bağlar: seri rezonans endüktansı, rezonans kondansatörü ve transformatörün mıknatıslanma endüktansı. Tank, anahtarlama frekansıyla empedansını değiştirir; çıkış gerilimi frekans modülasyonuyla ayarlanır. Rezonans frekansının altında veya çevresinde çalışırken birincil anahtarlar sıfır gerilimde açılır; ikincil diyotlar ise sıfır akımda kapanır. Bu yumuşak anahtarlama, yüksek frekansta bile verimi yüzde doksan sekizlere çıkarır. Örneğin 60 mikrohenri ve 33 nanofaradlık bir tankın rezonans frekansı yaklaşık 113 kilohertzdir. LLC, sunucu güç kaynaklarında, televizyonlarda ve elektrikli araç yerleşik şarj cihazlarında yaygındır. Tank kazancı frekansla değişirken kontrolcü yumuşak başlatma ve frekans sınırlarına ihtiyaç duyar."
+  },
+  {
+    "id": "ch04-s4",
+    "chapter": 4,
+    "title": "Yalıtım, Güvenlik ve Yalıtımlı Sürücü",
+    "text": "Yalıtım yalnızca bir transformatör sarmak değildir; mekanik ve elektriksel bir disiplindir. Yalıtıcı bariyerin iki tarafı arasındaki mesafe, çalışma gerilimine ve kirlilik derecesine göre sızıntı yolu ve hava aralığı kurallarına uymalıdır. Temel yalıtım ve takviye yalıtım gibi sınıflar, IEC 60664 ve ürün güvenliği standardı IEC 62368-1 gibi belgelerde tanımlanır. Transformatörün birincil-ikincil arası kapasitesi ve kaçak endüktansı yüksek frekanslı akım yolları oluşturur; bunlar ortak mod gürültüsünün ve EMI’nin ana kaynağıdır. Geri besleme optokuplör veya sayısal yalıtıcıyla, kapı sürme ise yalıtımlı sürücülerle yapılır. Güvenlik marjı, verimden ve maliyetten daha önce gelir. Bu nedenle izolasyon, sürücü ve EMI tasarımı birlikte ele alınmalıdır."
+  },
+  {
+    "id": "ch05-s1",
+    "chapter": 5,
+    "title": "PWM’in Grameri",
+    "text": "Bir anahtarın iletim süresinin periyoda oranına görev oranı denir. Görev oranı yüzde elli olan 20 kilohertzlik bir darbe dizisi, anahtar düğümünde ortalama giriş geriliminin yarısını üretir. Darbe genişliği modülasyonu, bir taşıyıcı üçgen dalgayı referans sinyalle karşılaştırarak kenar konumlarını kaydırır. Referans genliğinin taşıyıcı genliğine oranı modülasyon indeksidir; birden küçük kaldığında darbe sayısı ve genliği doğrusal kalır. Harmonikler taşıyıcı frekansının katları ve yan bantlarında toplanır; modülasyon indeksi arttıkça temel bileşen büyür, düşük dereceli harmonikler yükselir. Darbe frekansı ne kadar yüksekse filtre o kadar küçük olur; ancak anahtarlama kaybı artar. PWM, güç elektroniğinin alfabesidir. Görev oranı çözünürlüğü de düşük çıkış gerilimlerinde hatayı belirler."
+  },
+  {
+    "id": "ch05-s2",
+    "chapter": 5,
+    "title": "Gerilim Modu ve Akım Modu Kontrol",
+    "text": "Gerilim modu kontrolde hata yükselteci, çıkış gerilimiyle referans arasındaki farkı güçlendirir ve bu gerilimi taşıyıcıyla karşılaştırarak görev oranını belirler. Düzenin iki kutbu vardır ve faz gecikmesi yüzünden kompanzasyon gerekir. Akım modu kontrolde ise anahtar akımı ikinci bir iç döngüyle, tepe değeri bir referansla karşılaştırılarak periyot periyot sınırlanır. Böylece çıkış LC’sinin ikinci kutbu kaybolur ve kontrol tek kutuplu bir sistem gibi davranır. Ancak görev oranı yarımı aştığında eğim telafisi olmadan alt harmonik salınım başlar; bu yüzden osilasyon eğiminin yarısından büyük bir eğim eklenir. Ortalama akım modu ve tepe akım modu, akım referansının nasıl oluşturulduğuyla ayrılır. Akım modu kontrol, aşırı akım korumasını da doğal olarak kolaylaştırır."
+  },
+  {
+    "id": "ch05-s3",
+    "chapter": 5,
+    "title": "Geri Besleme ve Kompanzasyon",
+    "text": "Bir buck dönüştürücünün çıkış filtresi endüktans ve kondansatörden oluşan ikinci dereceden bir alçak geçiren filtre gibi davranır: iki kutbu vardır ve rezonans çevresinde faz yüz elli dereceye kadar düşer. Kondansatörün eşdeğer seri direnci bir sıfır ekler; akım modu kontrolü ya da tip üç kompanzatör ise ağa faz yükseltme sağlar. Hedef, kazanç kesişim frekansında yeterli faz payı bırakmaktır; tipik olarak kırk beş ile altmış derece arası istenir ve kesişim, anahtarlama frekansının onda birinin altında seçilir. Örneğin 10 mikrohenri ve 470 mikrofaradlık bir filtre için LC rezonansı yaklaşık 2,3 kilohertzdir. Yük sıçramalarında çıkış geriliminin ne kadar ve ne sürede toparlandığı, geri besleme döngüsünün gerçek sınavıdır. Kompanzatör seçimi, güç katı parametreleri kadar yük ve sıcaklık aralığına da bağlıdır."
+  },
+  {
+    "id": "ch05-s4",
+    "chapter": 5,
+    "title": "Ölü Zaman, Shoot-Through ve Dijital Kontrol",
+    "text": "Yarım köprüde üst ve alt anahtarın aynı anda iletime girmesi DC barayı kısa devre eder. Bu yüzden birinin kapanmasıyla diğerinin açılması arasına ölü zaman konur; örneğin birkaç yüz nanosaniye. Ölü zaman kısa olursa shoot-through riski doğar, uzun olursa gövde diyodunda geçiş kaybı artar. Sayısal kontrol çağında PWM, bir DSP veya FPGA içindeki zamanlayıcıyla üretilir; analog to akım örneklemesi PWM darbesine senkronize edilir, böylece anahtarlama gürültüsü ölçümü kirletmez. Bununla birlikte örnekleme, hesap ve güncelleme gecikmeleri döngüye faz gecikmesi ekler; yüksek frekansta bu gecikme kararlılığı sınırlar. Dijital kontrolün avantajı esneklik, tanı ve haberleşmedir. Bu yüzden yüksek frekanslı dijital kontrol, dikkatli zamanlama ve ölçüm gerektirir."
+  },
+  {
+    "id": "ch06-s1",
+    "chapter": 6,
+    "title": "Endüktör Tasarımı ve Doygunluk",
+    "text": "Bir endüktörün işi, manyetik alanda enerji depolamaktır; depolanan enerji yarım çarp endüktans çarp akımın karesidir. Ferrit çekirdeğin hava aralığı, manyetik direnci artırıp doygunluğu geciktirir ve endüktans değerini kararlı kılar. Endüktans, sarım sayısının karesi, geçirgenlik ve kesit alanıyla doğru, manyetik yol uzunluğuyla ters orantılıdır. Ancak akım arttıkça çekirdek doyuma yaklaşır; akı yoğunluğu sınırı aştığında endüktans hızla düşer ve akım kontrolsüz yükselir. Tasarımda tepe akı yoğunluğunu ferrit için tipik olarak sıfır virgül üç teslanın altında tutarız. Örneğin 10 mikrohenri ve 20 amper tepe akımı 2 milijul enerji depolar. Akım yoğunluğu, pencere alanı ve deri etkisi sarım kayıplarını belirler. Sarım kaybı, çekirdek kaybı ve sıcaklık artışı birlikte ölçülmeden endüktör doğrulanmaz."
+  },
+  {
+    "id": "ch06-s2",
+    "chapter": 6,
+    "title": "Transformatör ve Çekirdek Kayıpları",
+    "text": "Transformatör, Faraday yasasıyla çalışır: sarımdaki gerilim, manyetik akının zamana göre değişiminin sarım sayısı katıdır. Akı, gerilim bölü frekans ve sarım sayısı çarpımına bağlıdır; bu yüzden frekans yükseldikçe aynı çekirdek daha küçük kesitle aynı gücü taşır. Çekirdek kayıpları histerezis ve girdap akımından doğar; Steinmetz bağıntısı bu kaybı frekansın yaklaşık bir virgül üç ile bir virgül altı, akı yoğunluğunun ise iki ile üçüncü kuvvetiyle ölçekler. Ferrit yüksek frekansta düşük kayıp verir, ancak doygunluk akısı düşüktür; nanocrystalline ve amorf çekirdekler orta frekansta yüksek geçirgenlik sunar. Bakır kaybı sarım direnciyle artar; pencere alanı, akım yoğunluğu ve ısı transferi birlikte tasarlanır. Çekirdek malzemesi seçimi, frekans ve sıcaklık hedeflerine göre yapılır."
+  },
+  {
+    "id": "ch06-s3",
+    "chapter": 6,
+    "title": "Deri ve Yakınlık Etkisi",
+    "text": "Doğru akımda bir iletkenin kesiti tümüyle akım taşır; frekans yükseldikçe akım iletkenin yüzeyine doğru sıkışır. Buna deri etkisi denir ve deri kalınlığı, özdirencin frekans ve geçirgenlik çarpımına bölümünün kareköküyle belirlenir. Bakırda deri kalınlığı 50 hertzde yaklaşık 9,3 milimetre iken 100 kilohertzde yalnızca 0,21 milimetredir. Sarımlar üst üste katmanlandığında komşu iletkenlerin manyetik alanı akımı bir kenara iter; buna yakınlık etkisi denir ve kaybı deri etkisinden daha da büyütebilir. Çözüm: daha ince folyo, yassı iletken veya izole bireysel tellerden örülmüş Litz teli kullanmak, sarımı az katmanla düzenlemektir. Yüksek frekanslı endüktörlerde AC direnç katsayısı dikkatle hesaplanır. Yüksek frekansta sargı düzeni, malzeme seçiminden daha belirleyici olabilir."
+  },
+  {
+    "id": "ch06-s4",
+    "chapter": 6,
+    "title": "Termal Yönetim ve Soğutma",
+    "text": "Yarı iletkenin ömrünü ve güvenilirliğini belirleyen asıl büyüklük bağlantı sıcaklığıdır. Kayıplar ısıya dönüşür ve bağlantıdan ortama doğru bir termal direnç ağı üzerinden akar. Kararlı durumda bağlantı sıcaklığı, ortam sıcaklığı artı kayıp çarp toplam termal dirençtir. Örneğin 20 watt kayıp, 1,5 santigrat derece bölü watt toplam direnç ve 45 derece ortam sıcaklığında bağlantı sıcaklığı 75 derece olur. 175 derecelik bir silisyum sınırına göre makul bir marj vardır; ama geçici yüklerde sıcaklık termal empedansla gecikmeli yükselir. Doğal konveksiyon, zorlanmış hava, sıvı soğutma ve buhar odası seçenekleri güce göre seçilir. Termal macun, kalın bakır alanlar, termal vias ve izole metal taban levhaları direnci düşürür. Termal tasarım, güç yoğunluğunun gerçek sınırını çizen disiplindir."
+  },
+  {
+    "id": "ch07-s1",
+    "chapter": 7,
+    "title": "Tam Köprü ve SPWM",
+    "text": "Tek fazlı bir tam köprü inverter, dört anahtarı iki kolda düzenler ve yüke artı bara, eksi bara ya da sıfır gerilim uygulayabilir. Bipolar anahtarlamada çıkış iki seviyeli bir kare dalgadır; kare dalganın harmoniklerinin genliği harmonik mertebesiyle ters orantılıdır ve toplam harmonik bozulması yüzde kırk sekiz virgül üçtür. Unipolar darbe genişliği modülasyonu ise kolları faz kaydırarak çıkışta üç seviye oluşturur ve harmonikleri taşıyıcı frekansı çevresine taşır. Modülasyon indeksi arttıkça temel bileşen doğrusal olarak büyür; birden sonra aşırı modülasyona geçilir ve harmonikler hızla yükselir. Sinüzoidal PWM, filtre boyutunu küçültür; ama anahtarlama kaybı ve ölü zaman bozulması gibi bedelleri vardır. Filtre boyutu ve anahtarlama kaybı arasındaki denge, modülasyon seçimini belirler."
+  },
+  {
+    "id": "ch07-s2",
+    "chapter": 7,
+    "title": "Üç Fazlı İnverter ve Harmonikler",
+    "text": "Üç fazlı bir köprü inverter, yüksek güçlü motor ve şebeke uygulamalarının belkemiğidir. Altı anahtar üç kolda düzenlenir; her kolda üst ve alt anahtar birbirinin tersine sürülür. Yüz seksen derece iletimde her anahtar bir periyodun yarısı boyunca iletir ve faz gerilimleri basamaklı bir dalga oluşturur; hat geriliminin toplam harmonik bozulması yaklaşık yüzde otuz birdir. Üç telli bir yükte üçün katı harmonikler toplamda sıfıra gider; çünkü üç fazda aynı fazda olan bu bileşenler yıldız noktasında birbirini dengeler. Uzay vektörü PWM, referansı altı aktif vektör ve sıfır vektörlerin birleşiminden kurar; DC barayı sinüzoidal PWM’den daha iyi kullanır. Ölü zaman ise düşük hızlarda gerilim bozulmasına yol açar. Ölü zaman telafisi, düşük hızda tork dalgalanmasını azaltmak için önemlidir."
+  },
+  {
+    "id": "ch07-s3",
+    "chapter": 7,
+    "title": "NPC: Üç Seviyeli Nötr Kenetlemeli İnverter",
+    "text": "Çok seviyeli inverterlerin ilk yaygın örneği olan nötr kenetlemeli NPC topolojide her faz kolu dört anahtar ve iki kenetleme diyodundan oluşur. Kenetleme diyotları, çıkışı nötr noktasına bağlayarak anahtarların yalnızca DC baranın yarısı kadar gerilim görmesini sağlar; böylece daha yüksek gerilimli sistemlerde düşük gerilimli anahtarlar kullanılabilir. Çıkış gerilimi artı yarım bara, sıfır ve eksi yarım bara olmak üzere üç seviyelidir; dalga forma merdiven basamakları eklenir ve harmonikler azalır. Bedeli: on iki anahtar, ek diyotlar ve nötr noktası gerilimini dengelemek için aktif kontrol gereksinimidir. Orta gerilimli motor sürücüleri, rüzgâr türbinleri ve şebekeye bağlı büyük güneş santralleri bu topolojiyi yaygın kullanır. Nötr noktası dengesi, NPC’nin pratikteki en önemli kontrol problemidir."
+  },
+  {
+    "id": "ch07-s4",
+    "chapter": 7,
+    "title": "CHB: Hücreleri Basamağa Dizmek",
+    "text": "Kaskad H-köprü, kısaca CHB, çok seviyeli inverterin en modüler mimarisidir. Her fazda birbirine seri bağlı birden fazla H-köprü hücresi bulunur; her hücrenin kendi izole DC kaynağı vardır: güneş paneli, batarya ya da izole doğrultucu. Tek hücre üç seviye üretir: artı, sıfır, eksi. N hücre seri bağlandığında iki N artı bir seviye elde edilir. Örneğin iki hücreli bir faz beş seviyeli dalga üretir: iki, bir, sıfır, eksi bir, eksi iki. Hücrelerin taşıyıcıları faz kaydırılarak sürüldüğünde basamaklar sinüzoidi giderek daha iyi izler; düşük mertebeli harmonikler birbirini söndürür ve toplam harmonik bozulma, aynı anahtarlama frekansındaki iki seviyeli köprüye göre belirgin biçimde düşer. Hücre eklemek hem daha yüksek gerilim hem daha temiz dalga demektir. Hücre sayısı arttıkça çıkış sinüzoidi daha da pürüzsüzleşir."
+  },
+  {
+    "id": "ch07-s5",
+    "chapter": 7,
+    "title": "MMC ve Çok Seviyeli Aile",
+    "text": "Modüler çok seviyeli dönüştürücü, kısaca MMC, onlarca hatta yüzlerce yarım köprü alt modülünü faz kollarında seri biriktirir. Alt modüllerin kondansatörleri sırayla devreye alınıp çıkarılır; böylece çok yüksek gerilimlerde bile küçük adımlı, düşük harmonikli bir dalga elde edilir. Kol endüktörleri dolaşan akımı sınırlar; referans gerilimi izlenerek kondansatör gerilimleri dengede tutulur. MMC, HVDC bağlantılarında, büyük trafolarda ve yüksek gerilimli reaktif güç kompanzasyonunda tercih edilir. Karşılaştırma yaparsak: NPC daha az elemanla üç seviye verir, CHB izole DC kaynakla en modüler yapıdır, MMC ise en yüksek gerilim ve seviye sayısına ölçeklenir. Seçim; gerilim, güç, yedeklilik ve maliyet dengesidir. Her topolojinin seçimi, güvenilirlik ve maliyet hedefleriyle birlikte yapılır."
+  },
+  {
+    "id": "ch08-s1",
+    "chapter": 8,
+    "title": "DC Motordan AC Motora",
+    "text": "Klasik DC motoru sürmek kolaydır: hızı armatür gerilimiyle, torku armatür akımıyla ayarlarsınız; tork ile akı doğal olarak diktir. AC asenkron motorda ise manyetik alan, stator sargılarının üç fazlı akımlarıyla döner bir alan oluşturur. Senkron devir, frekans çarp yüz yirmi bölü kutup sayısıdır; rotor bu alanı bir kayma kadar geriden izler. Örneğin dört kutuplu bir motor 50 hertzde dakikada 1500 devirle döner; yükte hız biraz düşer. AC motoru değişken frekanslı bir inverterle sürmek hem hızı hem torku serbest bırakır; ama doğru tork için yalnızca frekansı değil, stator akımının yönünü de yönetmek gerekir. Senkron hız ve kayma hesabı, her motor sürücüsü tasarımının ilk adımıdır."
+  },
+  {
+    "id": "ch08-s2",
+    "chapter": 8,
+    "title": "V/f Kontrolü ve Alan Zayıflatma",
+    "text": "Skaler kontrol, yani volt bölü frekans sabit tutma yöntemi, asenkron motorun hava aralığı akısını sabit tutmanın en basit yoludur. Anma gerilimi ve anma frekansı oranı, örneğin 400 volt bölü 50 hertz eşittir 8 volt bölü hertz, referans alınır. Frekans düştükçe gerilim de orantılı düşürülür; böylece akı sabit kalır ve motor doymaz. Ancak düşük frekansta stator direnci üzerindeki gerilim düşümü oransal olarak büyür; tork azalır, bunun için düşük hızlarda gerilim telafisi eklenir. Anma frekansının üzerine çıkıldığında gerilim bara sınırına takılır ve akı zayıflar; buna alan zayıflatma denir. Sabit güç bölgesinde tork, hızla ters orantılı azalır. V/f kontrolü basit olmasına rağmen, yüksek performanslı uygulamalarda yetersiz kalır."
+  },
+  {
+    "id": "ch08-s3",
+    "chapter": 8,
+    "title": "Vektör Kontrol: Clarke ve Park",
+    "text": "Vektör kontrolün fikri şudur: üç fazlı stator akımını rotorun manyetik akısına hizalı iki eksene ayırabilirsek, asenkron motor bir DC motor kadar kolay yönetilir. Önce Clarke dönüşümü üç faz akımını iki dik eksene indirger; ardından Park dönüşümü bu eksenleri rotor akısıyla birlikte dönen bir çerçeveye taşır. D ekseni akıyı, Q ekseni torku temsil eder. Akı sabit tutulurken Q ekseni akımı artırılırsa tork doğrudan ve hızlıca yükselir. Doğru açıyı bulmak için rotor konumu kodlayıcıdan okunur ya da gerilim modeli ve gözlemciyle kestirilir. Dönüşümlerin hızı ve akım halkasının bant genişliği tork yanıtını belirler. D ve Q eksenlerinin ayrılması, tork ve akı denetimini birbirinden bağımsız hale getirir."
+  },
+  {
+    "id": "ch08-s4",
+    "chapter": 8,
+    "title": "FOC Döngüsü ve Sensörsüz Kontrol",
+    "text": "Alan yönlendirmeli kontrol, akım halkasını en içte tutar: rotor akı açısıyla dönen çerçevede D ve Q akımları ölçülür, PI denetleyicileri bunları referanslarla karşılaştırır ve bulunan gerilim vektörü ters Park dönüşümüyle üç faza dağıtılır. Yüzey mıknatıslı motorlarda D akımı sıfır tutulur; iç mıknatıslı motorlarda ise negatif D akımıyla relüktans torku kullanılır. Hız veya tork dış döngüsü, Q akım referansını üretir; alan zayıflatma bölgesinde negatif D akımı akıyı düşürür. Sensörsüz uygulamalarda gözlemci, motorun gerilim ve akımından rotor konumunu kestirir; sıfır hızda bu zorlaşır. FOC; elektrikli araçlarda, robot kollarda, dronlarda ve yüksek verimli pompa ve kompresörlerde standarttır. Sensörsüz kestirim, maliyet ve güvenilirlik avantajı sağlarken düşük hızda zorlaşır."
+  },
+  {
+    "id": "ch09-s1",
+    "chapter": 9,
+    "title": "Şebeke Senkronizasyonu ve PLL",
+    "text": "Şebekeye bağlı bir inverter, akımını şebeke gerilimiyle doğru açıda enjekte etmek zorundadır; bunun için önce şebekenin faz açısını kusursuz izlemelidir. En yaygın yöntem, senkron referans çerçeveli faz kilitlemeli döngüdür. Üç faz gerilim önce Clarke ve Park dönüşümüyle şebeke frekansında dönen bir çerçeveye taşınır; kilitliyken Q ekseni gerilimi sıfır, D ekseni gerilimi ise tepe gerilimine eşit olur. Q gerilimi bir PI denetleyicide sıfıra sürülür; denetleyicinin çıkışı açısal hızı, onun integrali ise şebeke açısını verir. Döngü filtresi harmonikleri ve gerilim düşmelerindeki sıçramaları yumuşatır. Doğru kilit, güvenli ve düşük harmonikli enjeksiyonun ilk şartıdır. Şebeke harmonikleri ve dengesizlikleri PLL’in tasarımını doğrudan etkiler."
+  },
+  {
+    "id": "ch09-s2",
+    "chapter": 9,
+    "title": "Aktif ve Reaktif Güç Kontrolü",
+    "text": "Şebeke açısı kilitlendiğinde güç denetimi şaşırtıcı biçimde basitleşir. D ekseni gerilimi tepe değere, Q ekseni gerilimi sıfıra eşitken aktif güç D ekseni akımıyla, reaktif güç ise Q ekseni akımıyla orantılı olur: aktif güç bir buçuk çarp D gerilimi çarp D akımı, reaktif güç ise eksi bir buçuk çarp D gerilimi çarp Q akımıdır. Akım referansları dışarıdan gelen aktif ve reaktif güç komutlarından hesaplanır; içeride hızlı akım halkası bu referansları takip eder. Ancak akım vektörünün büyüklüğü anahtarların ve endüktörün izin verdiği daire içinde kalmalıdır; bu yüzden referanslar önceliklendirilir ve sınırlandırılır. Dominant aktif güç kontrolünde Q akımı sıfır, reaktif destek modunda ise belirli bir Q akımı verilir. Akım sınırı, şebeke arızasında inverteri ve yarı iletkenleri korur."
+  },
+  {
+    "id": "ch09-s3",
+    "chapter": 9,
+    "title": "LCL Filtre, THD ve Şebeke Kodları",
+    "text": "PWM gerilimi yüksek frekanslı anahtarlama harmonikleri taşır; şebekeye doğrudan verilirse hem kayıp hem de elektromanyetik kirlilik doğar. LCL filtresi, inverter tarafındaki L1 endüktansı, şebeke tarafındaki L2 endüktansı ve aralarındaki paralel C kondansatöründen oluşur; iki endüktör ve kondansatör üçüncü dereceden bir alçak geçiren filtre yapar. Rezonans frekansı, L1 artı L2 bölü L1 çarp L2 çarp C oranının kareköküyle bulunur ve anahtarlama frekansının altında, şebeke frekansının çok üzerinde seçilir. Pasif veya aktif sönümleme rezonansı bastırır. IEEE 519 ve IEC 61727 gibi standartlar akım harmoniklerini ve güç faktörünü sınırlar; tipik şebeke akımı toplam harmonik bozulması yüzde beşin altında tutulur. Şebeke kodu ayrıca arıza sırasında devrede kalma davranışını tanımlar. Şebeke kodu, yalnızca harmonikleri değil, arıza anındaki davranışı da belirler."
+  },
+  {
+    "id": "ch09-s4",
+    "chapter": 9,
+    "title": "Ada Modu, Şebeke Desteği ve Depolama",
+    "text": "Şebeke bağlantılı inverter yalnızca akım kaynağı gibi davranırsa, şebeke koptuğunda gerilimi ve frekansı kimse sağlamaz; bu yüzden ada modu algılama zorunludur. Pasif yöntemler aşırı veya düşük gerilim ile frekansı izler; aktif yöntemler ise küçük bozuntular enjekte ederek adayı ayırt eder. Bataryalı bir depolama inverteri şebeke varken gerilim kaynağı olarak da çalışabilir; buna grid-forming denir ve şebekeye atalet, frekans-watt ve volt-var desteği sunar. Büyük güneş santralleri ve veri merkezleri gibi ölçeklerde HVDC bağlantıları tristör veya IGBT vanalarıyla gigawattlara ulaşır. AC toplama sistemlerinde harmonik ve kararlılık yönetimi öne çıkar. Böylece inverter, şebekenin pasif izleyicisi olmaktan çıkıp aktif destekçisine dönüşür."
+  },
+  {
+    "id": "ch10-s1",
+    "chapter": 10,
+    "title": "Spesifikasyon ve Topoloji Seçimi",
+    "text": "Tasarıma somut bir spesifikasyonla başlayalım: giriş 36 ila 60 volt, nominal 48 volt; çıkış 12 volt ve 10 amper; anahtarlama frekansı 300 kilohertz; endüktör akım dalgalanması çıkış akımının yüzde otuzu; çıkış dalgalanması yüzde birin altında; verim yüzde doksan dördün üzerinde. Giriş gerilimi çıkışın her zaman üzerinde olduğu için buck topolojisi uygundur. Görev oranı 60 voltta yüzde 20, 36 voltta yüzde otuz üç arasında değişir. Anahtarlar en az 60 volt görmeli, marjla 80 ila 100 voltluk MOSFET seçilmelidir. Düşük çıkış gerilimi ve yüksek akım nedeniyle diyot yerine senkron alt anahtar kullanmak verim için şarttır. Giriş ve çıkış kondansatörleri ile akım algılama da tasarıma dahildir. Spesifikasyon net olduğunda topoloji ve eleman seçimi kendiliğinden daralır."
+  },
+  {
+    "id": "ch10-s2",
+    "chapter": 10,
+    "title": "Endüktör Seçimi ve Dalga Formu",
+    "text": "Endüktör seçimi dalgalanma hedefiyle başlar. En yüksek giriş gerilimi olan 60 voltta görev oranı beşte birdir; giriş eksi çıkış 48 volt eder. Yüzde otuz dalgalanma 3 amperdir. Endüktans, 48 volt çarp 0,2 bölü 3 amper çarp 300 kilohertz eşittir yaklaşık 10,7 mikrohenri bulunur. Standart bir 12 mikrohenri değer seçilir; böylece dalgalanma 60 voltta 2,7 amper, 48 voltta 2,5 amper olur. Tepe akım 11,3 amperi, doygunluk akımı ise en az 14 amper olan bir çekirdek gerekir. Sarım direnci 8 miliohm seçilirse 10 amperde bakır kaybı 0,8 watt olur. Çekirdek kaybı, hava aralığı ve sıcaklık artışı birlikte değerlendirilir. Endüktör seçimi, doygunluk akımı ve sıcaklık artışıyla birlikte doğrulanır."
+  },
+  {
+    "id": "ch10-s3",
+    "chapter": 10,
+    "title": "Anahtar, Sürücü ve Snubber",
+    "text": "Anahtar seçimi gerilim marjı, iletim direnci ve kapı yükü arasında denge kurar. 48 voltluk barada 80 voltluk bir MOSFET rahat bir marj sağlar. Sıcak durumda iletim direnci 6 miliohm olan iki anahtarla toplam iletim kaybı yaklaşık 0,6 watt kalır. Anahtarlama kaybı; giriş gerilimi, akım, geçiş süreleri ve frekansla artar; 10 nanosaniyelik toplam geçişte bu yaklaşık 0,7 watt ekler. Kapı yükü 30 nanokülom, kapı gerilimi 10 volt ve frekans 300 kilohertz ise sürücü kaybı 0,09 watt olur. Yüksek hızlı anahtarlama, anahtar düğümündeki parazitik endüktans ve kapasiteyle halkalanma yapar; RC snubber veya yavaşlatılmış kapı direnci bu salınımı söndürür. Ölü zaman tipik olarak elli nanosaniyedir. Snubber ve kapı direnci, kayıp ile gürültü arasındaki dengeyi ayarlar."
+  },
+  {
+    "id": "ch10-s4",
+    "chapter": 10,
+    "title": "Çıkış Filtresi, Geri Besleme ve Bode",
+    "text": "Çıkış dalgalanması iki bileşenden gelir: endüktör akımının kondansatörü şarj etmesi ve eşdeğer seri direnç üzerindeki ani gerilim. İki yüz mikrofaradlık çıkış kapasitesi ve yaklaşık 5 miliohm eşdeğer dirençle dalgalanma 5,6 milivolt kapasitif ve 13,5 milivolt dirençli bileşenle toplam 19 milivolt, yani yüzde 0,16 olur. Giriş filtresi 12 mikrohenri ve 200 mikrofaradın rezonansı 3,2 kilohertz çevresindedir; ESR sıfırı 159 kilohertzdedir. Kesişim frekansı 30 kilohertz, yani anahtarlama frekansının onda biri seçilir; tip üç kompanzatör faz payını elli derecenin üzerine çıkarır. Beş amperlik yük sıçramasında gerilim sapması ve toparlanma süresi benzetimle doğrulanır. İyi bir dönüştürücü, iyi bir spesifikasyon ve ölçümle başlar. Ölçüm ve benzetim örtüşmeden tasarım tamamlanmış sayılmaz."
+  },
+  {
+    "id": "ch11-s1",
+    "chapter": 11,
+    "title": "dv/dt ve di/dt: Gürültünün Doğuşu",
+    "text": "Güç elektroniğinin en gürültülü anı, bir anahtarın açılıp kapandığı nanosaniyelerdir. 400 voltluk bir anahtar düğümü 20 nanosaniyede yükselirse gerilim değişim hızı saniyede yirmi milyon volt olur. Komütasyon çevrimindeki parazitik endüktans, hızlı akım değişimiyle birlikte gerilim sıçramaları doğurur; anahtarın çıkış kapasitesiyle halkalanarak onlarca megahertzde salınım yapar. Bu hızlı kenarlar, Miller kapasitesi üzerinden kapıya ve toprak kapasiteleri üzerinden şasiye akım enjekte eder; yayılan ve iletilen gürültünün kaynağı budur. Çözüm tek bir şeydir: anahtarlama çevriminin alanını küçültmek, dönüş yollarını kısa tutmak, uygun kapı direnci ve snubber seçmek. Bu yüzden hızlı anahtarlarda yerleşim, devre şeması kadar önemlidir."
+  },
+  {
+    "id": "ch11-s2",
+    "chapter": 11,
+    "title": "EMI, Filtreler ve Topraklama",
+    "text": "Elektromanyetik uyumluluk iki cepheden sınanır: iletim ve ışıma. Anahtarlama gürültüsü genellikle 150 kilohertz ile 30 megahertz arasında kablolar üzerinden iletilir; bunun için önce diferansiyel mod ve ortak mod ayrımı yapılır. Diferansiyel mod akımı hat ile nötr arasında zıt yönlerde akar, X kondansatörü ve diferansiyel şokla bastırılır. Ortak mod akımı ise her iki hatta aynı yönde akıp topraktan döner; Y kondansatörleri ve ortak mod şoklarıyla süzülür. Topraklama, ekranlama ve yıldız noktası düzeni bu akımın nereye döneceğini belirler. PCB’de yüksek akım değişim hızına sahip döngüleri kısa ve geniş bakırla kurmak, gerilim referansını güç dönüşünden ayrı tutmak ve kapı yollarını ekranlamak temel kurallardır. CISPR 11 ve CISPR 32 sınırları testte doğrulanır. İyi bir PCB yerleşimi, filtreden önce gürültünün kaynağını küçültür."
+  },
+  {
+    "id": "ch11-s3",
+    "chapter": 11,
+    "title": "Koruma: Aşırı Akım, Gerilim ve Sıcaklık",
+    "text": "Güç devreleri mikrosaniyeler içinde kendini yok edebilecek enerjiler taşır; koruma bu yüzden isteğe bağlı değil, tasarımın çekirdeğidir. Kapı sürücüsü, anahtarın aşırı akımını doygunluk algılamasıyla izler; kısa devrede akım hızla yükselirken doyma gerilimi de artar ve sürücü birkaç mikrosaniye içinde kapıyı yumuşakça kapatır. Daha yavaş korumalarda akım sensörü veya şönt direnç üzerinden ölçülen akım, periyot periyot sınırlanır; aşırı yükte darbe genişliği kısaltılır. Aşırı gerilimde TVS diyotları ve varistörler enerjiyi emer; girişteki ani akım NTC veya röleyle sınırlanır. Sigortaların erime enerjisi, yarı iletkenin kısa devre dayanımıyla uyumlu seçilmelidir. Elektrikli araçlarda aktif kısa devre, motoru güvenli torkla durdurmak için kullanılır. Koruma gecikmesi, yarı iletkenin kısa devre dayanımından kısa olmalıdır."
+  },
+  {
+    "id": "ch11-s4",
+    "chapter": 11,
+    "title": "Güvenilirlik ve Arıza Modları",
+    "text": "Bir güç dönüştürücüsünün ömrü, tek bir iyi günle değil, on yıl boyunca süren termal yorulmayla ölçülür. Güvenilirlikte banyo eğrisi olarak bilinen arıza hızı eğrisi; erken arızaları, kararlı kullanım ömrünü ve aşınma bölgesini anlatır. Kararlı bölgede arıza hızı, milyar cihaz saati başına arıza sayısıyla ifade edilir. Sıcaklık her on santigrat derece arttığında birçok kimyasal bozulma mekanizmasının hızı yaklaşık iki katına çıkar; bu yüzden bağlantı sıcaklığını düşürmek ömrü uzatır. Güç çevrimleri lehim ve bağ teli yorulmasına yol açar; sıcaklık salınımının büyüklüğü ve sayısı ömrü belirler. FMEA, derating ve hızlandırılmış testlerle zayıf noktalar tasarım aşamasında bulunur. Güvenilirlik, tasarımın son adımı değil, baştan sona süren bir disiplindir."
+  },
+  {
+    "id": "ch12-s1",
+    "chapter": 12,
+    "title": "SiC ve GaN Çağı",
+    "text": "İlk otuz yılın kahramanları silisyum MOSFET ve IGBT’ydi; önümüzdeki on yılın malzemeleri ise geniş bant aralıklı yarı iletkenler. Silisyum karbür MOSFET’ler 1200 ila 1700 volt sınıfında, 800 voltluk elektrikli araç baralarında ve hızlı şarj istasyonlarında çekiş inverterini daha küçük, daha hafif ve daha verimli kılıyor. Galyum nitrür HEMT’ler ise 650 volt altında megahertz frekanslarında çalışarak veri merkezi güç kaynaklarının hacmini küçültüyor. Paketleme de değişiyor: gümüş sinterleme, çift taraflı soğutma ve gömülü çipler termal direnci düşürüyor. Zorluklar sürüyor: hassas kapı sürme, hızlı kenarların doğurduğu EMI, güvenilirlik verisi ve maliyet. Ama eğri açıkça yukarı bakıyor. Geniş bant aralıklı cihazlar, şebeke ve ulaşımda verim sınırını yeniden çiziyor."
+  },
+  {
+    "id": "ch12-s2",
+    "chapter": 12,
+    "title": "Kablosuz Güç Transferi",
+    "text": "Kablosuz güç transferi, havadan geçen manyetik alanla enerji taşır. Verici bobin yüksek frekanslı bir akımla sürülür; oluşturduğu değişken manyetik akı alıcı bobinde gerilim indükler. İki bobinin ortak endüktansı ve kuplaj katsayısı, aktarılan gücü ve verimi belirler. Hava aralığı büyüdükçe kuplaj düşer; bunu telafi etmek için her iki taraf da rezonans kondansatörleriyle ayarlanır. Telefon şarjı beş ila on beş watt düzeyinde çalışırken, elektrikli araçlar için on bir ila yirmi iki kilovatlık statik kablosuz şarj ve hareket halinde dinamik şarj deneniyor. Verim, hizalama ve mesafeye çok duyarlıdır; yabancı cisim algılama, ısınmayı ve güvenlik riskini önlemek için zorunludur. İnsan maruziyeti ICNIRP sınırlarıyla denetlenir. Gelecekte kablosuz şarj, durağan otoparklardan hareket halindeki araçlara uzanacak."
+  },
+  {
+    "id": "ch12-s3",
+    "chapter": 12,
+    "title": "Elektrikli Araçlar, V2G ve Batarya",
+    "text": "Ulaşımın elektrikleşmesi, güç elektroniğini araçların içine taşıdı. 400 voltluk mimariden 800 voltluk mimariye geçiş, aynı güç için akımı yarıya indirir; bakır kaybını dörde böler ve şarj süresini kısaltır. Araç içindeki çekiş inverteri 300 ila 500 kilovatı, yerleşik şarj cihazı ise 11 ila 22 kilovat AC şarjı yönetir. Çift yönlü şarj cihazları ve inverterler, aracın bataryasını şebekeye bağlayarak araçtan şebekeye, yani V2G hizmeti sunmasını sağlar. Batarya yönetim sistemi hücre gerilimlerini ve sıcaklıkları izler; sabit akım ve sabit gerilim eğrisiyle şarjı yönetir. İkinci ömür uygulamaları ve şebeke depolaması, bataryanın değerini ömrü boyunca korur. Batarya, şarj cihazı ve şebeke arasındaki diyalog güç elektroniğiyle kurulur."
+  },
+  {
+    "id": "ch12-s4",
+    "chapter": 12,
+    "title": "Şebekede Ölçek: Veri Merkezleri, HVDC ve Uzay",
+    "text": "Ölçek büyüdükçe sorun da değişir. Yapay zekâ veri merkezleri, raf başına onlarca kilovat ve tesis başına yüzlerce megavat tüketiyor; 48 voltluk raf dağıtımından 800 voltluk DC mimarilere ve katı hal transformatörlerine geçiş tartışılıyor. Şebeke tarafında tristör vanalı HVDC hâlâ en yüksek güçte en olgun seçenek; IGBT veya SiC tabanlı gerilim kaynaklı dönüştürücüler ise daha esnek şebeke desteği sunuyor. Güneş, rüzgâr ve batarya gibi inverter tabanlı kaynaklar arttıkça, grid-forming kontrol ve depolama atalet sağlamak için öne çıkıyor. Uzayda istasyonların güneş panelleri yüz kilovatlar mertebesinde güç üretiyor; iyon iticiler ve gelişmiş güç işleme birimleri aynı ilkelerle çalışıyor. Gücün geleceği, bugün öğrendiğiniz anahtarların üzerine kurulacak. Bu yolculukta öğrendiğiniz her denklem, yarının şebekesini kurmanıza yardım edecek."
+  }
+]
