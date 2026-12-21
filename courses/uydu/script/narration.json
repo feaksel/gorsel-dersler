@@ -1,0 +1,332 @@
+[
+  {
+    "id": "ch00-s1",
+    "chapter": 0,
+    "title": "Düşmeyen Taş",
+    "text": "Başınızın üzerinde 400 kilometre yüksekte bir uydu, saniyede yaklaşık sekiz kilometre hızla ilerliyor. Onu yukarıda tutan bir direk ya da destek yoktur; aslında uydu sürekli düşmektedir. Newton’un ünlü top gediğini hatırlayın: çok yüksek bir dağdan yatay olarak fırlatılan bir gülle, hızı arttıkça daha uzağa gider. Yeterince hızlı fırlatılırsa, düşerken Dünya’nın kavisli yüzeyi ondan aynı hızda kaçar ve gülle hiç yere ulaşamaz. Uydu tam olarak bunu yapar: düşer, ama sürekli ıskalar. Bu ders boyunca o düşüşü hesaplayacak, dinleyecek ve yöneteceğiz. Bu yüzden yörünge bir denge değil, kusursuz zamanlanmış bir düşüştür; hızı biraz düşse yere yaklaşır, biraz artsa yükselir."
+  },
+  {
+    "id": "ch00-s2",
+    "chapter": 0,
+    "title": "Kütleçekim ve Merkezcil İvme",
+    "text": "Bir uydunun neden düştüğünü anlamak için iki kuvveti değil, tek bir kuvveti düşünmek yeterlidir: kütleçekim. Dünya uyduyu kendi merkezine doğru çeker; bu çekim, dairesel yörüngede gereken merkezcil ivmeyi sağlar. Gerekli ivme v kare bölü r’dir ve yerçekimi ivmesi G çarpı M bölü r kareye eşitlenirse hız, karekök içinde μ bölü r çıkar. Burada μ, Dünya’nın kütleçekim parametresidir ve yaklaşık üç yüz doksan sekiz bin altı yüz kilometre küp bölü saniye karedir. 400 kilometre irtifada hız yedi virgül altmış yedi kilometre bölü saniye, periyot ise doksan iki virgül dört dakikadır. Bu iki büyüklük, tüm yörünge hesaplarının başlangıç noktasıdır ve mühendisler önce hızı, sonra periyodu bu tek bağıntıdan türetir."
+  },
+  {
+    "id": "ch00-s3",
+    "chapter": 0,
+    "title": "Bir Radyo Bipinden Yörüngeye",
+    "text": "Bu düşünce bir anda doğmadı. 1609’da Kepler, gezegenlerin elips çizdiğini ve eşit zamanlarda eşit alan taradığını gösterdi; 1687’de Newton, bu düzenin kütleçekim yasasından çıktığını ortaya koydu. 1957’de Sputnik 1, Dünya yörüngesine yerleşen ilk yapay uydu oldu; yirmi bir megahertz civarında yaydığı bip sinyalleri dünyanın dört bir yanındaki amatör radyo operatörleri tarafından dinlendi. 1958’de Explorer 1, Van Allen radyasyon kuşaklarını keşfetti. 1962’de Telstar 1, Atlantik ötesine canlı televizyon ve telefon taşıdı. Her adımda aynı soru vardı: bir cismi yörüngede tutup onunla nasıl konuşuruz? Bugün binlerce aktif uydu aynı mirasın üzerinde çalışıyor; haberleşmeden konumlamaya, gözlemden bilimsel araştırmaya kadar her şey bu yörünge fikriyle başladı."
+  },
+  {
+    "id": "ch01-s1",
+    "chapter": 1,
+    "title": "Kepler’in Üç Yasası",
+    "text": "Bir gezegen ya da uydu, merkezdeki kütlenin çevresinde bir elips çizer; merkezdeki kütle elipsin iki odağından birinde oturur. Kepler’in ikinci yasası, uydunun merkezden çizilen yarıçap vektörünün eşit zamanlarda eşit alan süpürdüğünü söyler: uydu yakın noktada hızlı, uzak noktada yavaştır. Üçüncü yasa ise periyodun karesinin yarı büyük eksenin küpüyle orantılı olduğunu verir; Newton bunu T kare eşittir dört pi kare bölü μ çarpı a küp olarak kesinleştirir. Burada a yarı büyük eksen, μ ise yaklaşık üç yüz doksan sekiz bin altı yüz kilometre küp bölü saniye karedir. Bu üç kural, tüm yörünge hesaplarının temelidir. Bir yörüngenin şeklini ve zamanlamasını anlamak için bu üç yasaya bakmak yeterlidir."
+  },
+  {
+    "id": "ch01-s2",
+    "chapter": 1,
+    "title": "Yörüngeyi Tanımlayan Altı Sayı",
+    "text": "Bir yörüngeyi uzayda tam olarak tanımlamak için altı sayıya ihtiyaç vardır. Yarı büyük eksen a, yörüngenin boyutunu ve periyodunu belirler. Eksantriklik e, yörüngenin ne kadar basık olduğunu gösterir; sıfırda daire, bire yaklaştıkça uzun elips olur. Eğim i, yörünge düzleminin ekvatorla yaptığı açıdır. Çıkış düğümü açıklığı Omega, yörüngenin ekvatoru hangi boylamda kestiğini; perijee argümanı omega, en yakın noktanın düğümden yönünü; gerçek anomali nu ise uydunun yörünge üzerindeki anlık konumunu söyler. Bu altı parametre, uzay ajanslarının yayımladığı iki satırlık TLE mesajlarının da temelidir. Örneğin eğimi sıfır olan bir yörünge ekvator üzerinde kalırken, 90 dereceye yakın bir yörünge kutupların üzerinden geçer ve Dünya’nın tamamını tarar."
+  },
+  {
+    "id": "ch01-s3",
+    "chapter": 1,
+    "title": "Vis-Viva: Hız ve Enerji",
+    "text": "Bir yörüngedeki hız, yalnızca bulunduğunuz yüksekliğe ve yörüngenin yarı büyük eksenine bağlıdır. Vis-viva denklemi, hızın karesini μ çarpı iki bölü r eksi bir bölü a olarak verir. Dairesel yörüngede r eşittir a olur ve ifade μ bölü r’ye sadeleşir. Dünya yüzeyine yakın dairesel hız yedi virgül dokuz kilometre bölü saniyedir; 400 kilometrede bu hız yedi virgül altmış yediye düşer. 35.786 kilometredeki jeostasyoner yörüngede ise hız artık üç virgül sıfır yedi kilometre bölü saniyeye iner. Uydunun toplam özgül enerjisi eksi μ bölü iki a’dır; enerji ne kadar az negatifse yörünge o kadar büyüktür. Enerji ile hız arasındaki bu ilişki, yörünge değiştirme manevralarının da temelini oluşturur."
+  },
+  {
+    "id": "ch01-s4",
+    "chapter": 1,
+    "title": "LEO, MEO, GEO: Gerçek Ölçekli Yörünge Aileleri",
+    "text": "Yörüngeleri irtifalarına göre üç ana aileye ayırırız. Alçak Dünya yörüngesi LEO, yaklaşık 160 ile 2.000 kilometre arasındadır; Uluslararası Uzay İstasyonu 400 kilometrede, yörünge periyodu yaklaşık doksan iki dakikadır. Orta Dünya yörüngesi MEO, 2.000 ile 35.786 kilometre arasında uzanır; GPS uyduları 20.200 kilometrede, periyodu yaklaşık on bir saat elli sekiz dakikadır. Jeostasyoner yörünge GEO ise 35.786 kilometre irtifada, ekvator düzleminde ve Dünya’nın dönüşüyle aynı yönde hareket eder; periyodu bir yıldız günüdür ve yeryüzünden bakınca sabit durur. İrtifa arttıkça kapsama alanı büyür, ancak gecikme ve fırlatma maliyeti de artar. Alçak yörünge düşük gecikme ve küçük antenler vaat ederken, yüksek yörünge geniş kapsama ve uzun ömür sağlar; seçim görevin ihtiyacına göre yapılır."
+  },
+  {
+    "id": "ch01-s5",
+    "chapter": 1,
+    "title": "Hohmann Transferi: Yörünge Değiştirmek",
+    "text": "Bir uyduyu alçak yörüngeden jeostasyoner yörüngeye taşımak için en ekonomik yol, Hohmann transferidir. Önce uyduyu perijede ateşlenen bir motor darbesiyle eliptik bir transfer yörüngesine sokarsınız; bu elipsin perijei 200 kilometre, apojesi 35.786 kilometredir. Apoje ulaşınca ikinci bir ateşleme yörüngeyi daireselleştirir. İlk darbe yaklaşık iki virgül kırk altı, ikinci darbe yaklaşık bir virgül kırk sekiz kilometre bölü saniyedir; toplam hız kazancı üç virgül dokuz dört kilometre bölü saniyeyi bulur. Gerçek görevlerde eğim değişimi ve itki verimliliği bu hesaba eklenir. Transferin süresi, yarı büyük ekseni yaklaşık yirmi dört bin üç yüz altmış dört kilometre olan bu elipsin periyodunun yarısı kadardır; yaklaşık beş saat on beş dakika."
+  },
+  {
+    "id": "ch02-s1",
+    "chapter": 2,
+    "title": "Roket Denklemi: Tsiolkovski",
+    "text": "Bir roketi hızlandıran şey, arkasına fırlattığı gazın momentumudur. Tsiolkovski’nin roket denklemi, hız değişiminin egzoz hızı çarpı başlangıç kütlesinin son kütleye oranının logaritmasına eşit olduğunu söyler: delta v eşittir Isp çarpı g sıfır çarpı ln m sıfır bölü m son. Burada Isp, motorun özgül itkisidir; saniye cinsinden bir süredir ve g sıfır yerçekimi ivmesiyle çarpılınca egzoz hızını verir. Örneğin 350 saniye özgül itkili bir motor, kütlesinin yüzde doksanını yakıt olarak taşıyan bir roketi saniyede yedi virgül dokuz kilometre hızlandırabilir. Gerçekte hava direnci ve yerçekimi kaybı yüzünden yörüngeye ulaşmak daha fazlasını ister. Bu yüzden roketler genellikle kademelidir: boşalan tankları ve motorları geride bırakmak kütle oranını büyütür."
+  },
+  {
+    "id": "ch02-s2",
+    "chapter": 2,
+    "title": "Fırlatma Penceresi ve Dünya’nın Dönüşü",
+    "text": "Fırlatma bir anda değil, doğru pencerede yapılır. Dünya ekvatorda doğuya doğru saniyede yaklaşık dört yüz altmış beş metre hızla döner; doğuya doğru fırlatmak bu hızı bedavaya ekler. Eğik yörüngeye çıkmak için fırlatma azimutu ve fırlatma zamanı, hedef yörünge düzlemiyle çakışacak biçimde seçilir. Yörünge düzlemini sonradan değiştirmek çok pahalıdır; çünkü uydu artık saniyede yaklaşık sekiz kilometre hızla hareket etmektedir. Bu yüzden ekipler hedefin yükselen düğüm geçişini bekler ve fırlatmayı dakikalar içinde bir pencereye sıkıştırır. Hava, rüzgâr ve menzil güvenliği de pencereyi daha da daraltır. Ekvatordan yapılan doğu yönlü bir fırlatma, deniz seviyesindeki dönüş hızını tamamen kullanırken, yüksek enlemlerde bu avantaj azalır ve eğim cezası büyür."
+  },
+  {
+    "id": "ch02-s3",
+    "chapter": 2,
+    "title": "Fairing, Max-Q ve Titreşim",
+    "text": "Roket kalktıktan hemen sonra gezegenimizin atmosferiyle boğuşur. Hız arttıkça dinamik basınç, yani hava yoğunluğu ile hızın karesinin çarpımının yarısı hızla yükselir ve maksimum Q noktasında roket en büyük aerodinamik yükü görür. Bu noktada motorlar geçici olarak kısılabilir; yapısal titreşim ve akustik enerji uydunun bileşenlerini yorar. Atmosferin büyük kısmı geride kaldığında, yaklaşık yüz kilometre civarında, roketin burnundaki iki parçalı kaplama, yani fairing, patlayıcı cıvatalarla ayrılır. Fairing hem uyduyu hava akımından ve ısınmadan korur hem de roketin aerodinamik hattını düzgünleştirir. Fırlatmanın ilk dakikaları, en sert ve en kritik dakikalardır. Uydunun yapısal testleri, bu akustik ve titreşim ortamı yerdeki akustik odalarda ve sarsıcılarda taklit edilerek yapılır."
+  },
+  {
+    "id": "ch02-s4",
+    "chapter": 2,
+    "title": "Ayrılma, Açılma ve İlk Bip",
+    "text": "Yörüngeye yaklaşırken roket son hız düzeltmesini yapar ve üst kademe motorunu kapatır. Ardından uydu, fırlatıcıdan sıcak gaz püskürtülerek ya da yayla itilerek ayrılır; bu ayrılma hızı genellikle saniyede birkaç metre kadardır. Uydu birkaç dakika boyunca kendi etrafında yavaşça dönerken güneş panellerini açar, bataryasını devreye alır ve güvenli moda geçer. İlk hedef, yer istasyonuna bir taşıyıcı sinyal ve temel telemetri göndermektir. Bu ilk bip, mühendislerin aylarca beklediği andır: uydu yaşıyordur. Yer istasyonu aldığı sinyalden ilk yörünge kestirimini çıkarır ve uyduyu izleme ağına kaydeder. İlk telemetri paketleri genellikle güneş paneli akımı, batarya gerilimi ve sıcaklık gibi temel değerleri taşır; bu değerler uydunun sağlıklı olduğunu gösterir."
+  },
+  {
+    "id": "ch03-s1",
+    "chapter": 3,
+    "title": "Vakum ve Işımayla Isı Dengesi",
+    "text": "Uzayda hava yoktur; bu yüzden ısı iletim ve taşıma ile atılamaz, yalnızca ışıma ile yayılır. Güneşe bakan bir yüzey metrekare başına bin üç yüz altmış bir vatlık akıya maruz kalırken, gölgede kalan yüzey eksi yüz elli santigrat dereceye kadar soğuyabilir. Stefan-Boltzmann yasasına göre bir yüzeyin yaydığı güç, sıcaklığının dördüncü kuvvetiyle artar: P eşittir epsilon çarpı sigma çarpı A çarpı T dördüncü kuvvet. Bu nedenle uydu tasarımcıları yüzey kaplamalarının emisivite ve soğurganlık oranlarını seçer, radyatörler ve ısıtıcılarla sıcaklığı dar bir bantta tutar. Uzayda sıcaklık yönetimi, güç yönetimi kadar hayatidir. Güneşte ve gölgede geçen bu döngü, malzemelerin genleşip büzülmesine ve eklemlerin yorulmasına da yol açar."
+  },
+  {
+    "id": "ch03-s2",
+    "chapter": 3,
+    "title": "Radyasyon Kuşakları ve Tek Olaylar",
+    "text": "Dünya’nın manyetik alanı, güneş rüzgârından ve kozmik ışınlardan gelen yüklü parçacıkların bir kısmını yakalayarak Van Allen kuşaklarını oluşturur. Alçak yörüngedeki uydular bu kuşakların alt kenarını, özellikle Güney Atlantik Anomalisi üzerinden geçerken yüksek doz alır. Radyasyon, güneş hücrelerini karartır, elektronikte toplam iyonlaştırıcı doz birikir ve tek bir parçacık bir bellekte bit çevirerek tek olay bozulmasına yol açabilir. Daha ağır iyonlar ise kalıcı latch-up veya yanma yaratabilir. Mühendisler radyasyona dayanıklı bileşenler, koruyucu zırh, hata düzelten bellek kodları ve denetim devreleriyle bu etkileri sınırlar. Radyasyon dozu, görev ömrünü belirleyen sessiz bir saat gibidir. Bu yüzden bazı görevlerde ikinci bir yedek işlemci ve periyodik bellek tazeleme rutini standart hâle gelir."
+  },
+  {
+    "id": "ch03-s3",
+    "chapter": 3,
+    "title": "Atomik Oksijen ve Yörünge Çöpü",
+    "text": "Yüz elli ile sekiz yüz kilometre arasındaki alçak yörüngede atmosfer tamamen bitmez; kalan oksijen molekülleri morötesi ışıkla parçalanıp yüksek hızlı atomik oksijene dönüşür. Uydu saniyede sekiz kilometreyle bu seyrek gazın içinden geçerken atomik oksijen, özellikle polimer yüzeyleri aşındırır ve kapton gibi malzemeleri pırıltılı bir toza çevirir. Aynı yörünge bölgesinde insan yapımı çöp de dolaşır: kullanılmış roket kademeleri, kopan parçalar ve küçük enkaz. Saatte yirmi sekiz bin kilometreyi aşan çarpışma hızlarında bir gramlık bir parça bile bir uyduyu yok edebilir. Bu yüzden görev sonunda uydular yörüngeden çıkarılmalı veya pasif olarak yanacakları irtifalara indirilmelidir. Sürükleme etkisi ise alçak yörüngedeki uyduların zamanla yavaşça alçalmasına neden olur."
+  },
+  {
+    "id": "ch03-s4",
+    "chapter": 3,
+    "title": "Tutulma: Güneşsiz Kalan Yörünge",
+    "text": "Her uydu sürekli güneş görmez. Alçak yörüngede uydu her turda Dünya’nın gölgesine girer; tipik olarak yörüngenin yüzde otuz beşi karanlıkta geçer ve güneş panelleri enerji üretemez. Bu sırada tüm yükler bataryadan beslenir ve sıcaklık hızla düşer. Güneş ışınlarının yörünge düzlemiyle yaptığı beta açısı büyüdükçe tutulma süresi kısalır; belirli bir açının üzerinde uydu hiç gölgeye girmez ve sürekli gün ışığı görür. Tasarımcılar batarya kapasitesini ve güneş panellerini en kötü tutulma senaryosuna göre boyutlandırır. Tutulma takvimi, uydunun enerji ve termal dengesinin kalbidir. Güneş panelleri sadece ışıkta çalıştığı için batarya, uydunun gölgeden çıktığı anda yeniden şarj edilmeye başlanır; bu ritim tüm güç tasarımının belkemiğidir."
+  },
+  {
+    "id": "ch04-s1",
+    "chapter": 4,
+    "title": "Platform ve Yük: Uydunun İki Yarısı",
+    "text": "Her uydu iki büyük parçadan oluşur: platform ve yük. Yük, görevi yapan cihazdır; bir haberleşme uydusunda alıcı-verici zinciri ve antenler, bir gözlem uydusunda kamera veya radar, bir bilim uydusunda deney paketidir. Platform ise yükü taşıyan ve ona yaşam ortamı sağlayan altyapıdır: güç, tutum belirleme ve kontrol, termal kontrol, komut ve veri işleme, telemetri ve telekomut, itki ve yapı. Platform, yükün elektriğini üretir, yönünü korur, ısısını atar ve yer istasyonuyla haberleşmesini sağlar. İyi bir tasarımda yük ile platform arasındaki arayüzler, güç bütçesi ve veri yolu sözleşmeleri en baştan net tanımlanır. Yük ne kadar güç tüketirse platformun panelleri, radyatörleri ve bataryası o ölçüde büyümek zorunda kalır."
+  },
+  {
+    "id": "ch04-s2",
+    "chapter": 4,
+    "title": "Güç Sistemi: Güneş, Batarya, MPPT",
+    "text": "Uydunun elektrik santrali güneş panelleri ve bataryalardır. Güneş panelleri, güneş ışığını yarı iletken eklemlerde doğru akıma çevirir; silisyum hücreler yüzde yirmi civarı, üçlü bileşik galyum arsenit hücreler yüzde otuzun üzerinde verim sağlayabilir. Bir maksimum güç noktası izleyici, yani MPPT, panelin akım-gerilim eğrisindeki en verimli noktayı sürekli takip eder. Güneş görülmediğinde lityum iyon batarya devreye girer; şarj denetleyicisi hücreleri sıcaklık ve gerilim sınırları içinde tutar. Güç bütçesi, güneşli sürede üretilen enerjinin yükleri beslemeye ve bataryayı bir sonraki tutulmaya hazırlamaya yetip yetmediğini hesaplar. Güneş panelinin akım-gerilim eğrisi doğrusal değildir; sıcaklık ve ışık açısı değiştikçe en verimli çalışma noktası kayar ve MPPT bu kaymayı sürekli izler."
+  },
+  {
+    "id": "ch04-s3",
+    "chapter": 4,
+    "title": "AOCS: Yıldızlardan Yön Bulmak",
+    "text": "Bir uydunun hangi yöne baktığını bilmesi ve o yönü koruması gerekir; bu görevi tutum belirleme ve kontrol sistemi üstlenir. Yıldız izleyicileri gökyüzündeki yıldız desenlerini tanıyıp saniyenin çok küçük kesirlerinde yönelimi ölçer; güneş sensörleri ve manyetometreler kaba kestirim sağlar. Düzeltme için tepki çarkları iç rotorlarını hızlandırarak momentum aktarır ve uyduyu ters yönde döndürür. Uzun süreli bozulmaları bırakmak için manyetotorquerler Dünya’nın manyetik alanıyla etkileşerek tepki çarklarını boşaltır. Yıldız izleyicinin ölçtüğü açı hatası, bir kontrol yasasıyla sıfıra sürülür. Hassas haberleşme antenleri ve kameralar için bu kararlılık şarttır. Hassas bir yıldız izleyici, birkaç yay saniyesi düzeyinde doğrulukla çalışarak uydunun hedefini milimetrik bir hüzme içinde tutmasına yardım eder."
+  },
+  {
+    "id": "ch04-s4",
+    "chapter": 4,
+    "title": "C&DH, Termal ve Yapı: Sinir Sistemi ve İskelet",
+    "text": "Uydunun beyni komut ve veri işleme birimidir: uçuş yazılımı sensörleri okur, yükü yönetir, telemetri paketlerini hazırlar ve komutları uygular. Veri yolları genellikle UART, CAN, RS-485 veya SpaceWire gibi standartlar üzerinden kurulur; her cihazın kendi adresi ve zamanlaması vardır. Termal kontrol, ısıyı güneşten ve elektronikten gölgeye taşıyan ısı boruları, radyatör yüzeyler, çok katmanlı izolasyon örtüleri ve dirençli ısıtıcılarla yapılır. Yapı ise alüminyum petek panellerle hafif ve rijit bir iskelet kurar; fırlatma yüklerini taşırken bileşenleri hizada tutar. Bu dört disiplin birlikte, küçük bir kutunun uzayda yıllarca çalışmasını sağlar. Tasarımda her alt sistem diğerinin ısısına, gücüne ve veri trafiğine etki eder; bu yüzden uydu mühendisliği sıkı bir sistem entegrasyonu disiplinidir."
+  },
+  {
+    "id": "ch05-s1",
+    "chapter": 5,
+    "title": "Link Bütçesi: Güç Nereye Gidiyor?",
+    "text": "Uydu haberleşmesi bir güç muhasebesidir. Verici uydu, gücünü bir antenle tek bir yöne yükseltir; buna etkin izotropik yayılan güç, yani EIRP denir. Sinyal uzayda ilerlerken serbest uzay yol kaybıyla zayıflar; bu kayıp frekansın karesi ve mesafenin karesiyle artar. Yer istasyonunda sinyal, kazançlı bir çanak antenle toplanır ve alıcı sistemin gürültüsüyle karşılaştırılır; bu oran G bölü T, yani anten kazancının sistem gürültü sıcaklığına oranıdır. Taşıyıcı-gürültü yoğunluğu C bölü N sıfır, EIRP eksi yol kaybı artı G bölü T artı 228 virgül 6 desibel ile hesaplanır. Bu tek satır, tüm link bütçesinin omurgasıdır. Her aşamada kayıpları ve kazançları aynı birimde toplamak, tasarımın en sağlam alışkanlığıdır."
+  },
+  {
+    "id": "ch05-s2",
+    "chapter": 5,
+    "title": "Parabol Anten: Kazanç, EIRP ve G/T",
+    "text": "Parabol anten, gelen düzlem dalgayı odaktaki besleme noktasında toplar; verici olarak da odaktaki beslemeyi paralel bir demete dönüştürür. Kazancı, çanak çapının dalga boyuna oranıyla büyür: G yaklaşık verim çarpı pi çarpı D bölü lambda’nın karesidir. Örneğin 12 gigahertzte 2,4 metre çapında bir çanak, yüzde 65 verimle yaklaşık kırk sekiz desibel kazanç verir; hüzme genişliği ise yaklaşık bir derecenin altındadır. EIRP, verici gücü artı anten kazancı eksi besleme kaybıdır. G bölü T ise alıcı çanak kazancının sistem gürültü sıcaklığına bölümüdür. Büyük çanak hem daha çok kazanç hem daha dar hüzme demektir. Aynı çanak daha yüksek frekansta çalıştığında dalga boyu küçüldüğü için kazancı ve hüzme keskinliği belirgin biçimde artar."
+  },
+  {
+    "id": "ch05-s3",
+    "chapter": 5,
+    "title": "Serbest Uzay Kaybı ve Gürültü Tabanı",
+    "text": "Serbest uzay yol kaybı kulağa enerji kaybı gibi gelse de aslında ışımanın küresel yayılmasından doğan geometrik bir seyrelmedir. Güç, uzaklığın karesiyle ters orantılı olarak dört pi r karelik küre yüzeyine yayılır; dalga boyu küçüldükçe aynı kazanç için daha büyük elektriksel açıklık gerekir. Formül pratikte 92 virgül 45 artı 20 log d kilometre artı 20 log f gigahertz olarak yazılır. Alıcı tarafında ise her direnç termal gürültü üretir: N sıfır eşittir k çarpı T, burada k Boltzmann sabitidir ve 290 kelvinde eksi 174 desibel milivat bölü hertz’e karşılık gelir. Yol kaybı ile gürültü tabanı arasındaki fark, sinyalin duyulabilirliğini belirler. Bu yüzden alıcı kazancı ile gürültü sıcaklığı hep birlikte düşünülür."
+  },
+  {
+    "id": "ch05-s4",
+    "chapter": 5,
+    "title": "Yağmur, Bulut ve Atmosfer",
+    "text": "On gigahertz üzerindeki frekanslarda atmosferin en büyük düşmanı sudur. Yağmur damlaları, dalga boyuna yaklaşan boyutlarıyla sinyali hem soğurur hem saçar; özgül zayıflama, yağış şiddetinin üssüyle artar: gama eşittir k çarpı R üssü alfa. 12 gigahertzte şiddetli bir yağış metrede birkaç desibel kayba yol açabilirken, 20 gigahertzte bu değer kat kat büyür. Sinyalin atmosferde kat ettiği yol elevasyon açısı düştükçe uzar; bu yüzden yer istasyonları yüksek elevasyon açılarını tercih eder. Link tasarımında yağmur marjı, yılın belirli bir yüzdesinde bağlantının kesilmemesi için ayrılan ek desibeldir. Düşük frekanslı yedek kanallar veya adaptif kodlama bu marjı yönetir. Yağışın yanında bulut, sis ve su buharı da özellikle yüksek frekanslarda ek zayıflama yaratır."
+  },
+  {
+    "id": "ch05-s5",
+    "chapter": 5,
+    "title": "LEO mu GEO mu? Gecikme ve Kapsama",
+    "text": "Haberleşme uyduları çoğunlukla iki uçta toplanır. Jeostasyoner bir uydu 35.786 kilometre uzaktadır; Dünya’dan bakınca sabit durur, üç uydu neredeyse kutuplar hariç tüm yerküreyi kapsar, ancak sinyalin gidiş-dönüşü en az iki yüz otuz dokuz milisaniye sürer. Alçak yörüngeli bir uydu ise 550 kilometrede, gecikmeyi birkaç milisaniyeye indirir ve daha güçlü sinyal görür; fakat dakikalar içinde geçip gider, bu yüzden dünya çapında yüzlerce uydudan oluşan bir takımyıldız ve yer istasyonları arasında hızlı geçiş gerekir. Günümüzde fibere rakip olan alçak yörünge takımyıldızları bu ödünleşimi hız ve kapsama lehine çevirmiştir. Orta yörüngedeki GPS uyduları ise gecikme ile kapsama arasında bir denge kurar; 20.200 kilometreden gelen sinyal yaklaşık yetmiş milisaniyede ulaşır."
+  },
+  {
+    "id": "ch06-s1",
+    "chapter": 6,
+    "title": "DVB-S2: Uydunun Ortak Dili",
+    "text": "Uydu yayıncılığının ortak dili DVB-S2 standardıdır. Bu standart, veriyi önce ileri hata düzeltme kodlarıyla korur, sonra QPSK, 8PSK, 16APSK veya 32APSK gibi kademeli modülasyonlardan birine eşler. Her modülasyon-kod çifti, yani MODCOD, farklı bir veri hızı ile dayanıklılık arasında seçim sunar. Düşük kademe kapalı havada bile çalışır; yüksek kademe daha çok bit taşır ama daha iyi bir taşıyıcı-gürültü oranı ister. Çerçeve yapısı, pilot semboller ve dar yuvarlanma faktörü sayesinde alıcı taşıyıcıyı ve zamanlamayı güvenle kilitler. DVB-S2X ise daha ince kademeler, daha büyük takımyıldızlar ve geniş bantlı yüksek verim modlarıyla bu aileyi genişletir. Alıcılar sinyal kalitesini izleyip hangi kademenin güvenle çözülebileceğini sürekli yeniden değerlendirir."
+  },
+  {
+    "id": "ch06-s2",
+    "chapter": 6,
+    "title": "LDPC: Shannon Sınırına Yarım Desibel",
+    "text": "Hata düzeltme kodlarının büyük hedefi, Shannon sınırına mümkün olduğunca yaklaşmaktır. Düşük yoğunluklu denetim kodları, yani LDPC, seyrek bağlantılı bir çizge üzerinde çalışır. Kodun her denetim düğümü, ona bağlı bitlerin toplamının çift parite tutmasını ister; her bit düğümü ise denetimlerden gelen güven mesajlarını birleştirir. Alıcı, gürültülü kanaldan gelen yumuşak kararlarla başlayıp bu mesajları onlarca tur boyunca iki yönlü geçirir. Her turda hatalı bitlerin güveni artar ve çoğu zaman bir desibel içinde kalan bir açıklıkla hatasız çözüme ulaşılır. Uyduda bu yüzden LDPC ve BCH kodları birlikte kullanılır. Bu yüzden aynı anda iki farklı kod ailesi kullanılır: iç kod hataları düzeltir, dış kod ise kalan seyrek hataları yakalar."
+  },
+  {
+    "id": "ch06-s3",
+    "chapter": 6,
+    "title": "Yayılı Spektrum ve CDMA: Gürültünün Altında",
+    "text": "Bazen sinyal gürültü tabanının altında kalır ve yine de kurtarılabilir. Yayılı spektrum tekniğinde veri, çok daha hızlı bir çip dizisiyle çarpılarak geniş bir banda yayılır; böylece güç yoğunluğu gürültünün altına iner. Alıcı aynı çip dizisini bilerek sinyali yeniden topladığında, istenen sinyal dar bir tepeye yoğunlaşırken gürültü geniş bantta dağılmış kalır. İşleme kazancı, çip hızının veri hızına oranıdır; örneğin iki yüz elli altı kat yayma, yirmi dört desibel ek kazanç demektir. GPS’in C/A kodu ve birçok kurtarma uydusunun telekomutu bu ilkeyle çalışır. CDMA sistemlerinde birden çok kullanıcı farklı kodlarla aynı bandı aynı anda paylaşır. Bu kazanç, düşük güçlü bir sinyalin dar bantta yeniden gürültüden ayrılmasını mümkün kılar."
+  },
+  {
+    "id": "ch06-s4",
+    "chapter": 6,
+    "title": "Adaptif Kodlama: Yağmura Uyum Sağlamak",
+    "text": "Uydu kanalı bulutsuz havada güçlüyken yağmur bulutuyla bir anda zayıflayabilir. Adaptif kodlama ve modülasyon, alıcının ölçtüğü taşıyıcı-gürültü oranına bakarak vericiyi atmosferik koşullara göre ayarlar. Hava bozulduğunda sistem 32APSK gibi yüksek verimli bir kademeden QPSK’nın dayanıklı kademesine düşer; böylece bağlantı tamamen kopmaz. Yağmur geçtiğinde ise kademeyi yükselterek kapasiteyi geri kazanır. Bu geri besleme döngüsü, uydu modemlerinin standart bir özelliğidir. Yeni nesil uydularda bu karar saniyeler hatta milisaniyeler içinde verilir; böylece kullanıcı yağmurda kesinti yerine yalnızca daha yavaş bir bağlantı hisseder. Hava ölçümü yer istasyonunda yapılır ve geri dönüş kanalıyla uyduya bildirilir; böylece kapalı çevrim bir kontrol sağlanır ve yağmurda bile veri akışı sürer."
+  },
+  {
+    "id": "ch07-s1",
+    "chapter": 7,
+    "title": "Parabol Aynanın Fiziği",
+    "text": "Yer istasyonunun kalbi parabolik çanak antenidir. Bir paraboloitin her noktası, odaktan gelen ışınları yansıtarak eksene paralel bir demete dönüştürür; tersine, uzaktan gelen düzlem dalgaları da tek bir odak noktasında toplar. Bu geometrik özellik sayesinde çanak, sinyali temiz bir hüzme olarak yönlendirir ve çok yüksek kazanç sağlar. Çanağın odak uzaklığının çapına oranı, besleme düzenini ve yan lobları belirler. Yüzey hassasiyeti dalga boyunun küçük bir kesri kadar olmalıdır; bu yüzden yüksek frekanslı Ka bant antenleri çok daha pürüzsüz ve dikkatle hizalanmış yüzeyler ister. Rüzgâr ve ısıl esneme de hüzmenin kaymasına yol açabilir. Ayrıca çanak yüzeyinin yan lobları, komşu uydulardan gelen girişimi bastıracak kadar düşük tutulmalıdır."
+  },
+  {
+    "id": "ch07-s2",
+    "chapter": 7,
+    "title": "LNB, BUC ve G/T: Alıcıyı Sessizleştirmek",
+    "text": "Antenin odağında iki önemli cihaz oturur. Alçak gürültülü blok dönüştürücü, yani LNB, gelen çok yüksek frekanslı zayıf sinyali birkaç desibel gürültüyle yükseltip koaksiyel kablonun taşıyabileceği L bandına, yaklaşık 950 ile 2150 megahertz arasına indirir. Verici yönde ise blok yükselteç dönüştürücü, yani BUC, modemden gelen L bandı sinyalini yukarı frekansa çevirip yükseltir ve çanağa gönderir. Alıcının başarısı G bölü T ile ölçülür: anten kazancının, sistemin toplam gürültü sıcaklığına oranı. LNB’nin gürültü sıcaklığı, kablo ve alıcı kayıpları bu toplama girer. Bu yüzden büyük anten kadar sessiz bir alıcı zinciri de link bütçesini doğrudan kurtarır. Böylece gökyüzünden gelen birkaç pikovatlık sinyal, dinlenebilir bir seviyeye taşınır."
+  },
+  {
+    "id": "ch07-s3",
+    "chapter": 7,
+    "title": "RF Zinciri: Modemden Çanağa",
+    "text": "Bir yer istasyonunun sinyal zinciri iki yönlü çalışır. Aşağı yönde çanak, alınan mikrodalga sinyali odağa odaklar; LNB onu yükseltip L bandına çevirir ve koaksiyel kablo üzerinden modem odasına taşır. Modem sinyali sayısallaştırır, taşıyıcı ve zamanlamayı kilitler, ileri hata düzeltmesini çözer ve veri paketlerini çıkarır. Yukarı yönde modem veriyi modüle eder, BUC onu yukarı frekansa çevirip güçlendirir ve dalga kılavuzu üzerinden çanağın beslemesine gönderir. Her bağlantı noktasında kayıp ve yansıma vardır; bu yüzden yüksek frekanslarda dalga kılavuzları kısa ve düzgün tutulur, konnektörler sıkıca yalıtılır. Doğru polarizasyon hizalaması da sinyal kalitesini belirler. Sistemdeki her desibel kayıp, yağmur marjından doğrudan çalar; bu yüzden ölçüm ve bakım düzenli yapılır."
+  },
+  {
+    "id": "ch07-s4",
+    "chapter": 7,
+    "title": "Takip: Azimut, Elevasyon ve Kutup Koordinatları",
+    "text": "Alçak yörüngeli bir uydu gökyüzünde sabit durmaz; bir geçiş boyunca ufuktan doğar, yükselir ve birkaç dakika içinde batar. Yer istasyonu bu hareketi iki açıyla izler: kuzeyden saat yönünde ölçülen azimut ve ufuk düzleminden yukarı ölçülen elevasyon. TLE verisinden hesaplanan bu açı değerleri, anten sürücüsüne sürekli komut olarak gider. Çanak, öngörülen konuma yönelirken küçük bir koni taraması veya tek darbelik takip yan loblardaki sapmayı düzeltir. En yüksek elevasyon anındaki geçiş en kısa yolu ve en güçlü sinyali verir. Bir geçişin başlangıcına AOS, en yüksek noktasına TCA, bitişine LOS denir. Modern istasyonlar aynı anda birden fazla uyduyu izleyebilmek için birden çok anten ve hızlı sürücülerle donatılır."
+  },
+  {
+    "id": "ch07-s5",
+    "chapter": 7,
+    "title": "SDR Alıcı: Sinyali Yazılıma İndirmek",
+    "text": "Yazılım tanımlı radyo, geleneksel alıcının analog zincirini olabildiğince kısaltıp işlemenin çoğunu yazılıma taşır. Antenden gelen sinyal LNB ile güçlendirilip L bandına indirilir; ardından hızlı bir analog-sayısal dönüştürücü sinyali örnekler. Sayısal akış bilgisayara ulaşır ve orada filtrelenir, karıştırılır, Doppler kayması düzeltilir, demodüle edilir ve çözülür. Bir spektrum yazılımı, sinyalin su altı şelalesi gibi kayan izini gösterir; uydu geçerken bu iz bir S eğrisi çizer. Açık kaynaklı araçlar sayesinde öğrenciler küçük bir çanak ve SDR kartıyla gerçek uydu telemetrisini dinleyebilir ve çözebilir. Örnekleme hızı ve kazanç ayarları doğru seçildiğinde, küçük bir antenle bile telemetri paketleri net biçimde okunabilir ve uydunun sağlığı izlenebilir."
+  },
+  {
+    "id": "ch08-s1",
+    "chapter": 8,
+    "title": "Telemetri: Uydunun Nabzı",
+    "text": "Telemetri, uydunun yer istasyonuna düzenli aralıklarla gönderdiği sağlık raporudur. Sıcaklıklar, batarya gerilimi ve akımı, güneş paneli üretimi, tutum açıları, mod bilgisi, bellek kullanımı ve arıza sayaçları gibi yüzlerce ölçüm kısa paketlere paketlenir. Uydular yaygın olarak CCSDS uzay paketi standardını kullanır: her paketin başında cihaz kimliği, sıra numarası ve uzunluk alanı bulunan sabit bir başlık yer alır. Paketler yer istasyonunda ayrıştırılır, zaman damgalarıyla birlikte arşive yazılır ve mühendislerin ekranlarındaki canlı grafiklere akar. Bir telemetri eğrisindeki beklenmedik sıçrama, henüz arıza büyümeden önce haber veren ilk işarettir. Arşivdeki uzun dönemli eğilimler, güneş panelinin yaşlanması veya batarya kapasitesinin azalması gibi yavaş değişimleri de erkenden görünür kılar."
+  },
+  {
+    "id": "ch08-s2",
+    "chapter": 8,
+    "title": "Telekomut: Doğru İşaret, Doğru Yetki",
+    "text": "Telekomut, yerden uyduya gönderilen ve uydunun bir eylemini başlatan komuttur: bir ısıtıcıyı açmak, bir yükü devreye almak, bir yazılım parametresini değiştirmek veya güvenli moda geçmek. Bu komutlar yanlışlıkla veya kötü niyetle uygulanırsa görev kaybedilebilir; bu yüzden her komut paketi sıkı denetimlerden geçer. Alıcı uydu önce çerçeve yapısını ve hata denetim kodunu doğrular, ardından komutun yetkili kaynaktan gelip gelmediğini kontrol eder. Bazı sistemler kimlik doğrulama ve şifreleme kullanır, bazıları ise kritik komutları iki adımlı onayla veya ikili komutla gönderir. Geçersiz komutlar reddedilir ve olay günlüğüne yazılır. Uydu, sadece beklediği ve izin verdiği komutları çalıştırır. Bazı görevlerde komut dizileri önceden yüklenir ve uydu bunları zamanı gelince sırayla uygular."
+  },
+  {
+    "id": "ch08-s3",
+    "chapter": 8,
+    "title": "FDIR: Arızayı Fark Et, Güvenli Moda Geç",
+    "text": "Uzayda bir sensör bozulabilir, bir bellek biti ters dönebilir ya da bir güç hattı kısa devre yapabilir. FDIR, yani arıza algılama, yalıtma ve kurtarma, uydunun kendi kendini tedavi etme mekanizmasıdır. Uçuş yazılımı telemetriyi sürekli izler; bir değer eşiği aştığında veya bir görev zamanında gelmediğinde arızayı algılar. Ardından şüpheli cihazı kapatıp yedek hattı devreye alır ya da tüm yükleri kapatıp güvenli moda geçer. Güvenli modda güneş panelleri güneşe döner, batarya korunur ve yer istasyonuyla temas beklenir. Deneyimli ekipler her olası arıza için önceden yazılmış kurtarma senaryolarını test eder. Güvenli moddan çıkış genellikle yer ekibinin komutuyla ve dikkatli bir adım adım doğrulamayla yapılır."
+  },
+  {
+    "id": "ch08-s4",
+    "chapter": 8,
+    "title": "Uçuş Yazılımı: Zamanlayıcı, Watchdog, Yedeklilik",
+    "text": "Uçuş yazılımı, uydunun gerçek zamanlı işletim sistemi üzerinde çalışan ve zamanı milisaniyelerle yöneten katmandır. Sensör okuma, kontrol hesabı, telemetri paketleme ve komut işleme görevleri belirli periyotlarla çalışan görevler olarak zamanlanır. Bir watchdog zamanlayıcısı, ana döngü zamanında beslenmezse sistemi otomatik olarak yeniden başlatır. Kritik işlevler için yedekli bellek, hata düzelten kodlar ve iki bağımsız işlemci kullanılabilir. Yazılım yörüngede güncellenebilir; ancak güncelleme paketi imzalıdır ve iki yedek kopyadan birine yazılır. Uçuş yazılımı hatası, donanım arızasından daha sinsi olabilir; bu yüzden testleri yer benzeri donanımlarda yapılır. Yer benzeri test düzenekleri, sensörleri ve arızaları gerçek zamanlı taklit ederek yazılımın her dalını yörüngeye çıkmadan önce sınar."
+  },
+  {
+    "id": "ch09-s1",
+    "chapter": 9,
+    "title": "TLE ve SGP4: Yörüngeyi İndirmek",
+    "text": "Bir uydunun gelecekteki konumunu kestirmek için önce onun yörünge elemanlarını bilmek gerekir. İki Satırlı Eleman kümesi, yani TLE, uydunun ortalama hareketini, eğimini, çıkış düğümü açıklığını, eksantrikliğini, perijee argümanını ve ortalama anomalisini iki yoğun metin satırında saklar. Bu elemanlar bir referans zamana aittir ve Dünya’nın basıklığı ile atmosfer sürüklemesi gibi bozucuları içeren SGP4 modeliyle ileriye taşınır. Yer istasyonu, kendi konumunu da hesaba katarak uydunun azimut ve elevasyonunu zamanın fonksiyonu olarak hesaplar. TLE güncelliğini yitirdikçe hata büyür; bu yüzden operatörler düzenli olarak yeni eleman kümeleri yayımlar. TLE’ler kamuya açık katalog servislerinden indirilebilir; ancak askeri ya da hassas uyduların elemanları genellikle paylaşılmaz veya kısıtlanır."
+  },
+  {
+    "id": "ch09-s2",
+    "chapter": 9,
+    "title": "Geçiş Geometrisi: AOS, TCA, LOS",
+    "text": "Bir uydu geçişi, uydunun yer istasyonunun ufuk düzleminden yükselip tekrar batmasıdır. Geometri iki yarıçap ve bir üçgenle anlatılır: Dünya’nın yarıçapı, uydunun yörünge yarıçapı ve istasyonun ufuk çizgisi. Ufuk çizgisi, uydunun görülebildiği en büyük merkez açıyı belirler; irtifa arttıkça bu açı ve dolayısıyla tek geçişte görülen süre büyür. Geçiş üç kritik anla özetlenir: AOS, yani sinyalin ilk duyulduğu an; TCA, yani en yüksek elevasyon ve en kısa menzil anı; LOS, yani sinyalin kaybolduğu an. Elevasyon maskesi düşük tutulursa geçiş uzar ama atmosfer ve binalar sinyali daha çok bozar. Yer istasyonları genellikle on derece civarında bir elevasyon maskesi kullanır; daha düşük açılarda binalar, ağaçlar ve atmosferik soğurma sinyali keser."
+  },
+  {
+    "id": "ch09-s3",
+    "chapter": 9,
+    "title": "Doppler Eğrisi: Yaklaşan ve Uzaklaşan Uydu",
+    "text": "Uydu yaklaşırken yaydığı radyo dalgaları sıkışır, uzaklaşırken gerilir; bu frekans kaymasına Doppler etkisi denir. Kayma miktarı, uydunun yer istasyonuna göre radyal hızıyla doğru orantılıdır: f D eşittir eksi radyal hız bölü ışık hızı çarpı taşıyıcı frekans. Alçak yörüngede radyal hız saniyede yedi kilometreye yaklaşabilir; bu, 437 megahertzte yaklaşık on bir kilohertzlik, 12 gigahertzte ise üç yüz kilohertzlik bir kayma demektir. Geçiş boyunca kayma pozitiften sıfıra, sonra negatife doğru S harfi çizer. Alıcı bu eğriyi önceden kestirip taşıyıcıyı kaydırarak pahalı bir frekans arama döngüsünden kurtulur. Alıcı yazılımı, bu eğriyi TLE’den önceden hesaplayarak yerel osilatörü zamanla uyumlu biçimde kaydırır ve kilidi korur. Bu işleme Doppler ön-düzeltmesi denir."
+  },
+  {
+    "id": "ch09-s4",
+    "chapter": 9,
+    "title": "Erişim Penceresi ve İndirme Planı",
+    "text": "Bir yer istasyonu ile uydu arasındaki her geçiş sınırlı bir erişim penceresidir; bu pencerede ne kadar veri indirebileceğiniz bağlantı hızıyla sürenin çarpımına bağlıdır. Örneğin saniyede elli megabit hızında sekiz dakikalık bir geçişte yaklaşık iki virgül dört gigabayt veri aktarılabilir. Birden çok yer istasyonu ve uydu içeren bir takımyıldızda görev planlayıcı, geçişleri çakışmayacak ve uydunun batarya ile termal sınırlarını aşmayacak biçimde çizelgeler. Geçiş sırasında veri öncelik sırasına konur: önce telemetri ve acil olaylar, sonra bilimsel veya görüntü verisi. İyi bir çizelge, kıt geçiş dakikalarını en değerli veriye ayırır. Yerkürenin büyük bölümü denizlerle kaplı olduğundan, yörüngedeki uydular verilerini genellikle bekletip yer istasyonu görüşüne girdiklerinde toplu olarak indirir."
+  },
+  {
+    "id": "ch10-s1",
+    "chapter": 10,
+    "title": "Trilaterasyon: Dört Küre, Tek Nokta",
+    "text": "Bir GPS alıcısı aslında çok basit bir geometri sorusu çözer: bilinen konumlardaki uydulara olan uzaklıklarım neyse, bunların kesiştiği nokta benim konumumdur. Her uydu, sinyalini tam olarak bilinen bir zamanda ve kodla yayar; alıcı sinyalin varış zamanını ölçer ve ışık hızıyla çarparak sözde menzili bulur. Ancak alıcının saati ucuz bir kuvars osilatördür ve uyduların atomik saatleriyle senkron değildir. Bu ortak saat hatası, yani saat sapması, dördüncü bir bilinmeyen olarak denklemlere girer. Üç uydu iki boyutlu konumu ve zamanı belirlemeye çalışırken, dördüncü uydu dört bilinmeyenli dört denklemi çözülebilir kılar. Dört kürenin yüzeyi uzayda tek bir noktada kesişir; alıcı bu kesişimi sayısal yineleme yöntemleriyle saniyenin kesirleri içinde çözer."
+  },
+  {
+    "id": "ch10-s2",
+    "chapter": 10,
+    "title": "Kod ve Taşıyıcı: Zamanı Ölçmek",
+    "text": "GPS sinyali iki katmanlı bir ölçüm sunar. Kod katmanında uydu, saniyede bir milyon yirmi üç bin çipten oluşan ve her uyduya özgü bir C/A kodu yayar; bir çipin havadaki uzunluğu yaklaşık iki yüz doksan üç metredir. Alıcı yerel kodunun kopyasını kaydırarak en yüksek korelasyon tepesini bulur ve sinyalin gecikmesini ölçer. Taşıyıcı katmanında ise 1575,42 megahertzlik L1 dalgasının fazı izlenir; dalga boyu yalnızca on dokuz santimetredir ve faz ölçümü milimetre mertebesinde gürültü sağlar. Taşıyıcı fazının başlangıç belirsizliğini çözmek için RTK gibi teknikler kullanılır. Böylece kod sağlam bir mutlak konum, taşıyıcı ise yüksek hassasiyet verir. İki ölçüm birlikte kullanılarak hem ilk konum kilidi hem de yüksek hassasiyetli izleme elde edilir."
+  },
+  {
+    "id": "ch10-s3",
+    "chapter": 10,
+    "title": "Yörünge Geometrisi ve DOP",
+    "text": "Uyduların gökyüzündeki dağılımı, konum hatasının yönüne ve büyüklüğüne doğrudan etki eder. Hepsi aynı yönde kümelenmiş dört uydudan oluşan bir geometri, ölçüm gürültüsünü büyütür; gökyüzüne geniş yayılmış uydular ise hatayı küçültür. Bu etkiyi ölçmenin yolu DOP, yani seyreltme faktörüdür. Geometri matrisinin tersinden hesaplanan HDOP yatay, VDOP dikey, PDOP üç boyutlu konum ve TDOP zaman belirsizliğini büyütme katsayısıdır. DOP değeri bire yakınsa geometri mükemmeldir; beşin üzeri zayıf, onun üzeri kötü kabul edilir. Alıcılar düşük DOP’lu uyduları seçer ve yüksek DOP uyarısı verir. Bugünkü GPS, 55 derece eğimli altı yörünge düzleminde yirmi dörtten fazla uyduyla sürekli iyi bir geometri sağlar. Alıcı, yükselti açısı düşük uyduların gürültülü ölçümlerini ayıklar."
+  },
+  {
+    "id": "ch10-s4",
+    "chapter": 10,
+    "title": "Hata Kaynakları: İyonosferden Çoklu Yola",
+    "text": "Sözde menzil ölçümleri birkaç hata kaynağıyla kirlenir. İyonosferdeki serbest elektronlar radyo sinyalini geciktirir; bu gecikme gündüz ve güneş lekesi etkinliğine göre değişir ve çift frekansla büyük ölçüde giderilebilir. Troposferdeki su buharı da birkaç metre ek gecikme yaratır ve modellerle düzeltilir. Binalar, zemin ve sudan yansıyan sinyaller çoklu yol hatasına yol açar; alıcı anteni bu yansımaları bastıracak biçimde tasarlanır. Uydu saati ve yörünge kestirim hataları ise yayımlanan düzeltmelerle azaltılır. SBAS gibi bölgesel düzeltme sistemleri metre altı, RTK ve PPP gibi teknikler ise santimetreden birkaç desimetreye kadar doğruluk sağlar. Düzeltme teknikleri farklı altyapı gerektirir: SBAS uydu tabanlıdır, RTK yerel bir referans istasyonu ister, PPP ise küresel modeller ve hassas yörünge ürünleriyle çalışır."
+  },
+  {
+    "id": "ch11-s1",
+    "chapter": 11,
+    "title": "CubeSat Standardı: 1U, 3U, 6U, 12U",
+    "text": "CubeSat fikri, küçük uyduları ortak bir mekanik ve elektriksel standarda oturtarak fırlatmayı ucuzlatmaktan doğdu. 1999’da Cal Poly ve Stanford’un başlattığı tanımla bir ünite, yani 1U, 10 santimetre kenar uzunluğunda bir küp ve en fazla 1,33 kilogram kütledir. Üç ünite, yani 3U, 10 çarpı 10 çarpı 34 santimetre ölçülerindedir ve kütlesi en fazla 4 kilogram olabilir. Daha büyük 6U ve 12U platformlar da aynı standart ailesinde tanımlanmıştır. Standart; rayların kesitini, kütle merkezini, çıkış anahtarını ve fırlatıcıya uyumu belirler. Böylece farklı ülkelerde yapılan uydular aynı tüpe, aynı fırlatma aracına sığabilir. Standart ayrıca metal rayların yüzey pürüzlülüğünü, elektriksel kapatma anahtarını ve antenlerin fırlatma sırasında katlı kalmasını da düzenler."
+  },
+  {
+    "id": "ch11-s2",
+    "chapter": 11,
+    "title": "CubeSat’in İçi: Yığın, Kart, Anten",
+    "text": "Bir CubeSat, birbirine cıvatalanmış ince baskılı devre kartları yığınıdır. En altta güç düzenleme sistemi, güneş hücrelerinden gelen gerilimi aküleri ve yükleri besleyecek raylara çevirir. Hemen üstünde uçuş bilgisayarı, sensör kartı ve haberleşme alıcı-vericisi bulunur. Tutum için küçük manyetometreler, güneş sensörleri, tepki çarkları veya manyetotorquerler kullanılır. Yük için kamera, radyo alıcısı veya bilimsel bir sensör eklenir. Dış yüzeylere yapıştırılan güneş hücreleri gövdeyi kaplar; katlanan antenler fırlatmadan sonra açılır. Tüm bu sistemler 10 santimetrelik bir kesite sığarken ısı, güç ve veri yolları dikkatle paylaşılır. Isı, küçük kutuda hızla birikir; bu yüzden güç düzenleyiciler ve radyo yükselteçleri uygun termal yollarla gövdeye bağlanır ve aşırı sıcaklığa karşı korunur."
+  },
+  {
+    "id": "ch11-s3",
+    "chapter": 11,
+    "title": "Fırlatmaya Nasıl Biner? P-POD ve Ride-Share",
+    "text": "CubeSat’ler genellikle tek başına fırlatılmaz; büyük bir roketin üzerinde ikincil yük olarak, yani ride-share anlaşmasıyla uzaya çıkar. Uydular, P-POD veya benzeri tüp biçimli fırlatıcıların içine yan yana dizilir. Fırlatıcı tüpün kapağı açıldığında bir yay, uyduyu raylar üzerinden saniyede birkaç metre hızla iter; uydu güvenli bir uzaklaşma hızıyla ana araçtan ayrılır. Uluslararası Uzay İstasyonu’ndan yapılan fırlatmalarda robot kol veya küçük bir hava kilidi kullanılır. Ayrıldıktan sonra uydu bir süre serbestçe takla atar; antenler açılır, güneş panelleri güneşe yönelir ve ilk telemetri gönderilir. Fırlatma şirketleri birden çok müşterinin uydusunu aynı tüpe yerleştirir ve her birini farklı zamanlarda ya da sırayla serbest bırakır; bu da yörünge yüksekliği ve eğimini ana göreve bağımlı kılar."
+  },
+  {
+    "id": "ch11-s4",
+    "chapter": 11,
+    "title": "Üniversite Takımları ve Yeni Uzay Ekosistemi",
+    "text": "CubeSat standardı uzayı yalnızca devletlerin ve büyük şirketlerin tekelinden çıkardı. 2003’te fırlatılan DTUsat ve Tokyo Teknoloji Enstitüsü’nün CUTE-1’i ilk öğrenci CubeSat’leri oldu; ardından Danimarka’nın AAUSAT serisi, Almanya’nın COMPASS-1’i ve Türkiye’nin ITUpSAT1’i gibi yüzlerce üniversite uydusu geldi. Öğrenciler gerçek bir uzay görevinin tüm aşamalarını yaşadı: tasarım, test, fırlatma, yer istasyonu ve veri analizi. Aynı standart, Planet Labs’ın görüntüleme takımyıldızlarından iletişim göstericilerine kadar ticari yeni uzay şirketlerinin de temelini attı. Küçük ekipler artık birkaç yılda yörüngeye ulaşabiliyor. Üstelik açık kaynaklı tasarım dosyaları, düşük maliyetli sensörler ve üniversite yer istasyonları sayesinde bilgi paylaşımı hızlanır; bir takımın öğrendiği ders yeni nesil görevlerin tasarımına doğrudan aktarılır. Bu topluluk kültürü, yeni uzay ekosisteminin en güçlü yakıtıdır."
+  },
+  {
+    "id": "ch11-s5",
+    "chapter": 11,
+    "title": "Maliyet, Erişim ve Yörünge Sorumluluğu",
+    "text": "Küçük uyduların maliyeti geleneksel büyük platformlara göre birkaç mertebe daha düşüktür; çünkü hazır ticari bileşenler, ortak fırlatma ve standart arayüzler kullanılır. Bir üniversite 3U uydusu birkaç yüz bin dolar mertebesinde bütçeyle geliştirilebilirken, büyük bir jeostasyoner uydu yüz milyonlarca dolara ulaşabilir. Ancak bu erişimin bir bedeli vardır: binlerce küçük uydu, alçak yörüngede çarpışma ve enkaz riskini büyütür. Uluslararası kurallar, görev ömrünün sonunda uyduların pasif olarak atmosferde yanmasını veya güvenli bir mezarlık yörüngesine taşınmasını ister. Yeni düzenlemeler alçak yörüngede beş yıl içinde yörüngeden çıkmayı zorunlu kılmaktadır. Örneğin üniversite uyduları çoğunlukla birkaç yıl içinde tasarlanıp fırlatılır; ticari takımyıldızlar ise tek seferde onlarca uyduyu aynı üretim hattından çıkarır."
+  },
+  {
+    "id": "ch12-s1",
+    "chapter": 12,
+    "title": "Işık Hızı ve Mars: Derin Uzay Gecikmesi",
+    "text": "Derin uzay haberleşmesinin en acımasız sınırı ışık hızıdır. Dünya ile Mars arasındaki uzaklık, iki gezegenin eliptik yörüngelerindeki konumlarına göre yaklaşık 55 milyon ile 400 milyon kilometre arasında değişir. Bu yüzden bir sinyalin Mars’a tek yönlü yolculuğu üç ile yirmi iki dakika, gidiş-dönüş ise altı ile kırk dört dakika sürer. Mars’a iniş yapan bir aracı gerçek zamanlı joystick ile yönlendirmek imkânsızdır; komutlar önceden gönderilir, araç kendi kararlarını yerinde verir. NASA’nın Derin Uzay Ağı, üç kıtaya dağılmış büyük çanaklarla bu çok zayıf sinyalleri toplar ve görevlere kesintisiz bağlantı sağlar. Bu gecikme yüzünden derin uzay araçları otonom çalışacak biçimde tasarlanır; Dünya’daki ekipler ise telemetriyi dakikalar sonra görüp sonraki komutları buna göre planlar."
+  },
+  {
+    "id": "ch12-s2",
+    "chapter": 12,
+    "title": "Lazer Haberleşme: Işıkla Veri Taşımak",
+    "text": "Radyo dalgaları derin uzaya ulaşabilir ama veri hızları sınırlıdır. Lazer haberleşme, çok daha kısa dalga boylu ışıkla çalışır; aynı çanak çapında hüzme binlerce kat daha dardır ve bu sayede enerji çok daha verimli toplanır. NASA’nın DSOC deneyi, 2023’te 31 milyon kilometre uzaklıktan saniyede 267 megabite ulaşan bir optik bağlantı gösterdi. Bunun bedeli hassasiyettir: lazer hüzmesini yönlendirmek için son derece kararlı optik sistemler, foton dedektörleri ve bulutları aşabilen yer istasyonları gerekir. Gelecekte radyo ve optik bağlantıların birlikte kullanılması, Mars görevlerine yüksek çözünürlüklü video ve veri taşıyabilir. Optik terminal küçük bir teleskop, lazer verici ve hassas yönlendirme aynalarından oluşur; alıcı tarafta ise tek fotonları sayabilen dedektör dizileri kullanılır."
+  },
+  {
+    "id": "ch12-s3",
+    "chapter": 12,
+    "title": "Gezegenler Arası Yörünge ve Yerçekimi Desteği",
+    "text": "Gezegenler arası bir aracı Mars’a yalnızca doğrudan roketle fırlatmak çok pahalıdır. Bunun yerine Dünya’nın kendi yörüngesel hızından yararlanılır; Hohmann benzeri bir transfer yörüngesiyle Dünya’dan Mars’a yolculuk yaklaşık iki yüz altmış günde tamamlanır ve doğru fırlatma pencereleri yaklaşık her yirmi altı ayda bir açılır. Daha uzak hedeflere giden araçlar, gezegenlerin çekim alanını kullanarak yörünge değiştirir: buna yerçekimi desteği denir. Araç, gezegenin arkasından geçerken gezegenin yörünge enerjisinden bir miktar ödünç alır ve Güneş etrafındaki hızı artar. Voyager ve Cassini gibi misyonlar bu manevralarla onlarca yıllık yolculuklara çıkabildi. Bu pencereler kaçırılırsa bir sonraki fırsat için iki yıldan fazla beklemek gerekir; bu yüzden fırlatma takvimi gök mekaniğinin ritmine göre kurgulanır."
+  },
+  {
+    "id": "ch12-s4",
+    "chapter": 12,
+    "title": "Mega Takımyıldızlar ve Geleceğin Uyduları",
+    "text": "Son yıllarda alçak yörünge, tek tek büyük uyduların değil binlerce küçük uydudan oluşan takımyıldızların yörüngesi haline geldi. Starlink ve OneWeb gibi sistemler, birbirine lazer bağlantılarla örülmüş uydularla dünyanın her noktasına internet götürmeyi hedefliyor. 5G’nin uydu entegrasyonu, doğrudan telefona uydu servisi ve optik bağlantılar bu ağların bir sonraki adımı. Öte yandan yörünge enkazı, astronomi için ışık kirliliği ve frekans koordinasyonu yeni yönetişim soruları doğuruyor. Bir sonraki on yılda uzay haberleşmesi, yörüngedeki ağların yer altyapısını tamamladığı melez bir mimariye doğru ilerliyor. Uydular arası lazer bağlantılar, yer istasyonu olmadan veriyi yörüngede yönlendirmeyi mümkün kılar; böylece okyanusların ve kutupların üzerinde de kesintisiz bir ağ omurgası kurulabilir."
+  }
+]
