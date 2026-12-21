@@ -1,0 +1,211 @@
+{
+  "order": 17,
+  "title1": "SIFIRDAN",
+  "title2": "UYDUYA",
+  "name": "Sıfırdan Uyduya",
+  "short": "Uyduya",
+  "fullTitle": "Sıfırdan Uyduya — Yörüngeden Yer İstasyonuna",
+  "category": "Uydu & Uzay Haberleşmesi",
+  "track": "haberlesme",
+  "kicker": "YÖRÜNGEDEN YER İSTASYONUNA · UYDU SİSTEMLERİ",
+  "desc": "Bir cismi yörüngeye koymaktan yer istasyonunda sinyali çözmeye: Kepler yasaları, fırlatma, uzay ortamı, link bütçesi, TT&C, geçiş tahmini, GNSS, CubeSat ve derin uzay. Uydunun tüm zincirini gökyüzünde canlı izleyerek öğren.",
+  "blurb": "Yörüngeden yer istasyonuna: Kepler, link bütçesi, TT&C, geçiş tahmini, GNSS, CubeSat ve derin uzay.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "orbit",
+  "accent": "#6c8cff",
+  "accent2": "#5ad7e8",
+  "grad": [
+    "#b3c6ff",
+    "#4f70f0"
+  ],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan Uyduya kapağı: Dünya yörüngesinde LEO, GEO ve MEO uyduları, yer istasyonu çanağı ve yol haritası etiketleri",
+  "features": [
+    "Sesli anlatım",
+    "Karaoke altyazı",
+    "6 lab",
+    "KaTeX derinleşme"
+  ],
+  "cardStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "55",
+      "l": "sahne"
+    },
+    {
+      "v": "46 dk",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    }
+  ],
+  "modalStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "55",
+      "l": "sahne"
+    },
+    {
+      "v": "45:47",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    },
+    {
+      "v": "26",
+      "l": "soru"
+    },
+    {
+      "v": "180",
+      "l": "terim"
+    }
+  ],
+  "learn": [
+    "Kepler yasaları ve yörünge mekaniğiyle irtifa, hız ve periyodu hesaplamak",
+    "Uzay ortamı ve uydu alt sistemlerini (güç, AOCS, termal, C&DH) tanımak",
+    "Uydu link bütçesi, modülasyon/kodlama ve yer istasyonu antenlerini analiz etmek",
+    "TT&C, geçiş tahmini, TLE/SGP4 ve Doppler takibini uygulamak",
+    "GNSS konumlama, CubeSat tasarımı ve derin uzay haberleşmesini kavramak"
+  ],
+  "labs": [
+    "Yörünge & Kepler Simülatörü",
+    "Geçiş Tahmini & Yer İzi",
+    "Link Bütçesi & Yağmur Zayıflaması",
+    "Doppler Eğrisi & Alıcı",
+    "CubeSat Güç Bütçesi",
+    "GNSS Trilaterasyon & DOP"
+  ],
+  "extras": [
+    {
+      "k": "Derinleşme",
+      "v": "13 bölüm · KaTeX'li notlar"
+    },
+    {
+      "k": "Mini test",
+      "v": "26 açıklamalı soru"
+    },
+    {
+      "k": "Sözlük",
+      "v": "180 terimlik kategorili sözlük"
+    },
+    {
+      "k": "Tarihçe",
+      "v": "16 duraklı görselli zaman çizelgesi"
+    },
+    {
+      "k": "Anlatım",
+      "v": "45:47 Türkçe nöral ses · kelime bazlı altyazı"
+    },
+    {
+      "k": "Arşiv",
+      "v": "Wikimedia Commons'tan 16 gerçek fotoğraf"
+    }
+  ],
+  "chapters": [
+    {
+      "n": "00",
+      "t": "Uydu Neden Düşmez?",
+      "meta": "3 sahne · 02:21",
+      "sub": "Bir uydu düşmez; çünkü yatay hızı o kadar büyüktür ki Dünya’nın kavisli yüzeyi ondan aynı hızda kaçar."
+    },
+    {
+      "n": "01",
+      "t": "Yörünge Mekaniği",
+      "meta": "5 sahne · 04:02",
+      "sub": "Kepler’in gözlemlerinden Newton’un kütleçekimine: her yörünge altı sayı ve tek bir denklemle anlatılır.",
+      "lab": "Yörünge & Kepler Simülatörü"
+    },
+    {
+      "n": "02",
+      "t": "Fırlatma ve Yerleştirme",
+      "meta": "4 sahne · 03:18",
+      "sub": "Bir uyduyu yörüngeye koymak; roket denklemi, doğru pencere ve kusursuz bir ayrılma zinciridir."
+    },
+    {
+      "n": "03",
+      "t": "Uzay Ortamı",
+      "meta": "4 sahne · 03:11",
+      "sub": "Vakum, gölgede eksi yüz elli, güneşte artı yüz yirmi derece, radyasyon kuşakları ve yörünge çöpü: uydu burada hayatta kalır."
+    },
+    {
+      "n": "04",
+      "t": "Uydu Mimarisi",
+      "meta": "4 sahne · 03:22",
+      "sub": "Platform yükü taşır: güç üretir, yönünü bulur, ısıyı atar, komut dinler ve verisini işler.",
+      "lab": "CubeSat Güç Bütçesi"
+    },
+    {
+      "n": "05",
+      "t": "Uydu Haberleşmesi ve Link Bütçesi",
+      "meta": "5 sahne · 04:08",
+      "sub": "Mikrovat mertebesindeki bir sinyal milyonlarca kat kayba rağmen duyulur; çünkü her desibel hesaplanır.",
+      "lab": "Link Bütçesi & Yağmur Zayıflaması"
+    },
+    {
+      "n": "06",
+      "t": "Modülasyon ve Kodlama Uyduda",
+      "meta": "4 sahne · 03:19",
+      "sub": "Uyduda hız değil güvenilirlik kazanır: DVB-S2, LDPC, yayılı spektrum ve yağmura uyum sağlayan adaptif kodlama."
+    },
+    {
+      "n": "07",
+      "t": "Yer İstasyonu ve Antenler",
+      "meta": "5 sahne · 04:02",
+      "sub": "Uzaydaki zayıf sinyali toplayıp desibellerini geri kazandıran çanak, LNB, BUC ve SDR zinciri.",
+      "lab": "Geçiş Tahmini & Yer İzi"
+    },
+    {
+      "n": "08",
+      "t": "TT&C ve Uçuş Yazılımı",
+      "meta": "4 sahne · 03:23",
+      "sub": "Uydu bir cihaz değil, uzaktan komut alan bir bilgisayardır: telemetri, komut, FDIR ve uçuş yazılımı."
+    },
+    {
+      "n": "09",
+      "t": "Yörünge ve Geçiş Tahmini",
+      "meta": "4 sahne · 03:23",
+      "sub": "TLE’den SGP4’e, AOS’tan LOS’a ve Doppler eğrisine: uydu ne zaman üstünden geçecek?",
+      "lab": "Geçiş Tahmini & Yer İzi"
+    },
+    {
+      "n": "10",
+      "t": "GNSS ve Konumlama",
+      "meta": "4 sahne · 03:28",
+      "sub": "Dört uydu, dört mesafe, tek çözüm: 20.200 kilometre öteden santimetre hassasiyetine.",
+      "lab": "GNSS Trilaterasyon & DOP"
+    },
+    {
+      "n": "11",
+      "t": "CubeSat ve Yeni Uzay",
+      "meta": "5 sahne · 04:29",
+      "sub": "10 santimetrelik küplerden 12U platformlara: standartlaşma uzayı üniversitelere ve girişimcilere açtı.",
+      "lab": "CubeSat Güç Bütçesi"
+    },
+    {
+      "n": "12",
+      "t": "Derin Uzay ve Gelecek",
+      "meta": "4 sahne · 03:20",
+      "sub": "Işık hızı bile bekler: Mars’a mektup, lazerle veri, yerçekimi desteği ve mega takımyıldızlar."
+    }
+  ],
+  "keywords": "uydu uzay yörünge kepler leo meo geo cubesat link budget tt&c yer istasyonu gnss gps doppler geçiş tahmini fırlatma",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 55,
+    "audioSec": 2747,
+    "labs": 6,
+    "questions": 26,
+    "terms": 180
+  }
+}
