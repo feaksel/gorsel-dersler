@@ -1,0 +1,76 @@
+{
+  "order": 19,
+  "title1": "SIFIRDAN",
+  "title2": "ELEKTRONİK HARBE",
+  "name": "Sıfırdan Elektronik Harbe",
+  "short": "Elektronik Harbe",
+  "fullTitle": "Sıfırdan Elektronik Harbe — Karıştırmadan ECCM'e",
+  "category": "Elektronik Harp",
+  "track": "algilama",
+  "kicker": "KARIŞTIRMADAN ECCM'E · ELEKTRONİK HARP TEMELLERİ",
+  "desc": "Spektrumda yapılan mücadelenin açık kaynaklı haritası: ESM/ELINT, radar karıştırma denklemi, gürültü ve aldatma teknikleri, DRFM, pasif önlemler, ECCM yöntemleri ve konum bulma. Yalnızca açık literatür ve eğitim kapsamında.",
+  "blurb": "Karıştırmadan ECCM'e: ESM/ELINT, karıştırma denklemi, DRFM, chaff, ECCM ve konum bulma.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "crosshair",
+  "accent": "#ff5d73",
+  "accent2": "#ffb347",
+  "grad": ["#ffa3b0", "#f03e59"],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Karanlık laboratuvar zemininde dönen radar tarama hüzmesi, karıştırma sektörü, chaff bulutu ve altta canlı spektrum şeridi; solda Sıfırdan Elektronik Harbe başlığı.",
+  "features": ["Sesli anlatım", "Karaoke altyazı", "6 lab", "KaTeX derinleşme"],
+  "cardStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "53", "l": "sahne" },
+    { "v": "44:27", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" }
+  ],
+  "modalStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "53", "l": "sahne" },
+    { "v": "44:27", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" },
+    { "v": "26", "l": "soru" },
+    { "v": "150", "l": "terim" }
+  ],
+  "learn": [
+    "Elektronik harbin ES/EA/EP dallarını ve spektrum mücadelesini tanımak",
+    "Karıştırma denklemi ve J/S oranıyla menzil etkisini hesaplamak",
+    "Gürültü, aldatma, DRFM ve chaff/flare gibi tekniklerin mantığını kavramak",
+    "ECCM yöntemlerini (frekans atlama, LPI, yan hüzme bastırma) açıklamak",
+    "TDOA/FDOA konum bulma, RWR triyajı ve simülasyon temellerini kurmak"
+  ],
+  "labs": [
+    "Karıştırma Denklemi & J/S",
+    "DRFM Aldatma Sinyali",
+    "Frekans Atlama vs Takip Edici",
+    "TDOA/FDOA Konum Bulma",
+    "Chaff Bulutu & Radar İzi",
+    "RWR Tehdit Triyajı"
+  ],
+  "extras": [
+    { "k": "Derinleşme", "v": "13 bölüm · KaTeX'li notlar" },
+    { "k": "Mini test", "v": "26 açıklamalı soru" },
+    { "k": "Sözlük", "v": "150 terimlik sözlük (kategori filtreli)" },
+    { "k": "Tarihçe", "v": "15 duraklı görselli zaman çizelgesi" },
+    { "k": "Anlatım", "v": "44:27 Türkçe nöral ses · kelime bazlı altyazı" },
+    { "k": "Arşiv", "v": "Wikimedia Commons'tan 19 gerçek arşiv fotoğrafı" }
+  ],
+  "chapters": [
+    { "n": "00", "t": "Elektronik Harp Nedir?", "meta": "3 sahne · 02:31" },
+    { "n": "01", "t": "Spektrum ve Sinyal İstihbaratı", "meta": "4 sahne · 03:23" },
+    { "n": "02", "t": "Radarın Gözünden", "meta": "4 sahne · 03:18", "lab": "Karıştırma Denklemi & J/S" },
+    { "n": "03", "t": "Karıştırma Teknikleri", "meta": "5 sahne · 04:12", "lab": "Karıştırma Denklemi & J/S" },
+    { "n": "04", "t": "Aldatma ve DRFM", "meta": "4 sahne · 03:16", "lab": "DRFM Aldatma Sinyali" },
+    { "n": "05", "t": "Pasif Karşı Tedbirler", "meta": "4 sahne · 03:12", "lab": "Chaff Bulutu & Radar İzi" },
+    { "n": "06", "t": "ECCM: Frekans ve Zaman", "meta": "5 sahne · 04:08", "lab": "Frekans Atlama vs Takip Edici" },
+    { "n": "07", "t": "ECCM: Uzay ve Polarizasyon", "meta": "4 sahne · 03:18" },
+    { "n": "08", "t": "Konum Bulma ve Hedefleme", "meta": "4 sahne · 03:19", "lab": "TDOA/FDOA Konum Bulma" },
+    { "n": "09", "t": "Sinyal Tanıma ve Öğrenme", "meta": "4 sahne · 03:28", "lab": "RWR Tehdit Triyajı" },
+    { "n": "10", "t": "EH Simülasyonu", "meta": "4 sahne · 03:26", "lab": "Frekans Atlama vs Takip Edici" },
+    { "n": "11", "t": "Platformlar ve Sistemler", "meta": "4 sahne · 03:16" },
+    { "n": "12", "t": "Hukuk, Etik ve Gelecek", "meta": "4 sahne · 03:34" }
+  ],
+  "keywords": "elektronik harp eh ew esm elint rwr karistirma jamming ecm eccm drfm chaff flare tdoa fdoa lob sidelobe lpi",
+  "metrics": { "chapters": 13, "scenes": 53, "audioSec": 2667, "labs": 6, "questions": 26, "terms": 150 }
+}

@@ -1,0 +1,320 @@
+[
+  {
+    "id": "ch00-s1",
+    "chapter": 0,
+    "title": "Spektrumda Bir Mücadele",
+    "text": "Elektromanyetik spektrum görünmez bir altyapıdır: telefonlarımız, uçak seyrüseferi, uydu konumlandırma, hava radarı ve hastane cihazları aynı ortamı paylaşır. Elektronik harp, bu ortamda bilgi toplamak, karşı tarafın kullanımını engellemek veya kendi kullanımımızı korumak için elektromanyetik enerjiyi kullanma sanatı ve bilimidir. Yalnızca savaş alanına ait bir konu değildir; spektrumun nasıl paylaşıldığını anlamak, kesintisiz iletişim ve seyrüsefer güvenliği için de gereklidir. Bir hastanenin kablosuz izleme sistemi ile bir radar aynı fizik yasalarına tabidir. Bu derste yalnızca açık literatürü, temel denklemleri ve eğitim amaçlı modelleri ele alacağız; operasyonel ayrıntılara ve gerçek sistem parametrelerine girmeyeceğiz. Bu yaklaşım, dersi hem güncel hem de hukuki ve etik açıdan güvenli tutar."
+  },
+  {
+    "id": "ch00-s2",
+    "chapter": 0,
+    "title": "ES · EA · EP Üçlüsü",
+    "text": "Elektronik harp üç temel görev etrafında düzenlenir. Elektronik destek, ESM ya da ES, pasif dinlemeyle yayılan sinyalleri algılar, sınıflandırır ve yönünü belirler. Elektronik taarruz, EA ya da ECM, gürültü, aldatma veya hedefe yönelik enerjiyle düşman sensörlerini ve bağlantılarını bozmayı amaçlar. Elektronik koruma ise EP ya da ECCM, karıştırmaya ve aldatmaya karşı radar ile haberleşme sistemlerini güçlendirir. Bu üç dal birbirini besler: iyi dinleme olmadan etkili taarruz, iyi koruma olmadan da sürdürülebilir görev olmaz. Örneğin bir radar ikaz alıcısı tehdidi tanımlar, karıştırıcı onu baskılar, frekans atlama ise kendi radarımızı korur. Şimdi bu üçlüyü spektrum üzerinde canlı olarak izleyelim. Üçü birlikte düşünüldüğünde elektronik harp bir sistem disiplini haline gelir."
+  },
+  {
+    "id": "ch00-s3",
+    "chapter": 0,
+    "title": "Bir Asırlık Sinyal Savaşı",
+    "text": "Bu mücadelenin kısa bir tarihi vardır. Bin dokuz yüz otuz beşte Watson-Watt'ın ekibi, uçakları radyo dalgasıyla uzaktan görmeyi gösterdi ve Chain Home zinciri doğdu. İkinci Dünya Savaşı'nda operatörler ekran başında düşman uçaklarını izlerken, karşı taraf da bu ekranları kör etmenin yollarını aradı; chaff, yani Window, ve ilk karıştırıcılar böyle ortaya çıktı. Savaş sonrası dönemde radar ikaz alıcıları kokpitlere girdi, sayısal bellekler aldatmayı keskinleştirdi ve faz dizili antenler hüzme şekillendirmeyi mümkün kıldı. Bugün bilişsel elektronik harp ve yazılım tanımlı radyolar konuşuluyor. Bu ders boyunca bu yüz yıllık zinciri, denklemler ve kavramlar üzerinden adım adım çözeceğiz. Her dönüm noktasında yeni bir sensör, yeni bir karşı önlem doğurdu."
+  },
+  {
+    "id": "ch01-s1",
+    "chapter": 1,
+    "title": "Elektromanyetik Spektrum Haritası",
+    "text": "Elektromanyetik spektrum, frekansı kilohertz'den yüzlerce gigahertze uzanan dev bir kaynaktır. Alçak frekanslı HF dalgaları iyonosferden yansıyarak kıtaları aşar; VHF ve UHF bandındaki yayınlar ufuk çizgisine yakın kalır. Radar ve elektronik harp çoğunlukla L, S, C, X bandı, Ku ve Ka gibi mikrodalga bantlarında yoğunlaşır, çünkü buralarda dar hüzme ve yüksek çözünürlük elde edilir. Ama frekans yükseldikçe yağmur, yaprak ve atmosfer soğurması artar; aynı zamanda daha geniş bantlar ve daha küçük antenler mümkün olur. Her bandın kendine özgü bir takas dengesi vardır. Bir sinyal istihbaratçısı için ilk adım, hangi bantta ne tür bir yayın olduğunu ve bu yayının yayılma koşullarını okumaktır. Şimdi spektrumu birlikte tarayalım."
+  },
+  {
+    "id": "ch01-s2",
+    "chapter": 1,
+    "title": "ELINT, ESM, COMINT ve SIGINT",
+    "text": "Sinyal istihbaratı, yayılan her türlü enerjiden bilgi çıkarma işidir. Radyo ve iletişim yayınlarını dinleyen dala COMINT, radar gibi elektronik yayıcıların teknik özelliklerini kaydeden dala ELINT denir. ESM ise taktik görevde elektronik destek sağlar: tehditleri sınıflandırır, yön verir ve karar vericinin önüne koyar. Pasif alıcının en büyük avantajı tek yönlü yoldur. Radar sinyali iki yönlü gidip geldiği için menzilin dördüncü kuvvetiyle zayıflar; ESM ise yalnızca bir yönlü kayıpla dinlediği için çok daha uzaktan duyabilir. Ama alıcının kendi gürültüsü, tarama kaybı ve anten kazancı bu avantajı sınırlar. Ayrıca pasif alıcı yayın yapmadığı için kendini ele vermez. Birazdan bu menzil avantajını bir örnekle hesaplayacağız."
+  },
+  {
+    "id": "ch01-s3",
+    "chapter": 1,
+    "title": "RWR: Kokpitteki Kulak",
+    "text": "Radar ikaz alıcısı, RWR, kokpitteki pasif kulaktır. Uçağın çevresine yerleştirilmiş birkaç küçük anten, gelen radar darbelerinin yönünü, frekansını, darbe genişliğini, tekrarlama aralığını ve genliğini dinler. Gösterge, tehdidin hangi yönden geldiğini bir halka üzerinde işaretler; arama, kilitlenme gibi modları ayırt etmeye çalışır ve bazen pilotu sesli uyarılarla bilgilendirir. RWR'nin yanıt süresi hayati önemdedir, çünkü darbe akışı saniyede binlerce satır olabilir. Ancak bu cihaz da bir sensördür: yanlış sınıflandırma, çok yollu yansıma veya gürültü mürettebatı yanıltabilir. Bu yüzden eğitimde gerçek kütüphaneler yerine açık, kurgusal tehdit imzaları kullanacağız. Anten yerleşimi de yön kestiriminin doğruluğunu ve kör noktaları belirler. Bu nedenle iyi bir RWR tasarımı anten düzeniyle başlar."
+  },
+  {
+    "id": "ch01-s4",
+    "chapter": 1,
+    "title": "Darbe Tanımlayıcı Kelime (PDW) ve Kütüphane",
+    "text": "Bir alıcı, her radar darbesini bir veri satırına yazar: darbe geliş zamanı, yönü, frekansı, darbe genişliği, genliği ve tekrarlama aralığı. Buna darbe tanımlayıcı kelime, yani PDW, denir. Saniyede binlerce darbe geldiğinde asıl zorluk bunları kaynağına göre ayırmaktır; buna deinterleaving denir. Alıcı, tekrarlama aralığı ve frekans tutarlılığına bakarak aynı radara ait darbeleri gruplar, sonra bu imzayı bir kütüphaneyle karşılaştırır. Örüntü tanıma, ölçüm toleransı ve tarama modu bu eşleştirmeyi güçlendirir veya zorlaştırır. Gerçek hava savunma kütüphaneleri sınıflandırılmıştır ve bu derste yer almaz. Biz kurgusal eğitim yayıcılarıyla PDW çıkarımını, gruplamayı ve önceliklendirmeyi açıkça göreceğiz. Kayıtlar daha sonra teknik istihbarat analizi için arşivlenir. Zaman damgası bu analizde kritik rol oynar."
+  },
+  {
+    "id": "ch02-s1",
+    "chapter": 2,
+    "title": "Radar Denklemi: Gidiş-Dönüş",
+    "text": "Bir radarın hedefi görebilmesi için önce güçlü bir darbe göndermesi, sonra hedeften dönen çok küçük bir yankıyı dinlemesi gerekir. Alınan güç, verici gücü, anten kazancının karesi, dalga boyunun karesi ve hedefin radar kesit alanıyla artar; menzilin dördüncü kuvvetiyle azalır. Araya sistem kayıpları ve alıcı gürültüsü de girer. Örnek bir X bandı radarımız olsun: yüz kilovat tepe gücü, otuz desibel kazanç, iki metrekare hedef. Elli kilometreden dönen yankı, bir megahertz gürültü bandında negatif sinyal-gürültü oranı verir; darbe sıkıştırma ve uzun gözlem süresi bu oranı yükseltir. Demek ki radarın gücü, gürültü tabanı ve işleme kazancı birlikte düşünülmelidir. İşleme kazancı, zayıf yankıyı gürültü tabanının üzerine çıkarabilir."
+  },
+  {
+    "id": "ch02-s2",
+    "chapter": 2,
+    "title": "RCS: Hedefin Görünürlüğü",
+    "text": "Radar kesit alanı, hedefin radar dalgasına ne kadar büyük bir ayna gibi göründüğünü anlatır ve metrekare cinsinden ifade edilir. Bu sayı hedefin gerçek yüzey alanı değildir; şekil, malzeme, dalga boyu ve bakış açısına göre değişir. Küre geometrisi yarıçapının karesiyle sabit bir kesit verir. Düz bir levha, dik bakışta çok parlak olabilirken yandan neredeyse görünmez olur. Köşe reflektörleri ise gelen dalgayı geri yansıtmak için tasarlanmıştır. Uçağın burnu, kanadı ve gövdesi farklı açılarda farklı kesitler üretir; bu yüzden bir uçağın RCS değeri tek bir sayı değil, yöne bağlı bir desendir. Radar mühendisleri hedefi gizlemek için işte bu yön bağımlılığını kullanır. Bu yüzden ölçümler kontrollü açılarla yapılır."
+  },
+  {
+    "id": "ch02-s3",
+    "chapter": 2,
+    "title": "Karıştırma Denklemi",
+    "text": "Şimdi hedefin yanına bir karıştırıcı koyalım. Karıştırıcı, radarın dinleme bandında gürültü üretir. Karıştırma sinyali yalnızca tek yönlü yol aldığı için menzil karesiyle zayıflar; hedef yankısı ise dört kuvvetiyle. Bu yüzden karıştırıcı uzakta çok etkilidir, yakında etkisini kaybeder. Karıştırma oranı J/S, karıştırıcı ile radarın güç kazanç oranına, menzil karesine ve hedef kesitine bağlıdır. Karıştırıcı gücünü daha geniş bir banda yayarsa radarın alıcı bandına yalnızca küçük bir pay düşer; bant genişliği oranı bu kaybı açıkça gösterir. Anten hüzme kazancı, polarizasyon uyumu ve kayıplar da hesaba girer. Şimdi sayıları yerine koyalım ve denklemin nasıl davrandığını görelim. Güç birimlerini desibele çevirirken referansları karıştırmamak gerekir. Böylece oranlar toplanabilir hale gelir."
+  },
+  {
+    "id": "ch02-s4",
+    "chapter": 2,
+    "title": "Yakma Menzili ve Menzil Avantajı",
+    "text": "J/S eğrisi menzil arttıkça yükselir; yani karıştırıcı uzak hedefleri daha kolay örter. Hedef yaklaştıkça radar yankısı daha hızlı büyür ve J/S belirli bir eşiğin altına düşer. Bu kritik noktaya yakma menzili, yani burn-through menzili denir. Yakma menzili karıştırıcı gücünün kareköküyle ters orantılıdır: karıştırıcı gücünü dört kat artırmak menzili yalnızca yarıya indirir. Radar işleme kazancı arttıkça tolere edebileceği J/S eşiği de yükselir ve yakma menzili büyür. Bu yüzden modern radarlar yalnızca güce değil, darbe sıkıştırma, Doppler süzgeci, düşük yan hüzme ve uyarlanabilir hüzmeleme gibi koruma yöntemlerine de yatırım yapar. Unutmayın: yakma menzili sabit bir doğa yasası değil, radarın kabul ettiği eşiğe bağlı bir tasarım büyüklüğüdür."
+  },
+  {
+    "id": "ch03-s1",
+    "chapter": 3,
+    "title": "Gürültü Karıştırma: Baraj ve Nokta",
+    "text": "Gürültü karıştırma, radarın dinleme bandını benzer gürültüyle doldurmaya çalışır. Nokta karıştırma, gücünü radarın çalışma frekansındaki dar bir banda yoğunlaştırır; güç yoğunluğu yüksektir ama radar frekans değiştirirse etkisiz kalır. Baraj karıştırma ise tüm bandı kaplar; radar hangi frekansa geçerse geçsin gürültüyü görür, fakat gücü geniş alana dağıldığı için her kanala düşen pay azalır. Yüz megahertzlik baraj karıştırma, bir megahertzlik alıcı bandında yirmi desibel kayıp demektir. Süpürmeli karıştırma ise dar bantlı gürültüyü spektrumda gezinir ve her frekansa sırayla uğrar. Hangisinin seçileceği, radarın frekans bilgisi, ajilitesi ve karıştırıcının elindeki güç bütçesiyle doğrudan ilişkilidir. Baraj karıştırmanın bedeli bu bant genişliği cezasıdır. Nokta karıştırma ise doğru frekansı bilmeyi gerektirir."
+  },
+  {
+    "id": "ch03-s2",
+    "chapter": 3,
+    "title": "Swept ve Darbe Karıştırma",
+    "text": "Karıştırıcı her zaman sürekli gürültü yaymak zorunda değildir. Süpürmeli karıştırma, dar bir gürültü bandını tüm çalışma aralığında periyodik olarak dolaştırır; radarın frekansına ancak tarama anında denk gelirse etkili olur. Darbe karıştırma ise kısa ve güçlü darbelerle çalışır: düşük görev çevrimi sayesinde tepe gücü yüksek tutulabilir, ama ortalama güç sınırlıdır. Radar tarafında, hedefi yanlışlıkla gürültü sanmamak için darbe tekrarlama sıklığı ve genlik eşikleri kullanılır. Bu tekniklerin ortak noktası, sınırlı gücü zaman ve frekans ekseninde akıllıca paylaşmaktır. Bir karıştırıcı aynı anda hem çok geniş hem çok güçlü olamaz; enerjinin korunumu buna izin vermez. Bu yüzden her karıştırma planı bir ödünleşimler tablosudur."
+  },
+  {
+    "id": "ch03-s3",
+    "chapter": 3,
+    "title": "Aldatma (Deception) Karıştırma",
+    "text": "Gürültü karıştırma radarı kör ederken, aldatma karıştırma onu yanlış görmeye ikna etmeye çalışır. Radar bir yankının geliş zamanından menzil, Doppler kaymasından hız, anten açısından yön çıkarır. Aldatıcı bir verici, radarın darbesini yakalayıp gecikmeli, kaydırılmış veya güçlendirilmiş kopyalar göndererek yanlış bir hedef izlenimi yaratabilir. Sahte hedefler radar ekranında gerçek hedefin önünde ya da arkasında belirir; takip kapıları bu kopyalara kaydırılmaya çalışılır. Aldatmanın gücü, radarın darbesine uygun ve tutarlı bir sinyal üretebilmekten gelir; gürültü gibi geniş bantlı olmak zorunda değildir, aksine radarın dilini konuşur. Bu yüzden birazdan ayrıntılı bakacağımız sayısal radyo frekansı belleği, yani DRFM, aldatmanın bel kemiğidir. Sahte hedefin gücü ve gecikmesi radarın kapılarını yönlendirir."
+  },
+  {
+    "id": "ch03-s4",
+    "chapter": 3,
+    "title": "Karıştırıcı Geometrisi: Kendini Koruma, Refakat, Uzak Destek",
+    "text": "Karıştırıcının nerede durduğu en az gücü kadar önemlidir. Kendini koruma karıştırması, karıştırıcının koruduğu platformun üzerinde olduğu durumdur; radar yankısı da karıştırıcı da aynı menzildedir ve J/S menzilin karesiyle değişir. Refakat karıştırması, korunan pakete eşlik eden ayrı bir platformdan yapılır ve menzil geometrisi daha karmaşıktır. Uzak destek karıştırması ise radarın menzil dışında kalan güvenli bir noktadan, geniş bir bölgeyi aynı anda örtmeye çalışır. Uzak karıştırıcı radarın ana hüzmesi yerine yan hüzmelerine girebilir; bu da anten kazancı ve karıştırıcı gücünü doğrudan etkiler. Geometriyi doğru kurmak, hesapların ilk şartıdır; aynı güç, farklı geometride onlarca desibel farklı sonuç verebilir. Kendini koruma ile uzak destek arasındaki güç farkı çoğunlukla geometriden gelir."
+  },
+  {
+    "id": "ch03-s5",
+    "chapter": 3,
+    "title": "Karıştırmanın Sınırları: Güç, Enerji, Termal",
+    "text": "Karıştırıcı sihirli bir değnek değildir. Bir uçağa sığacak güç kaynağı, üretebileceği sürekli gücü ve atık ısıyı sınırlar. Bant genişliğini iki katına çıkarmak güç yoğunluğunu yarıya indirir; gücü iki katına çıkarmak ise menzil avantajını yalnızca dört kök kadar artırır. Ayrıca karıştırıcı kendi radarını da köreltebilir, bu yüzden anten yalıtımı, filtreleme ve frekans planlaması gerekir. Modern sistemlerde karıştırma yalnızca bir katmandır: pasif önlemler, manevra, düşük gözlenebilirlik ve görev planlaması birlikte kullanılır. Ve unutmayın: radyo spektrumu paylaşılan bir kaynaktır; izinsiz yayın birçok ülkede ciddi hukuki sorumluluk doğurur. Isı yönetimi, güç elektroniği ve anten boyutu birbirini doğrudan kısıtlar. Bu nedenle karıştırma görevi sıkı bir sistem mühendisliği disiplinidir."
+  },
+  {
+    "id": "ch04-s1",
+    "chapter": 4,
+    "title": "Range Gate Pull-Off (RGPO)",
+    "text": "Bir radar hedefi izlerken menzil kapısı denen küçük bir zaman penceresi kullanır: yankının hangi gecikmede geldiğine bakarak hedefin uzaklığını ölçer. Range gate pull-off, yani menzil kapısı çekme, bu güveni istismar eder. Aldatıcı cihaz önce gelen darbeyi biraz geciktirerek kopyalar, böylece radarın kapısı içinde kalır. Sonra gecikmeyi yavaş yavaş artırır; radar daha güçlü kopyayı gerçek yankı sanarak kapısını onun peşinden sürükler. Sonunda gerçek hedef kapının dışında kalır ve radar yanlış menzili izlemeye başlar. Bu yöntemin başarısı, kopyanın genliğinin gerçek yankıya göre ayarlanmasına ve gecikme hızının radarın takip döngüsünü şaşırtmamasına bağlıdır. Kapı çekme tamamlandığında radar ya sahte hedefi izler ya da izi tamamen kaybeder."
+  },
+  {
+    "id": "ch04-s2",
+    "chapter": 4,
+    "title": "Velocity Gate ve Açı Aldatma",
+    "text": "Radar yalnızca menzili değil, Doppler kaymasından hızı ve anten açısından yönü de ölçer. Velocity gate pull-off, hız kapısını yavaşça gerçek hedefin Doppler frekansından uzaklaştırarak sahte bir hız izlenimi oluşturur. Açı aldatmada ise kopya sinyalin fazı veya genliği değiştirilerek radarın yön hatası sıfır noktası kaydırılmaya çalışılır. Monopulse radar birden fazla kanaldan gelen sinyali karşılaştırdığı için basit genlik aldatmasına daha dirençlidir; ancak koherent ve fazı kontrol edilmiş kopyalar hâlâ zorluk çıkarabilir. Bütün bu tekniklerde ortak fikir aynıdır: radarın güvendiği ölçüm eksenini yanlış bir gerçeklikle beslemek. Şimdi hız kapısı ve açı hatası eğrisini birlikte görelim. Radar bu sapmayı fark ederse kapıyı kapatıp yeni arama başlatabilir."
+  },
+  {
+    "id": "ch04-s3",
+    "chapter": 4,
+    "title": "DRFM: Sinyali Hatırlayan Cihaz",
+    "text": "DRFM, sayısal radyo frekansı belleği demektir. Gelen radar darbesini anten ve alıcı üzerinden alır, aşağı frekansa indirir, yüksek hızlı bir analog-sayısal dönüştürücüyle örnekler ve belleğe yazar. İstenen gecikme ve frekans kaydırması sayısal ortamda uygulanır; ardından darbe yeniden oluşturulup radara geri gönderilir. Bu zincirin kritik özellikleri anlık bant genişliği, bit derinliği, gecikme süresi ve sahte sinyalin gerçek darbeyle faz tutarlılığıdır. Sekiz bitlik bir niceleme yaklaşık elli desibel sinyal-gürültü oranı verir. Gecikme çok küçükse kopya gerçek yankının hemen yanında belirir; gecikme büyüdükçe sahte hedef ekranda uzaklaşır. Aşağıda bu sürecin bloklarını canlı olarak izleyeceğiz. Sayısal gecikme çözünürlüğü, sahte hedefin menzil adımını belirler. Örnekleme hızı ise anlık bant genişliğini sınırlar."
+  },
+  {
+    "id": "ch04-s4",
+    "chapter": 4,
+    "title": "Sahte Hedef Bulutları ve ECCM Yanıtı",
+    "text": "DRFM yalnızca tek bir kopya üretmekle kalmaz; farklı gecikme ve frekanslarda birçok sahte hedef oluşturabilir. Radar ekranında gerçek hedefin çevresinde bir hayalet bulut belirir, takip algoritmaları hangisinin gerçek olduğunu ayırt etmekte zorlanır. Radarlar buna karşılık olarak darbe sıkıştırmalı kodlu dalga biçimleri, hızlı frekans atlama, darbe tekrarlama sıklığı çeşitlemesi ve öncü kenar takibi gibi yöntemler kullanır. Öncü kenar takibi, yankının en erken gelen kısmına kilitlenerek gecikmeli kopyaları dışarıda bırakmaya çalışır. Kodlu darbelerde ise kopyanın doğru korelasyon tepeciği üretmesi için radarın kodunu bilmesi gerekir. Aldatma ile koruma arasındaki yarış, tam olarak bu ayrıntılarda yaşanır; her yeni aldatma yöntemi karşısında yeni bir doğrulama katmanı doğar."
+  },
+  {
+    "id": "ch05-s1",
+    "chapter": 5,
+    "title": "Chaff: Yarım Dalga Dipoller",
+    "text": "Chaff, radarı aldatmak için havaya bırakılan çok sayıda ince metal şeritten oluşur. Her şerit, radarın dalga boyunun yaklaşık yarısı uzunluğunda bir dipol gibi davranır ve gelen dalgayla rezonansa girerek onu her yöne yeniden yansıtır. Rastgele yönelimli tek bir yarım dalga dipolün ortalama radar kesiti, dalga boyunun karesi cinsinden yaklaşık sıfır virgül on yedi çarpı lambda kare alınır. Bir milyon şerit düşünün: etkin kesit yüz elli metrekareyi aşar. Ancak rezonans keskin olduğu için chaff belirli bir frekans bandında etkilidir; radar frekans değiştirirse etkisi azalır. İkinci Dünya Savaşı'ndaki Window fotoğrafı bu fikrin ne kadar eski olduğunu gösteriyor. Bu yüzden chaff paketleri genellikle birden çok uzunlukta şerit içerir."
+  },
+  {
+    "id": "ch05-s2",
+    "chapter": 5,
+    "title": "Chaff Bulutu: Doğuş, Süzülme, Dağılma",
+    "text": "Chaff havaya bırakıldığında hemen mükemmel bir bulut olmaz. Önce paket açılır, şeritler birkaç saniye içinde yayılarak bir bulut haline gelir; buna bloom denir. Bulut rüzgârla sürüklenir, yerçekimiyle yavaşça alçalır ve türbülansla genişler. Radarın çözünürlük hücresine giren şerit sayısı zamanla değişir: bulut hücreyi tamamen doldurduğunda kesit en yüksektir, sonra dağıldıkça düşer. Chaff bulutu radar ekranında gerçek uçaktan çok daha güçlü bir yankı üretebilir ve izi koparabilir. Fakat bulut neredeyse rüzgâr hızıyla hareket eder; uçak ise çok daha hızlıdır. Bu hız farkı, Doppler süzgeçlerinin chaff'a karşı neden bu kadar etkili olduğunu açıklar. Rüzgâr yönü ve şiddeti bulutun nereye sürükleneceğini belirler. Radarın çözünürlük hücresi bu hesabın anahtarıdır."
+  },
+  {
+    "id": "ch05-s3",
+    "chapter": 5,
+    "title": "Flare, Decoy ve Soğurucu Kaplamalar",
+    "text": "Pasif önlemler yalnızca radar chaff'ından ibaret değildir. Isı güdümlü füzelerin sensörünü yanıltmak için uçaklardan sıcak flare'ler atılır; bunlar motorun kızılötesi izine benzer parlak kaynaklar oluşturur. Radar için çekilen decoy'lar ise uçağın yerine sahte bir yankı üretir. Diğer yandan hedefin kendisini daha az görünür yapmak için radar soğurucu malzemeler, özel boya katmanları ve şekillendirme kullanılır. Soğurucu malzeme gelen enerjiyi ısıya çevirerek yansıtmayı azaltır; şekillendirme ise dik yansımaları başka yönlere saptırır. Bütün bu yöntemlerin ortak amacı, hedefin radar kesitini ya da sensörün gördüğü yanlış hedefi değiştirmektir. Ama hiçbiri tek başına sihirli değildir; her biri belirli bir tehdit ve bant için tasarlanır."
+  },
+  {
+    "id": "ch05-s4",
+    "chapter": 5,
+    "title": "RCS Yönetimi ve Gizlilik (Stealth)",
+    "text": "Gizlilik, yani stealth, bir uçağı tamamen görünmez yapmak değil, radarın onu yeterince uzaktan tespit etmesini zorlaştırmaktır. Radar menzili radar kesitinin dördüncü köküyle değişir: kesiti on altı kat küçültmek menzili yarıya indirir. Bu yüzden bir iki desibel kesit azaltmak bile operasyonel olarak anlamlıdır. Şekillendirme dik açılı yansımaları önler, radar soğurucu malzemeler enerjiyi sönümler, pasif iptal katmanları ise yüzeye yakın yansımaları girişimle bastırır. Ama düşük gözlenebilirlik pahalıdır, bakım gerektirir ve her açıdan aynı değildir. Üstelik düşük kesitli bir platform karıştırmayla birleştiğinde radarın yakma menzilini daha da içeri iter ve radarın güvenli mesafesini daraltır. Ayrıca bakım ve onarım maliyetleri de tasarım kararlarını etkiler. Gizlilik ile performans arasında sürekli bir denge kurulur."
+  },
+  {
+    "id": "ch06-s1",
+    "chapter": 6,
+    "title": "Frekans Ajilitesi ve Atlama",
+    "text": "Elektronik koruma, karıştırıcının işini zorlaştırmak için ona bilinmeyen ve hızlı değişen bir hedef sunar. Frekans ajilitesi, radarın darbeden darbeye çalışma frekansını değiştirmesidir. Frekans atlama ise daha geniş bir bant içinde önceden belirlenmiş bir desenle kanal değiştirmektir. Karıştırıcı geniş bantlı baraj yaparsa gücü binlerce kanala dağılmak zorunda kalır; dar bantlı takip edici yaparsa darbeyi algılayıp yeni frekansa yerleşmesi için zamana ihtiyaç duyar. Radar çok hızlı atlıyorsa karıştırıcı yetişemez. Bu yarışta atlama hızı, karıştırıcının yakalama süresi ve kullanılan bant genişliği birbirini dengeler; ayrıca atlama deseninin öngörülebilir olması karıştırıcıya ipucu verir. Şimdi bu yarışı laboratuvarda canlı olarak koşacağız. Atlamalı spektrum, dost sistemlerle de koordinasyon gerektirir. Aksi halde girişim kendi tarafını da vurur."
+  },
+  {
+    "id": "ch06-s2",
+    "chapter": 6,
+    "title": "Darbe Çeşitleme ve Kodlama",
+    "text": "Radar yalnızca frekansı değil, darbenin biçimini de değiştirebilir. Darbe genişliği ve tekrarlama aralığı çeşitlendirildiğinde karıştırıcının radar modunu takip etmesi zorlaşır. Daha önemlisi, uzun bir darbenin içine doğrusal frekans kiplemesi veya Barker gibi faz kodları bindirilirse radar aynı enerjiyi çok uzun bir darbede toplayıp sonra sıkıştırabilir. Buna darbe sıkıştırma denir. Sıkıştırma oranı, bant genişliği ile darbe süresinin çarpımına eşittir; kırk mikrosaniyelik bir darbe beş megahertz bantla iki yüz kat sıkıştırılabilir. Bu işlem hem menzil çözünürlüğünü artırır hem de işleme kazancı sağlar. Karıştırıcı bu kazancı yenmek için çok daha yüksek güç harcamak zorunda kalır; ayrıca doğru sıkıştırma için kodun kendisini de bilmesi gerekir."
+  },
+  {
+    "id": "ch06-s3",
+    "chapter": 6,
+    "title": "PRF Ajilitesi ve Kilitlenme Önleme",
+    "text": "Darbe tekrarlama sıklığı ya da aralığı, radarın hem menzil belirsizliğini hem de ortalama gücünü belirler. Sabit bir tekrarlama aralığı kullanan radar, aldatıcı bir tekrarlayıcının gelecek darbeyi tahmin etmesini kolaylaştırır. PRF kademeleme ve jitter, yani aralıkları düzensizleştirme, bu tahmini zorlaştırır. Radar ayrıca darbeleri farklı yönlere ve farklı frekanslara dağıtarak aldatıcı kopyanın doğru yere düşmesini engeller; kopya yanlış yöne veya yanlış frekansa düşerse radar onu ayıklar. Menzil kapısı çekmeye karşı öncü kenar takibi ve darbe tekrarlama oranı sınırlaması gibi yöntemler kullanılır. Buradaki temel fikir, aldatmanın ancak radarın düzenli ritmini öğrenebilirse çalışacağıdır; ritmi bozmak korumanın yarısıdır. Radar bu yöntemleri genellikle birlikte ve uyarlanabilir biçimde kullanır. Sabit bir reçete yoktur."
+  },
+  {
+    "id": "ch06-s4",
+    "chapter": 6,
+    "title": "LPI: Düşük Yakalanma Olasılıklı Radar",
+    "text": "Pasif alıcılar radarları çok uzaktan dinleyebildiği için modern radarlar daha sessiz olmayı öğrendi. Düşük yakalanma olasılıklı, yani LPI, radar yüksek tepe gücü yerine düşük güçlü ve çok geniş bantlı sürekli dalgalar kullanır. Enerji geniş bir spektruma yayıldığı için pasif alıcının gürültü tabanının altında kalabilir. Frekans modülasyonlu sürekli dalga ve kodlu dalga biçimleri, radarın kendi kendine işleme kazancı sağlamasına izin verirken yayını düşük olasılıklı hale getirir. Ancak LPI her derde deva değildir: uzun dinleme süresi, uyumlu alıcılar ve geniş bantlı sıkıştırma teknikleri bu avantajı azaltabilir. Yine de spektrumun dinleyicilerle dolu olduğu bir ortamda LPI, hayatta kalmanın önemli bir aracıdır."
+  },
+  {
+    "id": "ch06-s5",
+    "chapter": 6,
+    "title": "ECCM Cephaneliği: Taktik Düzeyde Karşılık",
+    "text": "ECCM yöntemleri tek tek değil, birlikte çalıştığında güçlüdür. Frekans atlama, PRF çeşitleme, darbe sıkıştırma, yan hüzme bastırma ve uyarlanabilir hüzmeleme bir radarın bağışıklığını artırır. Ayrıca home-on-jam, yani karıştırıcının yayınına doğru pasif olarak yönelmek, karıştırmayı riskli hale getirir; ancak bu yöntem de açık literatürde kavramsal düzeyde tartışılır. Taktik düzeyde ise yayın disiplini, yani gereksiz yere yayın yapmamak, savaş ihtiyat modları ve görev planlaması belirleyicidir. Bir radar ne kadar güçlü işleme yaparsa yapsın, yanlış zamanda ve yerde yayın yaparsa kendini ele verir. Elektronik koruma, mühendislikle taktik disiplinin birleşimidir; ikisi birbirinin yerini tutmaz. Eğitim ve tatbikatlar bu disiplinin sahada yerleşmesini sağlar. Ölçmeden yönetmek mümkün değildir."
+  },
+  {
+    "id": "ch07-s1",
+    "chapter": 7,
+    "title": "Yan Hüzme Bastırma (SLB) ve SLC",
+    "text": "Radar anteni asıl hüzme dışında yan hüzmeler de üretir. Uzaktan karıştıran bir verici ana hüzme yerine yan hüzmelere girerse, karıştırma gücü anten kazancı kadar zayıflamış olarak gelir; ama yine de hedefi bastırabilir. Yan hüzme bastırma, yardımcı bir anten ve karşılaştırma kanalı kullanır: yardımcı kanal ana kanaldan daha güçlü bir sinyal görürse bu sinyalin yan hüzmeden geldiği anlaşılır ve işleme alınmaz. Yan hüzme iptal edici ise yardımcı antenlerden gelen sinyali uygun ağırlıklarla çıkararak karıştırmayı söndürür. Bu yöntemler özellikle uzak destek karıştırmasına karşı değerlidir, çünkü karıştırıcı çoğu zaman yan hüzmeden içeri sızar. Ana hüzmeden gelen karıştırma için ise başka koruma katmanları gerekir."
+  },
+  {
+    "id": "ch07-s2",
+    "chapter": 7,
+    "title": "Adaptif Hüzme Şekillendirme ve Nokta Bastırma",
+    "text": "Faz dizili antenlerde her bir elemanın fazı ve genliği sayısal olarak kontrol edilebilir. Bu özgürlük, anten desenini elektrikle değiştirmeyi mümkün kılar. Adaptif hüzmeleme, karıştırıcının geldiği yönde desene bir çukur, yani null yerleştirir; böylece karıştırma gücü anten çıkışında sıfıra yaklaşır. Aynı anda hedef yönünde kazanç korunur. Dijital hüzme şekillendirme, alınan sinyali her elemanda ayrı örnekleyip işleyerek birden fazla yönde aynı anda çukur oluşturabilir. Bu teknoloji AESA radarların en güçlü ECCM araçlarından biridir. Ancak çok hızlı hareket eden karıştırıcılar, kestirim gecikmesi ve kalibrasyon hataları çukur kalitesini sınırlar; bu yüzden dizi kalibrasyonu düzenli olarak yenilenmelidir. Dizi elemanlarının sayısı arttıkça çukur derinliği ve açı çözünürlüğü artar."
+  },
+  {
+    "id": "ch07-s3",
+    "chapter": 7,
+    "title": "Monopulse ve Açı Aldatmayı Savuşturmak",
+    "text": "Monopulse radar, tek bir darbede hedefin açısını ölçmek için toplam ve fark hüzme desenlerini karşılaştırır. Fark kanalının işareti hedefin merkezden hangi yana saptığını, büyüklüğü ise ne kadar saptığını söyler. Bu yöntem, tarama sırasında birden çok darbe toplayan eski radarlara göre aldatmaya çok daha dirençlidir. Yine de iki kaynaktan gelen sinyaller aynı anda fark kanalını bozabilir; buna karşı çoklu darbe tutarlılığı, polarizasyon çeşitlemesi ve açı geçmişi kontrolü kullanılır. Yan hüzmeden gelen karıştırma ise fark deseninde farklı bir etki yaratır; yan hüzme bastırma devreye girer. Açı aldatmasını anlamak, radarın yön bulma zincirindeki her karşılaştırmayı tanımakla başlar. Faz karşılaştırması da bu tutarlılık zincirinin parçasıdır. Tek darbe ölçümü hızlıdır."
+  },
+  {
+    "id": "ch07-s4",
+    "chapter": 7,
+    "title": "Polarizasyon Çeşitlemesi",
+    "text": "Elektromanyetik dalganın elektrik alanı yayılma yönüne diktir; bu dik düzlemde doğrusal, dairesel veya eliptik polarizasyon olabilir. Radar anteni genellikle yatay veya düşey doğrusal polarizasyonla çalışır; hava durumu ve chaff karıştırması ise polarizasyonu karışık hale getirebilir. Polarizasyon çeşitlemesi, radarın bir darbede yatay, sonrakinde düşey polarizasyon göndermesidir. Chaff gibi rastgele yönelimli dipoller polarizasyona duyarlıdır ve bazı konfigürasyonlarda çapraz polarizasyonlu yankı zayıflar. Dairesel polarizasyon ise yağmur ve iyonosfer kaynaklı dönmeleri daha iyi tolere eder. Polarizasyon, spektrum ve zamanın yanında uzayın da korunması gereken üçüncü serbestlik derecesidir; doğru seçilmiş polarizasyon hem gürültüyü hem de aldatmayı azaltabilir. Anten tasarımında polarizasyon uyumu kayıpları doğrudan azaltır. Bu yüzden sistem tasarımı bütüncül yapılır."
+  },
+  {
+    "id": "ch08-s1",
+    "chapter": 8,
+    "title": "AOA ve İnterferometri",
+    "text": "Pasif sistemler bir yayıcının yerini önce yönünden bulmaya çalışır. AOA, yani geliş açısı, anten dizisi veya yön bulucu antenlerle ölçülür. İnterferometri, aralarında belirli bir mesafe bulunan iki antene gelen dalganın faz farkını ölçer. Faz farkı, geliş açısının sinüsü ve antenler arası mesafenin dalga boyuna oranıyla ilişkilidir. Antenler birbirine yakınsa geniş açı belirsizliği olmadan ölçüm yapılabilir ama açı çözünürlüğü düşer; aralarındaki mesafe büyüdükçe çözünürlük artar, ancak faz belirsizliği yani birden fazla çözüm ortaya çıkar. Bu ikilem, çok kısa tabanlı ve uzun tabanlı interferometrelerin birlikte kullanılmasıyla aşılır. AOA tek başına yön verir; kesin konum için birden fazla ölçüm gerekir. Birden çok sensörün yön çizgileri kesiştirilerek konum kestirilir."
+  },
+  {
+    "id": "ch08-s2",
+    "chapter": 8,
+    "title": "TDOA: Varış Zamanı Farkı",
+    "text": "Varış zamanı farkı, yani TDOA, bir yayıcının sinyalinin farklı sensörlere ulaşma süreleri arasındaki farkı ölçer. İki sensör arasındaki zaman farkını ışık hızıyla çarpınca yol farkı elde edilir. Sabit bir yol farkına sahip noktaların geometrisi bir hiperboldür; bu yüzden iki sensör tek bir eğri verir, üçüncü sensör eklenince hiperboller kesişerek konumu belirler. Bu yöntemin ana zorluğu sensörlerin saatlerinin çok hassas senkronize olmasıdır; bir nanosaniyelik hata yaklaşık otuz santimetre yol farkına karşılık gelir. Sensörlerin birbirine göre kötü yerleştiği geometrilerde belirsizlik elipsi büyür. GDOP diye adlandırılan geometrik seyreltme, ölçüm hatasının konuma nasıl büyüdüğünü anlatır. İyi geometri, aynı ölçüm hatasıyla çok daha küçük bir elips üretir."
+  },
+  {
+    "id": "ch08-s3",
+    "chapter": 8,
+    "title": "FDOA ve Birleşik Konumlandırma",
+    "text": "FDOA, farklı sensörlerde ölçülen Doppler frekans kaymaları arasındaki farktır. Yayıcı hareket ediyorsa veya sensörler hareketliyse, her sensörün gördüğü radyal hız farklı olur; bu fark frekansa ve geometriye bağlıdır. On gigahertzlik bir sinyalde saniyede on metre radyal hız farkı yaklaşık üç yüz otuz hertz kayma demektir. TDOA ve FDOA ölçümleri birleştirildiğinde tek başına hiperbollerin bıraktığı belirsizlik azalır ve konum kestirimi keskinleşir. Hangi ölçümün ne kadar güvenilir olduğu, hata varyansları ve sensör geometrisiyle belirlenir. Sonuç, haritada bir nokta değil, bir güven elipsidir. Bu elipsi küçültmek için daha iyi sensör yerleşimi, daha uzun gözlem süresi ve daha düşük ölçüm gürültüsü gerekir."
+  },
+  {
+    "id": "ch08-s4",
+    "chapter": 8,
+    "title": "Konumdan Hedefe: ESM'in Rolü",
+    "text": "Konum bulma, pasif istihbaratın son adımı değildir; karar sürecine girdi sağlar. Bir ESM sistemi tespit ettiği yayıcının türünü, yönünü ve mümkünse konumunu çıkarır; sonra bu bilgiyi görev planlayıcılarının ortak resmine ekler. Birden çok platformun ölçümleri birleştirildiğinde kapsama alanı büyür, belirsizlik azalır. Ancak pasif konumlandırmanın sınırları vardır: yayıcı yayın yapmayı keserse iz kaybolur, çok yollu yansıma yanlış sonuç verir ve gecikmeli sinyaller hiperbolleri bozar. Bu yüzden modern sistemler aktif sensörlerle pasif ölçümleri karşılaştırarak güvenilirlik artırır. Açık literatürde bu zincir, sensörden karar vericiye uzanan bir veri kaynağı olarak anlatılır; burada da onunla sınırlı kalıyoruz. Bu ortak resim, karar vericinin zamanında ve doğru soru sormasını sağlar."
+  },
+  {
+    "id": "ch09-s1",
+    "chapter": 9,
+    "title": "Özellik Çıkarımı ve Deinterleaving",
+    "text": "Ham darbe akışı tek başına anlamlı değildir. Alıcı önce her darbeden özellik çıkarır: frekans, darbe genişliği, genlik, geliş yönü ve zaman damgası. Ardından aynı kaynağa ait darbeleri ayırmak için deinterleaving yapılır. Tekrarlama aralığı tutarlılığı, frekans kararlılığı ve tarama desenleri bu gruplamada ipucu olur. Bazı yayıcılar frekans atlar ya da PRI değiştirir; bu durumda basit gruplama yanılabilir ve birden çok hipotez birlikte izlenir. İyi bir özellik seti, sınıflandırmanın temelidir; yanlış veya eksik özellik sonraki bütün kararları bozar. Bu katman, ham ölçümlerden anlamlı bir tehdit resmi çıkarmanın ilk basamağıdır. Bu bölümde önce darbeleri kaynaklarına ayırmayı, sonra onları tanımayı öğreneceğiz. Gürültülü ortamda bu gruplama çoğu zaman olasılıksal yapılır."
+  },
+  {
+    "id": "ch09-s2",
+    "chapter": 9,
+    "title": "Sınıflandırma: Kural Tabanlıdan Makine Öğrenmesine",
+    "text": "Tanıma, çıkarılan özellik vektörünü bir sınıf etiketine bağlar. Geleneksel sistemler kural tabanlıdır: frekans aralığı şu, darbe genişliği bu ise sınıf budur. Bu yöntem şeffaftır ama gürültüye ve kaymalara karşı kırılgandır. Makine öğrenmesi, örneklerden karar sınırı öğrenir; destek vektör makineleri, karar ağaçları ve sinir ağları bu amaçla kullanılabilir. Ancak iyi sonuç için kaliteli ve dengeli veri gerekir. Eğitim verisinde olmayan bir yayıcı türü test sırasında gelirse model yanlış sınıfa zorlayabilir; buna dağılım dışı örnek denir. Aşırı öğrenme de modelin eğitim setini ezberleyip yeni örneklerde zayıf kalmasına yol açar. Bu yüzden belirsizlik tahmini ve insan denetimi kritik önemdedir. Modelin güvenini ölçmek, sınıf etiketinden en az onun kadar önemlidir."
+  },
+  {
+    "id": "ch09-s3",
+    "chapter": 9,
+    "title": "Veri Kalitesi, Kaydırma ve Belirsizlik",
+    "text": "Öğrenen sistemler laboratuvarda değil, gürültülü ve değişken bir spektrumda çalışır. Sıcaklık, nem, anten açısı ve alıcı kalibrasyonu ölçülen özellikleri kaydırabilir. Çok yollu yansıma ve eksik darbeler özellik uzayını bulanıklaştırır. Ayrıca etiketler her zaman doğru olmayabilir; iki benzer yayıcı aynı sınıfa yazılabilir. İyi bir değerlendirme yalnızca doğruluk oranına değil, karışıklık matrisine, sınıf başına performansa ve güven aralığına bakar. Sınıf dengesizliği varsa yüksek doğruluk yanıltıcı olabilir; küçük sınıfın hatası büyük sorun yaratır. Modelin ne zaman emin olmadığını bilmesi, yanlış bir teşhisi kabul etmekten daha değerlidir. Bu bölümde sınıflandırma kararlarının nasıl denetleneceğini ve sınırlarının nasıl görüleceğini tartışacağız. Böylece hangi hatanın kabul edilebilir olduğu önceden tanımlanabilir. Veri temizliği de bu sürecin parçasıdır."
+  },
+  {
+    "id": "ch09-s4",
+    "chapter": 9,
+    "title": "Otonom EH ve İnsan Denetimi",
+    "text": "Elektronik harp saniyeler hatta milisaniyeler içinde karar gerektirir. Bu yüzden sensörden karar vericiye giden döngünün hızlandırılması için otonomi ve bilişsel yöntemler araştırılır. Sistem dinler, öğrenir, deneyimler ve stratejisini günceller; fakat her otonom karar bir risk taşır. Yanlış sınıflandırma dost bir yayını karıştırmaya, yanlış bir aldatma ise kaynak kaybına yol açabilir. Bu nedenle açık literatürde insan denetimi, açıklanabilirlik, test ve doğrulama ile yetki sınırları öne çıkar. Otonom bir sistemin ne yapabileceğini ve ne yapamayacağını tasarım aşamasında tanımlamak, sonradan hata ayıklamaktan çok daha güvenlidir. Güvenli geri çekilme ve manuel devralma mekanizmaları da bu tasarımın parçası olmalıdır. Böylece hız kazanılırken sorumluluk zinciri korunmuş olur. Bu denge, sistemin güvenilirliğini belirler."
+  },
+  {
+    "id": "ch10-s1",
+    "chapter": 10,
+    "title": "Senaryodan Modele: EH Simülasyonu",
+    "text": "Elektronik harp bir satranç oyunu gibidir: tek bir güç oranı değil, zamanlama, geometri ve belirsizlik de sonucu belirler. Simülasyon, gerçek donanımı riske atmadan senaryoyu parçalara ayırıp her parçayı matematiksel modele bağlamaktır. Önce senaryo tanımlanır: kim nerede, hangi sistem hangi frekansta, ne kadar güçle çalışıyor? Sonra her varlığın davranışı, yayılma kaybı, anten deseni ve karar kuralları modellenir. Çıktı olarak J/S, tespit olasılığı, iz kalitesi gibi ölçütler elde edilir. Model ne kadar ayrıntılıysa hesaplama o kadar pahalıdır; amaç gerçeğin kopyası değil, doğru soruları sorabilen kullanışlı bir soyutlamadır. İyi bir model, hangi ayrıntıyı dışarıda bıraktığını da açıkça söyler. Her katmanın hatası ayrı ayrı test edilebilir olmalıdır."
+  },
+  {
+    "id": "ch10-s2",
+    "chapter": 10,
+    "title": "Monte Carlo ve Belirsizlik",
+    "text": "Simülasyonda bazı şeyler rastgeledir: gürültü örnekleri, hedef manevraları, karıştırıcının tepki süresi, sensör hataları. Tek bir deterministik çalıştırma yanıltıcı olabilir. Monte Carlo yöntemi aynı senaryoyu farklı rastgele tohumlarla binlerce kez koşturur ve sonuçların dağılımına bakar. Ortalama kadar standart sapma, yüzdelik dilimler ve güven aralıkları da raporlanır. Örneğin ortalama tespit menzili kırk kilometre olsa bile, onuncu yüzdelik dilim otuz kilometre olabilir; bu farkı görmek planlamada hayatidir. Yeterli deneme sayısı, istenen güven aralığı genişliğine ve sonucun değişkenliğine bağlıdır. Monte Carlo, belirsizliği gizlemek yerine görünür kılar. Ayrıca duyarlılık analiziyle hangi rastgele girdinin sonucu en çok oynattığı bulunur. Böylece hesaplama bütçesi en kritik belirsizliğe ayrılır."
+  },
+  {
+    "id": "ch10-s3",
+    "chapter": 10,
+    "title": "Kampanya Düzeyi Analiz",
+    "text": "Tek bir karşılaşmanın ötesinde, görev ve kampanya düzeyinde de sorular sorulur: Bir görev gücü kaç sortide hedefine ulaşır? Spektrum kaynakları nasıl paylaşılır? Hangi yatırım en çok etki yaratır? Kampanya simülasyonları, tek tek angajmanları bir zaman çizelgesi üzerinde birleştirir; tedarik, bakım, kayıp ve yeniden konuşlanma gibi etkenleri hesaba katar. Göstergeler sayısaldır ama tek bir sayıya indirgenmemelidir: hayatta kalma, görev başarısı, yan etki ve maliyet birlikte değerlendirilir. Modelin sonucu, varsayımların ve senaryo kurgusunun gölgesini taşır. Bu yüzden kampanya analizinde duyarlılık ve senaryo karşılaştırması zorunludur; tek bir koşunun sonucu asla tek başına kanıt sayılmaz. Ayrıca lojistik ve iletişim darboğazları kampanya sonucunu değiştirebilir. Bu yüzden model dikkatle yorumlanmalıdır."
+  },
+  {
+    "id": "ch10-s4",
+    "chapter": 10,
+    "title": "Doğrulama, Geçerlik ve Sınırlar",
+    "text": "Bir simülasyon ne kadar güzel görünürse görünsün, doğrulanmadan karar vermek için kullanılamaz. Doğrulama, modelin yazılım ve matematiğinin doğru uygulandığını; geçerlik ise modelin gerçek dünyadaki soruyu makul doğrulukla temsil ettiğini kontrol eder. Bunun için birim testleri, korunum kontrolleri, sınır durumları ve mümkün olan yerlerde açık kaynak ölçümlerle karşılaştırma yapılır. Duyarlılık analizi, hangi parametrenin sonucu en çok oynattığını gösterir; Tornado grafiği bu etkiyi büyüklüğe göre sıralar. Modelin hangi durumlarda geçersiz olduğunu yazmak, en az sonuçları yazmak kadar önemlidir. Şimdi bu disiplinleri laboratuvar defterimize bağlayalım. Birim testleri her formülün ve birim dönüşümünün doğruluğunu sürekli denetler. Kod ile dokümantasyon arasındaki tutarsızlık da hata kaynağıdır. Açık kaynak verilerle karşılaştırma, modelin güvenilirliğini artırır."
+  },
+  {
+    "id": "ch11-s1",
+    "chapter": 11,
+    "title": "Havadan EH: Savaş Uçakları ve Destek Uçakları",
+    "text": "Elektronik harp havada farklı katmanlarda yaşar. Savaş uçakları kendilerini korumak için radar ikaz alıcısı, karıştırıcı ve chaff ile flare taşır. Özel donanımlı elektronik taarruz uçakları ise daha güçlü karıştırıcılar ve geniş bantlı alıcılarla paketlerin önünü açar. Havadan erken uyarı ve kontrol uçakları geniş bir bölgeyi tarayan radarıyla hava resmini kurar ve komuta kontrol sağlar. Bu platformların hiçbiri tek başına çalışmaz; veri bağlantıları ve ortak spektrum yönetimiyle birbirine bağlanır. Fotoğraflarda gördüğümüz uçaklar, bu görev mimarisinin yalnızca görünen yüzleridir. Görev planlamasında her platformun anten kapsaması ve frekans kullanımı birbirine göre düzenlenir. Veri bağlantıları karıştırılabilir veya kesilebilir; bu yüzden yedeklilik önemlidir. Görev komutanı spektrum resmini bütün olarak görür."
+  },
+  {
+    "id": "ch11-s2",
+    "chapter": 11,
+    "title": "Denizde EH: Gemiler ve Kıyı",
+    "text": "Bir savaş gemisi yüzen bir sensör ve elektronik harp düğümüdür. Direklerdeki ESM antenleri çevredeki yayınları dinlerken, faz dizili radarlar hava ve deniz yüzeyini tarar; chaff ve decoy lançerleri gelen füzeleri şaşırtmak için hazır bekler. Geminin büyük metal yapısı radar kesitini artırır; bu yüzden gemilerde soğurucu malzeme, şekillendirme ve yayın yönetimi birlikte kullanılır. Kıyı istasyonları ise denizden gelen düşük uçan hedefleri erken görmek için ufuk ötesi ve kıyı radar ağlarından yararlanır. Deniz ortamında çok yollu yansıma ve yüzey yankıları, kara ortamına göre daha karmaşık bir elektromanyetik manzara oluşturur. Bu nedenle denizde yanlış alarm oranını düşürmek ayrı bir mühendislik başlığıdır."
+  },
+  {
+    "id": "ch11-s3",
+    "chapter": 11,
+    "title": "Karada EH: Seyyar ve Sabit Sistemler",
+    "text": "Karada elektronik harp, sabit radarlar, seyyar karıştırıcılar ve pasif dinleme istasyonları arasında bir ağ olarak kurulur. Yüksek bir tepenin üzerindeki radar ufuk çizgisini genişletir; seyyar bir ESM aracı ise sessizce dinleyerek yayınların haritasını çıkarır. Karıştırma için yüksek güç ve büyük antenler gerekebilir; bu da araç boyutunu ve ısı yönetimini sınırlar. Dağınık, ağ bağlantılı sensörler tek bir güçlü sisteme göre daha dayanıklıdır, çünkü bir düğüm kaybedilse bile resmin bir kısmı ayakta kalır. Ancak koordinasyon ve zaman senkronizasyonu giderek daha kritik hale gelir. Ağın gecikmesi ve veri bağının güvenilirliği, karar kalitesini doğrudan etkiler. Seyyar sistemler hızla konuşlanabilir ama güç ve anten boyutu sınırlıdır."
+  },
+  {
+    "id": "ch11-s4",
+    "chapter": 11,
+    "title": "Uzaydan EH: Uydular ve GNSS",
+    "text": "Uzay, elektronik harp için geniş bir görüş alanı sunar. Uydular geniş bölgeleri kapsayan haberleşme, seyrüsefer ve istihbarat hizmetleri sağlar; öte yandan uzaydan yapılan dinleme ve yayın da spektrum mücadelesinin parçasıdır. Sivil hayatta en çok hissedilen konu uydu seyrüsefer sistemleridir. GNSS sinyalleri dünya yüzeyine çok zayıf ulaşır ve bu yüzden karıştırmaya veya sahte sinyalle aldatmaya karşı hassastır. Havacılık, denizcilik, elektrik şebekeleri ve bankalar zamanı bu sinyallerden alır. Bu yüzden modern tartışma yalnızca askeri değil, sivil dayanıklılık ve yedek konumlandırma sistemleri etrafında da döner. Alıcı tarafında anten tasarımı, çoklu frekans ve bütünlük denetimi korumanın parçalarıdır. Uzay hava sahası da uluslararası koordinasyon gerektirir. Spektrum paylaşımı burada da temel sorudur."
+  },
+  {
+    "id": "ch12-s1",
+    "chapter": 12,
+    "title": "Hukuki Çerçeve: Hava, Deniz, Uzay ve Spektrum",
+    "text": "Elektromanyetik spektrum fiziksel bir kaynak olduğu kadar hukuki bir alandır. Uluslararası hukukta kuvvet kullanma yasağı, çatışma hukukunun ayırt etme, orantılılık ve önlem ilkeleri elektronik harp eylemlerini de kapsar. Radyo spektrumunun kullanımı ise Uluslararası Telekomünikasyon Birliği'nin radyo düzenlemeleriyle çerçevelenir; zararlı girişim yasaklanmıştır. Sivil havacılık, denizcilik ve acil iletişim gibi hizmetlerin korunması özel önem taşır. Barış zamanında GPS karıştırıcısı kullanmak birçok ülkede açıkça suçtur. Uzayda ise dış uzay antlaşması gibi metinler askeri kullanımı sınırlayan ilkeler içerir. Bu ders hukuki tavsiye değildir; yalnızca kavramsal bir çerçeve sunar. Ulusal mevzuat da spektrum kullanımını ve girişim yaptırımlarını ayrıca düzenler. Bu düzenlemeler barış zamanı ile çatışma hukuku arasında köprü kurar."
+  },
+  {
+    "id": "ch12-s2",
+    "chapter": 12,
+    "title": "Etik, Sorumluluk ve Farkındalık",
+    "text": "Elektronik harp çift kullanımlı bir teknolojidir: aynı anten ve alıcı hem eğitim hem de saldırı için kullanılabilir. Bu yüzden sorumluluk yalnızca mühendislikte değil, kullanım bağlamındadır. Yanlış hedeflenmiş bir karıştırma hastane çağrılarını, uçak seyrüseferini veya acil yardım iletişimini kesebilir. Açık kaynaklı öğrenme, simülasyon ve savunma araştırması değerlidir; ancak gerçek sistem parametreleri, operasyonel tarifler ve tehdit kütüphaneleri bu dersin kapsamı dışındadır. Bu sınır, hem etik hem de hukuki bir tercihtir. Spektrumu korumak, onu kimin ne zaman kullanacağını düşünmekle başlar. Mühendislik öğrencisi için doğru soru, bu bilgiyi nasıl sorumlu ve savunmacı bir bağlamda kullanacağıdır. Açık kaynak toplulukları güvenlik araştırmasını ve eğitimi destekleyebilir. Ancak paylaşılan bilginin sınırı sorumlulukla çizilir."
+  },
+  {
+    "id": "ch12-s3",
+    "chapter": 12,
+    "title": "Otonomi ve Bilişsel EH",
+    "text": "Geleceğin elektronik harbi daha hızlı ve daha bağlantılı görünüyor. Yazılım tanımlı radyolar ve hızlı dijital işlemciler, aynı donanım üzerinde farklı dalga biçimlerini çalıştırabilir. Bilişsel sistemler, ortamı gözleyip karıştırma stratejisini gerçek zamanlı güncellemeyi hedefler. Ancak otonomi beraberinde doğrulama, şeffaflık ve hesap verebilirlik sorularını getirir. Bir algoritmanın neden o kararı verdiğini açıklayamıyorsak, sonuçlarından kim sorumludur? Bu yüzden insan gözetimi, test edilebilirlik ve güvenli geri çekilme mekanizmaları tasarımın parçası olmalıdır. Ayrıca otonom sistemlerin test ortamları gerçekçi ama güvenli olmalı; dağılım dışı durumlarda sisteme güvenmek yerine belirsizliği bildirmesi beklenmelidir. Teknoloji hızlanırken mühendislik etiği de onunla birlikte evrilmek zorundadır. İnsan denetimi, sistemin sınırlarını bilen bir operatörle anlam kazanır."
+  },
+  {
+    "id": "ch12-s4",
+    "chapter": 12,
+    "title": "Gelecek ve Kapanış: Spektrumu Korumak",
+    "text": "Bu yolculukta spektrumun nasıl kullanıldığını ve korunduğunu gördük. Chain Home'un direklerinden bugünün sayısal radyolarına, karıştırma denkleminden TDOA konumlandırmaya, chaff bulutlarından adaptif hüzmelemeye kadar gelen fikirlerin çoğu hâlâ aynı temel sorulara yanıt arıyor: Enerjiyi nasıl verimli kullanırım? Bilgiyi gürültüden nasıl ayırırım? Karşı tarafın ne bildiğini nasıl kısıtlarım? Spektrum paylaşılan bir kaynaktır; onu korumak için teknik bilgi, hukuki çerçeve ve etik sorumluluk birlikte gerekir. Laboratuvarlarda denklemleri kurcalayın, ama sınırları unutmayın: burada öğrendikleriniz yalnızca eğitim ve farkındalık içindir. Bir sonraki adım, gözlem yeteneğinizi merak ve sorumlulukla birleştirmektir. Belki bir gün bu denklemleri savunma, seyrüsefer bütünlüğü veya spektrum paylaşımı için kullanacaksınız. Hangi yönde ilerlerseniz ilerleyin, merakınızı ve etik sınırlarınızı birlikte taşıyın."
+  }
+]
