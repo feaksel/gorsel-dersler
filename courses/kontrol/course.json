@@ -1,0 +1,199 @@
+{
+  "order": 9,
+  "title1": "SIFIRDAN",
+  "title2": "KONTROLE",
+  "name": "Sıfırdan Kontrole",
+  "short": "Kontrole",
+  "fullTitle": "Sıfırdan Kontrole — Kök Yer Eğrisinden PID'e",
+  "category": "Kontrol Sistemleri",
+  "track": "temel",
+  "kicker": "KÖK YER EĞRİSİNDEN PID'E · KONTROL SİSTEMLERİ",
+  "desc": "Bir termostatın aç-kapa mantığından gimbal stabilize ve otonom uçuşa: sistem modelleme, Laplace, kök yer eğrisi, Bode/Nyquist, PID ayarı, durum uzayı ve gözlemciler. Kararlılığı canlı grafiklerle görerek tasarla.",
+  "blurb": "Kök yer eğrisinden PID'e, durum uzayından Kalman'a: sistemleri modelle, kararlılığı gör, kontrolü tasarla.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "sliders",
+  "accent": "#b48cff",
+  "accent2": "#5ad7e8",
+  "grad": [
+    "#d8c4ff",
+    "#9670f0"
+  ],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan Kontrole kapak görseli: s-düzleminde kök yer eğrisi dalları, kutuplar, ±jω geçişi ve altta canlı basamak cevabı eğrisi",
+  "features": [
+    "Sesli anlatım",
+    "Karaoke altyazı",
+    "6 lab",
+    "KaTeX derinleşme"
+  ],
+  "cardStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "55",
+      "l": "sahne"
+    },
+    {
+      "v": "45:47",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    }
+  ],
+  "modalStats": [
+    {
+      "v": "13",
+      "l": "bölüm"
+    },
+    {
+      "v": "55",
+      "l": "sahne"
+    },
+    {
+      "v": "45:47",
+      "l": "sesli anlatım"
+    },
+    {
+      "v": "6",
+      "l": "lab"
+    },
+    {
+      "v": "26",
+      "l": "soru"
+    },
+    {
+      "v": "167",
+      "l": "terim"
+    }
+  ],
+  "learn": [
+    "Fiziksel sistemleri transfer fonksiyonu ve durum uzayına modellemek",
+    "Kararlılığı zaman cevabı, kök yer eğrisi, Bode ve Nyquist ile değerlendirmek",
+    "PID ve ileri PID yapılarını (filtre, anti-windup, feed-forward, kaskad) tasarlamak",
+    "Durum geri besleme, kutup atama, LQR ve gözlemci/Kalman kestirimi kurmak",
+    "Gimbal, quadrotor ve güdüm gibi gerçek sistemlerde kontrol döngüsü ayarlamak"
+  ],
+  "labs": [
+    "PID Tezgâhı",
+    "Kök Yer Eğrisi Sürükleme",
+    "Bode & Kararlılık Marjı Okuyucu",
+    "Durum Uzayı Kutup Atama",
+    "Gözlemci & Kalman",
+    "Gimbal Stabilizasyon"
+  ],
+  "extras": [
+    {
+      "k": "Derinleşme",
+      "v": "13 bölüm · KaTeX'li notlar"
+    },
+    {
+      "k": "Mini test",
+      "v": "26 açıklamalı soru"
+    },
+    {
+      "k": "Sözlük",
+      "v": "167 terimlik sözlük"
+    },
+    {
+      "k": "Tarihçe",
+      "v": "15 duraklı görselli zaman çizelgesi"
+    },
+    {
+      "k": "Anlatım",
+      "v": "~46 dk Türkçe nöral ses · kelime bazlı altyazı"
+    },
+    {
+      "k": "Arşiv",
+      "v": "Wikimedia Commons'tan 17 gerçek fotoğraf"
+    }
+  ],
+  "chapters": [
+    {
+      "n": "00",
+      "t": "Kontrol Nedir? Açık ve Kapalı Çevrim",
+      "meta": "3 sahne · 02:04"
+    },
+    {
+      "n": "01",
+      "t": "Sistem Modelleme",
+      "meta": "5 sahne · 03:55"
+    },
+    {
+      "n": "02",
+      "t": "Laplace ve Transfer Fonksiyonları",
+      "meta": "4 sahne · 03:19"
+    },
+    {
+      "n": "03",
+      "t": "Zaman Cevabı ve Kararlılık",
+      "meta": "4 sahne · 03:17",
+      "lab": "PID Tezgâhı"
+    },
+    {
+      "n": "04",
+      "t": "Kök Yer Eğrisi",
+      "meta": "4 sahne · 03:30",
+      "lab": "Kök Yer Eğrisi Sürükleme"
+    },
+    {
+      "n": "05",
+      "t": "Frekans Yanıtı: Bode ve Nyquist",
+      "meta": "5 sahne · 04:09",
+      "lab": "Bode & Kararlılık Marjı Okuyucu"
+    },
+    {
+      "n": "06",
+      "t": "PID Denetleyici",
+      "meta": "5 sahne · 04:12",
+      "lab": "PID Tezgâhı"
+    },
+    {
+      "n": "07",
+      "t": "İleri PID ve Kazanç Zamanlama",
+      "meta": "4 sahne · 03:14",
+      "lab": "PID Tezgâhı"
+    },
+    {
+      "n": "08",
+      "t": "Durum Uzayı ve Geri Besleme",
+      "meta": "5 sahne · 04:07",
+      "lab": "Durum Uzayı Kutup Atama"
+    },
+    {
+      "n": "09",
+      "t": "Gözlemciler ve Kestiriciler",
+      "meta": "4 sahne · 03:29",
+      "lab": "Gözlemci & Kalman"
+    },
+    {
+      "n": "10",
+      "t": "Ayrık Zaman Kontrolü",
+      "meta": "4 sahne · 03:23"
+    },
+    {
+      "n": "11",
+      "t": "Doğrusal Olmayan Kontrol ve Pratik",
+      "meta": "4 sahne · 03:40"
+    },
+    {
+      "n": "12",
+      "t": "Gerçek Sistemler: Gimbal, Quadrotor, Füze",
+      "meta": "4 sahne · 03:29",
+      "lab": "Gimbal Stabilizasyon"
+    }
+  ],
+  "keywords": "kontrol kontrol sistemleri pid kok yer egrisi bode nyquist kararlilik durum uzayi gozlemci kalman gimbal quadrotor otopilot",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 55,
+    "audioSec": 2747,
+    "labs": 6,
+    "questions": 26,
+    "terms": 167
+  }
+}
