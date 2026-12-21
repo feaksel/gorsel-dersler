@@ -1,0 +1,76 @@
+{
+  "order": 13,
+  "title1": "SIFIRDAN",
+  "title2": "PCB'YE",
+  "name": "Sıfırdan PCB'ye",
+  "short": "PCB'ye",
+  "fullTitle": "Sıfırdan PCB'ye — Şemadan Üretime",
+  "category": "PCB & Donanım Tasarımı",
+  "track": "donanim",
+  "kicker": "ŞEMADAN ÜRETİME · PCB VE SİNYAL BÜTÜNLÜĞÜ",
+  "desc": "Bir şemadan fabrikadan çıkmış karta giden yol: katman yığını, empedans kontrollü yollar, dönüş akımları, PDN, diferansiyel çiftler, DFM ve bring-up. Kartı çizerken elektronun nereye gittiğini görerek tasarla.",
+  "blurb": "Şemadan üretime: stackup, 50 Ω yollar, dönüş akımları, PDN, diferansiyel çiftler, DFM ve bring-up.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "board",
+  "accent": "#a3e635",
+  "accent2": "#5ad7e8",
+  "grad": ["#d7f59b", "#7fc41f"],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan PCB'ye kapak görseli: koyu zeminde dört katmanlı perspektif PCB yığını (sinyal, toprak, güç, sinyal), akan yeşil izler, altın pedler ve altta diferansiyel sinyal dalgası",
+  "features": ["Sesli anlatım", "Karaoke altyazı", "6 lab", "KaTeX derinleşme"],
+  "cardStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "54", "l": "sahne" },
+    { "v": "44:03", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" }
+  ],
+  "modalStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "54", "l": "sahne" },
+    { "v": "44:03", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" },
+    { "v": "26", "l": "soru" },
+    { "v": "159", "l": "terim" }
+  ],
+  "learn": [
+    "Katman yığını ve malzeme seçimini empedans ve üretim gereksinimlerine göre yapmak",
+    "Mikroşerit/stripline ve diferansiyel çift empedanslarını hesaplamak",
+    "Dönüş akımı yolları, split plane ve via geçişlerinin gürültü etkisini görmek",
+    "PDN ve decoupling tasarımıyla güç bütünlüğünü sağlamak",
+    "DFM kuralları, üretim çıktıları ve güvenli bring-up sırasını uygulamak"
+  ],
+  "labs": [
+    "Stackup Kurucu",
+    "50 Ω Mikroşerit & Diferansiyel",
+    "Dönüş Yolu & Via Görselleştirici",
+    "Decoupling & PDN Seçici",
+    "DRC/DFM Kural Denetleyicisi",
+    "Bring-up Test Sırası"
+  ],
+  "extras": [
+    { "k": "Derinleşme", "v": "13 bölüm · KaTeX'li notlar (116 bin karakter)" },
+    { "k": "Mini test", "v": "26 açıklamalı soru" },
+    { "k": "Sözlük", "v": "159 terimlik sözlük" },
+    { "k": "Tarihçe", "v": "16 duraklı görselli zaman çizelgesi" },
+    { "k": "Anlatım", "v": "44:03 Türkçe nöral ses · kelime bazlı altyazı" },
+    { "k": "Arşiv", "v": "Wikimedia Commons'tan 23 gerçek fotoğraf" }
+  ],
+  "chapters": [
+    { "n": "00", "t": "Kartın Anatomisi", "meta": "3 sahne · 02:27", "sub": "Substrat, bakır, lehim maskesi, silkscreen, via ve pad", "lab": "" },
+    { "n": "01", "t": "Şemadan Netlist'e", "meta": "4 sahne · 03:11", "sub": "Sembol, hiyerarşi, net, ERC, BOM", "lab": "" },
+    { "n": "02", "t": "Katman Yığını ve Malzemeler", "meta": "5 sahne · 03:56", "sub": "FR-4, prepreg/core, 2/4/6 katman, Dk, Df, kalınlık", "lab": "Stackup Kurucu" },
+    { "n": "03", "t": "Empedans Kontrollü Yollar", "meta": "5 sahne · 04:26", "sub": "Mikroşerit, stripline, 50 Ω, diferansiyel 90/100 Ω, TDR", "lab": "50 Ω Mikroşerit & Diferansiyel" },
+    { "n": "04", "t": "Dönüş Yolları ve Toprak", "meta": "4 sahne · 03:02", "sub": "Dönüş akımı, split plane, via, dikiş via’ları, ground loop", "lab": "Dönüş Yolu & Via Görselleştirici" },
+    { "n": "05", "t": "Güç Bütünlüğü", "meta": "4 sahne · 03:19", "sub": "PDN, decoupling, ESR/ESL, ferrit, LDO, hedef empedans", "lab": "Decoupling & PDN Seçici" },
+    { "n": "06", "t": "Diferansiyel Çiftler ve Yüksek Hız", "meta": "5 sahne · 03:55", "sub": "Uzunluk eşleme, skew, via stub, sonlandırma, eye, jitter", "lab": "" },
+    { "n": "07", "t": "Yerleşim ve Yönlendirme", "meta": "4 sahne · 03:24", "sub": "Placement, katman ataması, net sınıfları, length tuning", "lab": "" },
+    { "n": "08", "t": "Isı ve Güç Elektroniği Yerleşimi", "meta": "4 sahne · 03:16", "sub": "Termal via, bakır alan, creepage, izolasyon, snubber", "lab": "" },
+    { "n": "09", "t": "DFM, DFA ve Üretim Çıktıları", "meta": "4 sahne · 03:18", "sub": "DRC, Gerber/ODB++, BOM, CPL, panel, fiducial", "lab": "DRC/DFM Kural Denetleyicisi" },
+    { "n": "10", "t": "EMC ve Sinyal Temizliği", "meta": "4 sahne · 03:16", "sub": "Kenar yayılımı, filtre, ekranlama, ESD, koruma", "lab": "" },
+    { "n": "11", "t": "Bring-up ve Test", "meta": "4 sahne · 03:11", "sub": "İlk enerji, smoke test, osiloskop, test noktaları, arıza", "lab": "Bring-up Test Sırası" },
+    { "n": "12", "t": "Vaka: Bir Kartın Doğuşu", "meta": "4 sahne · 03:15", "sub": "Şemadan üretime uçtan uca USB-C sensör kartı", "lab": "" }
+  ],
+  "keywords": "pcb kart tasarimi stackup empedans mikroserit stripline donus yolu pdn decoupling diferansiyel dfm gerber bring-up sinyal butunlugu",
+  "metrics": { "chapters": 13, "scenes": 54, "audioSec": 2643, "labs": 6, "questions": 26, "terms": 159 }
+}
