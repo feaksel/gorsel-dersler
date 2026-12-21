@@ -1,0 +1,38 @@
+{
+  "earth": {
+    "file": "img/samples/earth.webp",
+    "sourceSlug": "earth",
+    "commonsTitle": "File:The Earth seen from Apollo 17.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+    "author": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "width": 512,
+    "height": 512,
+    "kb": 51.1
+  },
+  "hubble": {
+    "file": "img/samples/hubble.webp",
+    "sourceSlug": "hubble-udf",
+    "commonsTitle": "File:Hubble ultra deep field.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Hubble_ultra_deep_field.jpg",
+    "author": "NASA and the European Space Agency.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "width": 512,
+    "height": 512,
+    "kb": 35.7
+  },
+  "delta": {
+    "file": "img/samples/delta.webp",
+    "sourceSlug": "landsat-lena",
+    "commonsTitle": "File:Lena River Delta - Landsat 2000.jpg",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Lena_River_Delta_-_Landsat_2000.jpg",
+    "author": "none (Landsat)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "width": 512,
+    "height": 512,
+    "kb": 101.3
+  }
+}
