@@ -1,0 +1,76 @@
+{
+  "format": "int16-iq-le",
+  "description": "SDR dersi Lab 05 için sentetik IQ kaydı. Gerçek yayın kaydı değildir; tüm örnekler scripts/make-capture.mjs ile üretilmiştir.",
+  "legal": "Yalnızca eğitim amaçlı sentetik veri. Gerçek alımlarda açık ve yasal yayınlarla sınırlı kalın.",
+  "totalSamples": 51200,
+  "fileBytes": 204800,
+  "sampleLayout": "sol sağ: int16 I, int16 Q (little-endian), normalize -32768..32767",
+  "segments": [
+    {
+      "id": "adsb-id",
+      "type": "adsb",
+      "label": "ADS-B DF17 · tanımlama (çağrı işareti)",
+      "offset": 0,
+      "samples": 640,
+      "sampleRate": 4000000,
+      "freqMHz": 1090,
+      "frameOffset": 80,
+      "frameSamples": 480
+    },
+    {
+      "id": "adsb-pos-even",
+      "type": "adsb",
+      "label": "ADS-B DF17 · konum (çift çerçeve)",
+      "offset": 640,
+      "samples": 640,
+      "sampleRate": 4000000,
+      "freqMHz": 1090,
+      "frameOffset": 80,
+      "frameSamples": 480
+    },
+    {
+      "id": "adsb-pos-odd",
+      "type": "adsb",
+      "label": "ADS-B DF17 · konum (tek çerçeve)",
+      "offset": 1280,
+      "samples": 640,
+      "sampleRate": 4000000,
+      "freqMHz": 1090,
+      "frameOffset": 80,
+      "frameSamples": 480
+    },
+    {
+      "id": "adsb-vel",
+      "type": "adsb",
+      "label": "ADS-B DF17 · hız",
+      "offset": 1920,
+      "samples": 640,
+      "sampleRate": 4000000,
+      "freqMHz": 1090,
+      "frameOffset": 80,
+      "frameSamples": 480
+    },
+    {
+      "id": "adsb-bad",
+      "type": "adsb",
+      "label": "ADS-B DF17 · bozuk çerçeve (CRC hatası)",
+      "offset": 2560,
+      "samples": 640,
+      "sampleRate": 4000000,
+      "freqMHz": 1090,
+      "frameOffset": 80,
+      "frameSamples": 480
+    },
+    {
+      "id": "apt-2lines",
+      "type": "apt",
+      "label": "NOAA APT · 2 satır sentetik görüntü (48 kHz karma)",
+      "offset": 3200,
+      "samples": 48000,
+      "sampleRate": 48000,
+      "lines": 2,
+      "linePixels": 2080,
+      "pixelRate": 4160
+    }
+  ]
+}
