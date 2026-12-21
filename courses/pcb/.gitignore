@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.vite/
+*.log
+script/tts-log.txt
+.DS_Store
+Thumbs.db
+
+# QA görselleri: kapak, sinema, laboratuvarlar, sahne kareleri, cihaz ve kontak sayfaları repoda kalır
+docs/qa/*
+!docs/qa/cover.png
+!docs/qa/ui-*.png
+!docs/qa/lab-*.png
+!docs/qa/ch??-s?.png
+!docs/qa/mobil-*.png
+!docs/qa/tablet-*.png
+!docs/qa/_sheet-*.jpg
+!docs/qa/_fotograf-contact-sheet.jpg

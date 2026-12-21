@@ -1,0 +1,61 @@
+// PCB Tasarım Kontrol Listesi — ansiklopedinin "Kontrol Listesi" sekmesi
+export const checklist = [
+  {
+    no: '01',
+    title: 'Şema ve Netlist',
+    lead: 'Kartı çizmeden önce kâğıt üzerindeki elektriğin doğru olduğundan emin olun.',
+    items: [
+      'Her bileşenin referansı benzersiz; BOM ile şema arasında eksik/fazla parça yok.',
+      'ERC temiz: bağlanmamış pin, sürücüsüz güç girişi, çakışan çıkış ve yanlış yönlü diyot kalmadı.',
+      'Güç ağacı ve gerilim seviyeleri (5 V → 3,3 V → 1,2 V) yüklere göre belgelendi.',
+      'Her konnektörün pin sırası, kutuplaması ve koruma elemanları (ESD, ters polarite) tanımlandı.',
+      'Test noktaları (TP) kritik raylar, saatler ve haberleşme hatları için şemada işaretlendi.',
+      'DNP (montaj edilmeyecek) bileşenler ve alternatif parça numaraları not edildi.',
+    ],
+  },
+  {
+    no: '02',
+    title: 'Stackup, Empedans ve Güç Bütünlüğü',
+    lead: 'Katman kararları, yönlendirmeye başlamadan önce üreticiyle netleşmeli.',
+    items: [
+      'Katman sayısı ve yığın (Sinyal–Toprak–Güç–Sinyal) sinyal hızına ve yoğunluğa uygun seçildi.',
+      'Toplam kalınlık hedefi (1,6 mm ± %10) ve bakır ağırlıkları stackup tablosunda tutarlı.',
+      'Kontrollü empedans hedefleri (50 Ω tek uçlu, 90/100 Ω diferansiyel) ve toleransları tanımlandı.',
+      'Empedans kuplonu (coupon) panel kenarına eklendi ve TDR ölçümü istendi.',
+      'Yüksek hızlı izlerin altında kesintisiz referans düzlemi var; split plane üzerinden geçiş yok.',
+      'Via geçişlerinde dönüş viası hemen yanında; via stub gerekiyorsa back-drilling planlandı.',
+      'Her güç rayı için hedef empedans (ΔV/ΔI) hesaplandı; decoupling kondansatörleri pinlere yakın.',
+      'Decoupling via’ları kısa ve geniş; kondansatör toprak bağlantısı doğrudan düzleme iniyor.',
+    ],
+  },
+  {
+    no: '03',
+    title: 'Yerleşim, Yönlendirme ve Üretim',
+    lead: 'Tasarımın fabrikada ve dizgi hattında sorunsuz ilerleyeceğinden emin olun.',
+    items: [
+      'Konnektörler kenarda, montaj delikleri ve anten keepout bölgeleri boş bırakıldı.',
+      'Kristal osilatörler saat pinlerine yakın; altlarında kesintisiz toprak düzlemi var.',
+      'Diferansiyel çiftler simetrik yürütüldü, uzunluk eşlemesi ve skew bütçesi sağlandı.',
+      'Güç izleri akım beklentisine göre geniş; gerekli yerlerde dikiş via’larıyla desteklendi.',
+      'DRC ve DFM temiz: minimum iz/boşluk, halka genişliği, delik çapı ve aspect ratio üretici sınırlarında.',
+      'Silkscreen açık pedlerin üzerinde değil; polarite ve pin 1 işaretleri okunur.',
+      'Fiducial’lar (en az iki global) ve panel/teslim kenar boşlukları yerleştirildi.',
+      'Gerber/ODB++, Excellon matkap, BOM ve CPL dosyaları bağımsız görüntüleyicide doğrulandı.',
+    ],
+  },
+  {
+    no: '04',
+    title: 'Bring-up ve Doğrulama',
+    lead: 'Kartı ilk kez enerjilendirmeden önce sırayı ve ölçüm planını hazırlayın.',
+    items: [
+      'Enerji öncesi göz muayenesi: lehim köprüsü, eksik bileşen, ters polarite, yabancı parça yok.',
+      'Her güç rayının toprağa karşı direnci ölçüldü; kısa devre şüphesi yok.',
+      'Tezgâh kaynağında gerilim doğru, akım sınırı beklenen boşta akımın biraz üzerinde ayarlandı.',
+      'Raylar en düşük gerilimden başlayarak sırayla yükseltildi; ani ısınma veya aşırı akım yok.',
+      'Ray dalgalanması kısa toprak ucu ve uygun bant genişliğiyle ölçüldü; tolerans içinde.',
+      'Saat frekansı, jitter ve kritik veri hatları (USB, SPI, I2C) doğrulandı.',
+      'Ölçüm sonuçları, seri numarası ve yazılım sürümü bring-up kaydına işlendi.',
+      'Bulunan arızalar, kök nedeni ve düzeltmesi bir sonraki revizyona geri bildirim olarak yazıldı.',
+    ],
+  },
+];
