@@ -1,0 +1,89 @@
+{
+  "order": 7,
+  "title1": "SIFIRDAN",
+  "title2": "RF'E",
+  "name": "Sıfırdan RF'e",
+  "short": "RF'e",
+  "fullTitle": "Sıfırdan RF'e — Antenden Smith Chart'a",
+  "category": "RF & Mikrodalga",
+  "track": "haberlesme",
+  "kicker": "İLETİM HATTINDAN ANTENE · RF MÜHENDİSLİĞİ",
+  "desc": "İletim hattındaki yansımadan Smith chart'taki noktaya, empedans uyumlamadan anten dizilerine, S-parametrelerinden link bütçesine ve RF ölçümüne uzanan bütün zinciri sesli, animasyonlu ve laboratuvarlı bir yolculukla öğretir. 13 bölüm, 56 sahne ve 6 gerçek etkileşimli laboratuvar; her formül çözümlü örneklerle ve sahada karşılaşılan hatalarla birlikte kurulur.",
+  "blurb": "İletim hattı, Smith chart, empedans uyumlama, antenler, link bütçesi ve RF ölçümü: sıfırdan RF mühendisliği, sesli ve laboratuvarlı.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "antenna",
+  "accent": "#7cc4ff",
+  "accent2": "#b48cff",
+  "grad": ["#bfe0ff", "#5aa9f5"],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan RF'e kapağı: solda başlık ve başlat düğmesi, sağda Smith chart üzerinde canlı empedans noktası ve altta duran dalga çizimi.",
+  "features": [
+    "Sesli anlatım",
+    "Karaoke altyazı",
+    "6 interaktif lab",
+    "KaTeX derinleşme",
+    "Formül föyü"
+  ],
+  "cardStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "56", "l": "sahne" },
+    { "v": "44:37", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" }
+  ],
+  "modalStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "56", "l": "sahne" },
+    { "v": "44:37", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" },
+    { "v": "26", "l": "soru" },
+    { "v": "174", "l": "terim" }
+  ],
+  "learn": [
+    "Bir iletim hattında gerilim, akım, yansıma katsayısı, VSWR ve empedans dönüşümünü hesaplamak",
+    "Smith chart üzerinde empedans ve admitans okumak; L-network, çeyrek dalga trafo ve stub ile uyumlamak",
+    "S-parametrelerini, VNA kalibrasyonunu ve ölçüm hatalarını (fixture, de-embedding) yorumlamak",
+    "Dipol, dizi faktörü, polarizasyon ve anten ailelerini kazanç–hüzme–bant ödünleşimleriyle seçmek",
+    "Friis, Fresnel, ITU-R yağmur modeli, gürültü/kaskad NF, IP3 ve link bütçesiyle sistem tasarlamak"
+  ],
+  "labs": [
+    "İletim Hattı & VSWR Hesaplayıcı",
+    "Smith Chart Eşleme Laboratuvarı",
+    "VNA & S-Parametresi",
+    "Anten Hüzme & Dizi Faktörü",
+    "Friis Link Bütçesi",
+    "Gürültü & Dinamik Aralık"
+  ],
+  "extras": [
+    { "k": "Derinleşme", "v": "13 bölüm · KaTeX'li notlar (≈117 bin karakter)" },
+    { "k": "Mini test", "v": "26 açıklamalı soru" },
+    { "k": "Sözlük", "v": "174 terimlik Türkçe–İngilizce sözlük" },
+    { "k": "Tarihçe", "v": "16 duraklı görselli zaman çizelgesi (1865 → 2026)" },
+    { "k": "Anlatım", "v": "44:37 Türkçe nöral ses · kelime bazlı altyazı" },
+    { "k": "Arşiv", "v": "Wikimedia Commons'tan 20 lisanslı gerçek fotoğraf" }
+  ],
+  "chapters": [
+    { "n": "00", "t": "RF'e Giriş ve Elektromanyetik Spektrum", "meta": "3 sahne · 2:43", "sub": "Görünmeyen dalgaların dili: frekans, dalga boyu ve bir RF sisteminin blokları." },
+    { "n": "01", "t": "İletim Hatları", "meta": "5 sahne · 3:36", "sub": "Dalga boyuyla yarışan tellerde gerilim ve akım artık konumun fonksiyonudur.", "lab": "İletim Hattı & VSWR Hesaplayıcı" },
+    { "n": "02", "t": "Smith Chart", "meta": "5 sahne · 3:47", "sub": "Karmaşık yansıma düzleminde bütün empedans evrenini tek bir daireye sığdıran araç.", "lab": "Smith Chart Eşleme Laboratuvarı" },
+    { "n": "03", "t": "Empedans Uyumlama", "meta": "5 sahne · 3:48", "sub": "Yansıyan gücü geri kazanmak ve PA'yı korumak için reaktif devrelerle 50 Ω'a yolculuk.", "lab": "Smith Chart Eşleme Laboratuvarı" },
+    { "n": "04", "t": "S-Parametreleri ve Ağ Analizi", "meta": "4 sahne · 3:15", "sub": "Yüksek frekansta devreyi değil, yürüyen dalgaların saçılmasını ölçeriz.", "lab": "VNA & S-Parametresi" },
+    { "n": "05", "t": "Rezonatörler ve Filtreler", "meta": "4 sahne · 3:12", "sub": "Frekansı seçmek: enerjiyi doğru frekansta hapseden devreler ve keskin filtreler." },
+    { "n": "06", "t": "Anten Teorisi", "meta": "5 sahne · 3:47", "sub": "Hızlanan yüklerin uzaya bıraktığı dalga: dipolden dizi faktörüne ışımayı hesaplamak.", "lab": "Anten Hüzme & Dizi Faktörü" },
+    { "n": "07", "t": "Anten Aileleri", "meta": "5 sahne · 3:46", "sub": "Monopolden AESA'ya: hangi uygulama, hangi anten geometrisi ve neden?", "lab": "Anten Hüzme & Dizi Faktörü" },
+    { "n": "08", "t": "Yayılım ve Link Bütçesi", "meta": "4 sahne · 3:21", "sub": "Vericiden alıcıya gücün yol haritası: Friis, Fresnel, yağmur ve marj.", "lab": "Friis Link Bütçesi" },
+    { "n": "09", "t": "Gürültü, Alıcı ve Verici", "meta": "4 sahne · 3:16", "sub": "Sinyalin altında kalan gürültü tabanı, kaskad NF, IP3 ve PA verimliliği.", "lab": "Gürültü & Dinamik Aralık" },
+    { "n": "10", "t": "Mikrodalga ve Yeni Sınırlar", "meta": "4 sahne · 3:19", "sub": "Planar hatlardan dalga kılavuzlarına, metamalzemelerden terahertz'e uzanan üst frekanslar." },
+    { "n": "11", "t": "RF Ölçümü: VNA, Spektrum, Saha", "meta": "4 sahne · 3:26", "sub": "Ölçemediğinizi tasarlayamazsınız: kalibrasyonlu ölçüm, gürültü ve saha gerçekleri.", "lab": "VNA & S-Parametresi" },
+    { "n": "12", "t": "Modern RF: 5G, AESA, Uydu", "meta": "4 sahne · 3:19", "sub": "Dijital ışınlama, aktif diziler ve uzay bağlantıları: RF'in bugünü ve yarını." }
+  ],
+  "keywords": "RF, radyo frekansı, mikrodalga, iletim hattı, VSWR, yansıma katsayısı, Smith chart, empedans uyumlama, L-network, stub, çeyrek dalga trafo, S-parametreleri, VNA, anten, dipol, dizi faktörü, yama anten, horn, çanak anten, AESA, Friis, FSPL, Fresnel, ITU-R P.838, yağmur zayıflaması, link bütçesi, gürültü sayısı, kaskad NF, LNA, IP3, SFDR, mikroşerit, dalga kılavuzu, WR-90, metamalzeme, RIS, terahertz, 5G, Massive MIMO, uydu, EMC, CISPR 32, IEC 61000-4, RF engineering",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 56,
+    "audioSec": 2677,
+    "labs": 6,
+    "questions": 26,
+    "terms": 174
+  }
+}

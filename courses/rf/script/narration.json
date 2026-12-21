@@ -1,0 +1,338 @@
+[
+  {
+    "id": "ch00-s1",
+    "chapter": 0,
+    "title": "RF Nedir, Neden Ayrı Bir Dil?",
+    "text": "Radyo frekansı, yaklaşık üç kilohertz ile üç yüz gigahertz arasındaki elektromanyetik dalgalarla çalışır. Bu bantta dalga boyu, devre boyutlarıyla karşılaştırılabilir hâle gelir: yüz megahertzde üç metre, bir gigahertzde otuz santimetre, yirmi dört gigahertzde ise yalnızca on iki buçuk milimetredir. Bu yüzden RF mühendisliği devre elemanlarını toplu değil, dağılmış parametrelerle ve yürüyen dalgalarla düşünür. Kablo artık yalnızca bir tel değil; gecikmesi, empedansı ve kaybı olan bir iletim hattıdır. Anten ise elektrik enerjisini uzaya ışıyan bir dönüştürücüdür. Dalga boyu aynı zamanda anten boyutunu belirler: yarım dalga dipol, yüz megahertzde bir buçuk metre, iki virgül dört gigahertzde altı santimetre uzunluğundadır. Bu yüzden RF tasarımı frekans seçimiyle başlar."
+  },
+  {
+    "id": "ch00-s2",
+    "chapter": 0,
+    "title": "Elektromanyetik Spektrum ve Bantlar",
+    "text": "Elektromanyetik spektrumu logaritmik bir eksende düşünün: her on kat frekans, dalga boyunu on kat kısaltır. Üç kilohertzde dalga boyu yüz kilometreyi bulur; otuz gigahertzde bir santimetreye, üç yüz gigahertzde ise bir milimetreye iner. Spektrum; düşük, orta, yüksek, çok yüksek, ultra yüksek, süper yüksek ve ekstrem yüksek frekans bantlarına ayrılır. Orta dalga radyo, kısa dalga, FM yayını, GSM, Wi-Fi, GPS, beşinci nesil hücresel ağ ve radar sistemleri bu skalada farklı pencerelere yerleşir. Bant seçimi; menzil, bant genişliği, anten boyutu ve yayılım arasındaki dengeyle yapılır. Uluslararası tahsisler bu bantları servisler arasında paylaştırır: amatör telsiz, yayıncılık, havacılık, denizcilik, mobil ve uydu ayrı pencerelerde çalışır. Her ülkenin düzenleyici kurumu bu tahsisleri ulusal mevzuata aktarır."
+  },
+  {
+    "id": "ch00-s3",
+    "chapter": 0,
+    "title": "RF Sisteminin Anatomisi",
+    "text": "Bir RF sisteminin kalbinde dört işlev yatar: üretmek, yükseltmek, filtrelemek ve ışımak. Vericide osilatör sinyali modüle edilir, güç yükselteci seviyeyi çıkarır, filtre istenmeyen harmonikleri süzer ve anten dalgayı uzaya bırakır. Alıcıda anten zayıf sinyali toplar; düşük gürültülü yükselteç, karıştırıcı, ara frekans filtresi ve analog-dijital çevirici onu işlenebilir hâle getirir. Sistem tasarımının ortak dili desibeldir: güçler toplanır, kayıplar çıkarılır, kazançlar eklenir. Bu derste iletim hattından Smith chart'a, empedans uyumlamadan anten dizilerine ve link bütçesine kadar bu zinciri adım adım kuracağız. Bir RF mühendisinin ilk sorusu hangi frekansta, ne kadar güçle ve ne kadar gürültüyle çalışacağıdır; bu üç soru bütün tasarımı yönlendirir. Sistem bütçesi bu soruların cevabıyla kurulur."
+  },
+  {
+    "id": "ch01-s1",
+    "chapter": 1,
+    "title": "Dağılmış Parametreler ve Telegrafçı Denklemleri",
+    "text": "Alçak frekansta bir telin direncini ve endüktansını tek bir toplu eleman gibi düşünebiliriz. Fakat hat uzunluğu dalga boyunun onda birini aştığında bu yaklaşım çöker. Artık her metre, kendi seri direnci er, seri endüktansı el, paralel iletkenliği ge ve paralel kapasitesi ce ile dağılmış bir devredir. Bu dört büyüklükten karakteristik empedans, ze sıfır eşittir karekök er artı j omega el bölü ge artı j omega ce olur; kayıpsız durumda yalnızca karekök el bölü ce kalır. Faz hızı da bir bölü karekök el ce'dir. Tipik koaksiyelin metre başına iki yüz elli nanohenri ve yüz pikofaradı, elli ohm ve ışık hızının üçte ikisi demektir."
+  },
+  {
+    "id": "ch01-s2",
+    "chapter": 1,
+    "title": "Yansıma Katsayısı ve Empedans",
+    "text": "Dalga hatta ilerlerken yükün empedansı karakteristik empedansla uyuşmazsa enerjinin bir kısmı geri yansır. Yansıma katsayısı gama, yük empedansı eksi Z sıfır bölü yük empedansı artı Z sıfır şeklinde tanımlanır. Elli ohm hat üzerinde yüz ohm'luk bir yük için gama artı üçte birdir; yirmi beş ohm için eksi üçte bir, kısa devre için eksi bir, açık devre için artı bir olur. Uyumlu yükte yansıma tamamen kaybolur. Hattın herhangi bir noktasındaki giriş empedansı, gamanın eksi iki j beta l ile döndürülmesiyle bulunur. Bu dönme, ilerleyen bölümlerde Smith chart üzerindeki hareketin de temelidir."
+  },
+  {
+    "id": "ch01-s3",
+    "chapter": 1,
+    "title": "Duran Dalga ve VSWR",
+    "text": "İleri giden ve yansıyan dalga, hat üzerinde üst üste binerek duran dalga deseni oluşturur. Gerilim zarfının en büyük ve en küçük değerleri arasındaki orana gerilim duran dalga oranı, kısaca VSWR denir ve bir artı gama mutlak değeri bölü bir eksi gama mutlak değerine eşittir. VSWR iki ise yansıma katsayısı üçte bir, yansıyan güç oranı yüzde on bir, dönüş kaybı dokuz buçuk desibel demektir. VSWR bir buçuk olduğunda yansıyan güç yüzde dörde, dönüş kaybı on dört desibele düşer. Bir VSWR ölçer aslında hattın iki noktası arasındaki gerilim oranını ölçer; bu yüzden kalibrasyonlu yönlü kuplör isabetli okuma için şarttır."
+  },
+  {
+    "id": "ch01-s4",
+    "chapter": 1,
+    "title": "Kayıplı Hatlar, Deri Etkisi ve Dispersiyon",
+    "text": "Gerçek hatlarda iletken ve dielektrik kayıpları nedeniyle dalga zayıflar. Yüksek frekansta akım iletkenin yüzeyine doğru sıkışır; buna deri etkisi denir. Bakırda deri derinliği yüz megahertzde yaklaşık altı buçuk mikrometre, bir gigahertzde ise iki mikrometredir. Bu yüzden iç iletkeni kalınlaştırmak yerine yüzeyi gümüş kaplamak daha etkilidir. Tipik bir RG-58 sınıfı koaksiyel yüz megahertzde metre başına yaklaşık sıfır iki, bir gigahertzde sıfır altı desibel kaybeder; otuz metrelik bir hatta bu on sekiz desibele, yani gücün altmış üç kat azalmasına yol açar. Dielektrikte faz hızı ışıktan yavaştır; hız faktörü genelde sıfır altmış altıdır. Dispersiyon ise farklı frekansların farklı hızlarla ilerlemesidir."
+  },
+  {
+    "id": "ch01-s5",
+    "chapter": 1,
+    "title": "Empedans Dönüşümü ve Çeyrek Dalga Hattı",
+    "text": "Bir iletim hattının giriş empedansı, yükün empedansına ve hattın elektriksel uzunluğuna bağlıdır. Çeyrek dalga boyunda hat empedansı ters çevirir: giriş empedansı Z sıfır kare bölü yük empedansı olur. Yüz ohm yükü elli ohm hatta bağlarsak girişte yirmi beş ohm görürüz; çeyrek dalga açık bir stub ise girişte kısa devre gibi davranır. Bu özellik empedans trafosu, bias tee ve balun yapımında kullanılır. Yüz ohm yükü elli ohm'a uyumlamak için gereken çeyrek dalga hattın karakteristik empedansı, elli çarpı yüzün karekökü, yani yetmiş virgül yedi ohm'dur. Bir gigahertzde hız faktörü sıfır altmış altı olan koaksiyelde çeyrek dalga yalnızca dört virgül dokuz beş santimetredir. Yarım dalga hat ise empedansı olduğu gibi tekrarlar."
+  },
+  {
+    "id": "ch02-s1",
+    "chapter": 2,
+    "title": "1939: Smith Chart'ın Doğuşu",
+    "text": "Smith chart, 1939'da Bell Laboratuvarlarında Phillip Smith tarafından geliştirilen grafik bir hesap aracıdır. Temel fikir basittir: normalize empedans z eşittir Z bölü Z sıfır, gama eşittir z eksi bir bölü z artı bir dönüşümüyle karmaşık yansıma düzlemine taşınır. Pasif yüklerin gerçek kısmı sıfır veya pozitif olduğu için bütün empedans evreni birim çemberin içine sığar. Düzlemin sağ yarısındaki doğrular ve çemberler, yansıma düzleminde de çemberlere dönüşür. Kısa devre eksi bir noktasında, açık devre artı bir noktasında, elli ohm ise tam merkezde oturur. Dijital çağa rağmen chart, uyumlama ağlarını gözle tasarlamak ve sezgi kazanmak için hâlâ eşsizdir."
+  },
+  {
+    "id": "ch02-s2",
+    "chapter": 2,
+    "title": "Sabit R ve Sabit X Çemberleri",
+    "text": "Smith chart'ı okumanın anahtarı iki çember ailesidir. Sabit normalize direnç çemberleri, merkezi r bölü bir artı r apsisinde ve yarıçapı bir bölü bir artı r olan çemberlerdir; hepsi artı bir noktasından geçer. Örneğin r eşittir bir çemberi merkezden geçer ve bütün elli ohm dirençli yükleri temsil eder. Sabit reaktans yayları ise merkezi bir ve bir bölü x noktasında, yarıçapı bir bölü x mutlak değeri olan çemberlerin parçalarıdır. Üst yarı indüktif artı x, alt yarı kapasitif eksi x değerlerini taşır. En dıştaki birim çember r eşittir sıfır eksenidir; yani saf reaktans eğrisidir. Bu çemberler süsleme değil, doğrudan gama eşittir z eksi bir bölü z artı bir koordinat dönüşümünün çizimidir."
+  },
+  {
+    "id": "ch02-s3",
+    "chapter": 2,
+    "title": "Normalize Empedans ve Chart Okuma",
+    "text": "Bir empedansı chart'a koymadan önce elli ohm'a bölerek normalize ederiz. Mesela yüz artı elli j ohm, normalize düzlemde iki artı bir j olur. Bunu gama dönüşümüne koyarsak eksi bir artı j bölü üç artı j elde ederiz; bu da sıfır virgül dört artı sıfır virgül iki j'ye eşittir. Yansıma büyüklüğü yaklaşık sıfır virgül dört dört yedi, açısı yirmi altı virgül altı derecedir. Bu noktada VSWR yaklaşık iki virgül altmış iki, dönüş kaybı ise yaklaşık yedi desibeldir. Chart üzerinde r eşittir iki çemberi ile x eşittir bir yayının kesişimini bulmak yeterlidir. Aynı noktayı kutupsal biçimde okuyunca yansıma katsayısının genliğini ve fazını da doğrudan görürsünüz."
+  },
+  {
+    "id": "ch02-s4",
+    "chapter": 2,
+    "title": "Admitans ve Birleşik Chart",
+    "text": "Paralel elemanlarla çalışırken empedans yerine admitans kullanmak kolaylaştırır. Normalize admitans y eşittir G artı j B çarpı Z sıfır, empedansın tersidir. Smith chart'ı merkez etrafında yüz seksen derece çevirdiğinizde sabit iletkenlik çemberleri ve sabit süseptans yayları ortaya çıkar; buna admitans chart denir. Paralel bir kondansatör pozitif süseptans ekler; sabit iletkenlik çemberi üzerinde saat yönünde kaydırır. Paralel bobin ise negatif süseptans ekler. Seri elemanlar sabit direnç çemberi üzerinde, paralel elemanlar sabit iletkenlik çemberi üzerinde hareket ettirir. Örneğin bir gigahertzde elli ohm yüke paralel iki pikofarad bağlamak, normalize süseptansı sıfır virgül altmış üç artırır. Birleşik chart, seri ve paralel elemanları aynı diyagramda birleştirmeyi sağlar."
+  },
+  {
+    "id": "ch02-s5",
+    "chapter": 2,
+    "title": "Chart Üzerinde Hareket: Hat, Stub ve Elemanlar",
+    "text": "Bir iletim hattı boyunca yüke doğru değil, jeneratöre doğru ilerlemek chart üzerinde saat yönünde dönmeye karşılık gelir. Dönme açısı iki beta l, yani elektriksel uzunluğun iki katıdır; yarım dalga boyu tam bir tur demektir. Chart'ın dışındaki dalga boyu ölçeği tam bu yüzden vardır. Seri bir eleman eklemek sabit direnç çemberi boyunca, paralel bir eleman eklemek sabit iletkenlik çemberi boyunca hareket ettirir. Uyumlama, yük noktasını seri ve paralel reaktif adımlarla merkeze taşıma sanatıdır. Örneğin elli artı elli j ohm yükü önce bir seri elemanla uygun bir noktaya, ardından paralel bir stub ile merkeze taşınabilir. Bu geometrik yol, her adımda eklenen elemanın değerini doğrudan verir."
+  },
+  {
+    "id": "ch03-s1",
+    "chapter": 3,
+    "title": "Neden Uyumlama? Yansıma, Güç ve 50 Ω",
+    "text": "Uyumlama neden bu kadar önemli? Çünkü yansıyan her watt, yüke ulaşmayan ve çoğu zaman geri dönüp güç yükseltecinin çıkışını zorlayan enerjidir. Yansıma katsayısı büyüklüğü sıfır virgül üç üç olduğunda yansıyan güç oranı yüzde on bir, uyumsuzluk kaybı yaklaşık sıfır elli bir desibeldir. VSWR üç olduğunda yansıyan güç yüzde yirmi beşe, kayıp bir virgül yirmi beş desibele çıkar. Yüksek güçlü vericilerde bu yansıma yükselteci yakabilir; bu yüzden koruma devreleri ve izolatörler kullanılır. Maksimum güç aktarımı için yük empedansı kaynağın eşleniği olmalıdır. Elli ohm standardı ise koaksiyelin gerilim dayanımı, kaybı ve güç taşıma kapasitesi arasındaki tarihsel bir uzlaşmadır; yayıncılıkta yetmiş beş ohm yaygındır."
+  },
+  {
+    "id": "ch03-s2",
+    "chapter": 3,
+    "title": "L-Network: İki Elemanla Dönüştürmek",
+    "text": "En basit uyumlama ağı iki reaktif elemandan oluşan L network'tür. Yüksek dirençli tarafa paralel, düşük dirençli tarafa seri bir reaktans koyarak direnç dönüşümü yapılır. Kalite faktörü Q eşittir karekök yüksek direnç bölü düşük direnç eksi bir'dir. Elli ohm ile iki yüz ohm arasında Q karekök üç, yani bir virgül yetmiş üç olur. Seri reaktans Q çarpı düşük dirençten seksen altı virgül altı ohm, paralel reaktans yüksek direnç bölü Q'dan yüz on beş virgül beş ohm çıkar. Yüz megahertzde bu değerler yüz otuz yedi virgül sekiz nanohenri ve on üç virgül sekiz pikofarada karşılık gelir. Fraksiyonel bant genişliği yaklaşık bir bölü Q, yani yüzde elli sekizdir; Q arttıkça bant daralır."
+  },
+  {
+    "id": "ch03-s3",
+    "chapter": 3,
+    "title": "Çeyrek Dalga ve Dağıtılmış Trafolar",
+    "text": "Çeyrek dalga trafo, direnç dönüşümünü tek bir dağıtılmış hatla yapar. Elli ohm ile yüz ohm arasında çeyrek dalga bölümün karakteristik empedansı elli çarpı yüzün karekökü, yetmiş virgül yedi ohm olmalıdır. Bu yöntem yalnızca tasarım frekansı çevresinde dar bir bantta iyi çalışır; çünkü elektriksel uzunluk frekansla değişir. Bant genişletmek için birden fazla çeyrek dalga bölümü binomial veya Chebyshev dağılımıyla kaskadlanır. Ayrıca iki eşit hatta güç bölmek için çeyrek dalga hat, Wilkinson bölücünün temel yapı taşıdır. Mikroşerit devrelerde çeyrek dalga trafo kolayca desenlenebildiği için yükselteç giriş ve çıkışlarında sıkça kullanılır. Yarım dalga hat ise empedansı tekrar ettiğinden bağlantı noktalarını fiziksel olarak uzaklaştırmaya yarar."
+  },
+  {
+    "id": "ch03-s4",
+    "chapter": 3,
+    "title": "Tek ve Çift Stub Eşleme",
+    "text": "Dağıtılmış uyumlama, seri veya paralel stub adı verilen kısa devre ya da açık devre hat parçalarıyla yapılır. Tek stub yönteminde yük noktasından jeneratöre doğru, normalize iletkenliğin bir olduğu çembere gelene kadar hareket edilir; ardından stub'ın ekleyeceği süseptans hesaplanır. Genellikle iki farklı çözüm çıkar ve pratik olan seçilir. Stub uzunluğu açık veya kısa devre oluşuna göre çeyrek dalganın altında ya da üzerinde olabilir. Çift stub yönteminde iki stub sabit bir aralıkla, örneğin sekizde üç dalga boyuyla yerleştirilir; böylece yükün hattaki konumundan bağımsız olarak eşleme sağlanabilir. Mikroşeritte radyal stub'lar ve açık uçlu kısa çizgiler yaygındır. Stub'lar aynı zamanda harmonik bastırma ve filtreleme için de kullanılır."
+  },
+  {
+    "id": "ch03-s5",
+    "chapter": 3,
+    "title": "Geniş Bant Uyumlama, Tolerans ve Bode–Fano",
+    "text": "Her uyumlama ağı bir ödünleşmedir: bant genişliği arttıkça yansımanın küçük tutulması zorlaşır. Bode-Fano sınırı, belirli bir kayıplı yük için ulaşılabilecek en iyi yansıma-bant genişliği çarpımını matematiksel olarak koyar. Geniş bant isteyen tasarımcı çok kademeli trafolar, üstel veya Klopfenstein taper hatlar ya da çok elemanlı filtre yapılarına başvurur. Anten tuner'ları ise değişken kondansatör ve bobin banklarıyla farklı bantlarda çalışan amatör telsizcilerin klasik aracıdır. Gerçek elemanların sınırlı Q değeri, toleransları ve parazitik kapasiteleri ideal hesabı bozar; bu yüzden tasarım mutlaka ölçümle ve Monte Carlo analiziyle doğrulanır. İyi bir uyumlama yalnızca merkezde değil, sıcaklık ve frekans değişimlerinde de kararlı kalmalıdır."
+  },
+  {
+    "id": "ch04-s1",
+    "chapter": 4,
+    "title": "İki Kapılı Ağ ve S-Parametreleri",
+    "text": "Alçak frekansta bir devreyi gerilim ve akım ölçerek karakterize ederiz. Yüksek frekansta ise açık veya kısa devre koşulları parazitik etkiler yüzünden güvenilmezdir; ayrıca gerilimi doğrudan ölçmek zordur. S-parametreleri bu sorunu çözer: her kapı elli ohm ile sonlandırılır ve kapılara gelen ile yansıyan güç dalgaları tanımlanır. S on bir, ikinci kapı uyumlu iken birinci kapıdan yansıyan dalganın gelen dalgaya oranıdır. S yirmi bir ise birinci kapıdan gelen dalganın ikinci kapıya ne kadarının geçtiğini verir. Bir iki kapılı ağın bütün davranışı iki çarpı iki bir S matrisiyle temsil edilir. Karşılıklı pasif ağlarda S on iki eşittir S yirmi bir; kayıpsız ağda ise S matrisi üniterdir."
+  },
+  {
+    "id": "ch04-s2",
+    "chapter": 4,
+    "title": "dB, Kayıp, Kazanç ve 50 Ω Referansı",
+    "text": "Desibel, iki güç oranının on tabanlı logaritmasının on katıdır. On desibel on kat güç, üç desibel yaklaşık iki kat güç, eksi yirmi desibel yüzde bir güç demektir. Gerilim veya akım oranları için yirmi logaritma kullanılır; elli ohm gibi sabit empedansta bu, güç oranıyla aynı sonucu verir. Bir filtrenin ekleme kaybı S yirmi birin desibel cinsinden negatif değeridir; örneğin eksi iki buçuk desibel, gücün yaklaşık yüzde elli altısının geçtiği anlamına gelir. Dönüş kaybı ise eksi yirmi log S on bir büyüklüğüdür; on sekiz desibel dönüş kaybı, yansıma katsayısı sıfır virgül yüz yirmi altı ve VSWR yaklaşık bir virgül iki dokuz demektir. S yirmi birin fazı da grup gecikmesi hesaplamak için kullanılır."
+  },
+  {
+    "id": "ch04-s3",
+    "chapter": 4,
+    "title": "VNA Mimarisi ve SOLT Kalibrasyonu",
+    "text": "Vektör ağ analizörü, bir sinyal kaynağı, yönlü kuplörler ve alıcı kanallarıyla gelen ve yansıyan dalgaların karmaşık oranını ölçer. Ölçümün doğru olması için kablo, konektör ve cihaz içi hataların düzeltilmesi gerekir. Bu hatalar yönlülük, kaynak uyumsuzluğu, yansıma izleme, izolasyon, yük uyumsuzluğu ve iletim izleme terimleriyle modellenir. Tek kapılı kalibrasyonda açık, kısa devre ve yük standardı kullanılır; iki kapılı ölçümde buna thru eklenir ve bu yönteme kısaca SOLT denir. Kalibrasyon sonrası ölçüm düzlemi konektör yüzüne taşınır. Elektronik kalibrasyon modülleri bu adımları saniyeler içinde tekrarlanabilir biçimde yapar. Ölçüm öncesi kablo ve adaptörlerin sağlamlığı, süpürme süresi ve kaynak gücü kontrol edilir; kalibrasyon standartlarının yıpranmamış olması sonucun tekrarlanabilirliğini belirler."
+  },
+  {
+    "id": "ch04-s4",
+    "chapter": 4,
+    "title": "Ölçüm Hataları, Fixture ve De-embedding",
+    "text": "Ölçüm hatalarının büyük kısmı kalibrasyon düzleminden sonra devreye giren test kabloları, adaptörler ve fikstürlerden kaynaklanır. Bir metre koaksiyel kablo, sinyale yaklaşık beş nanosaniye gecikme ve frekansla artan faz kayması ekler; bu da Smith chart üzerinde noktayı döndürür. TRL kalibrasyonu thru, reflect ve line standartlarıyla fikstür düzlemine kadar kalibre etmeyi sağlar. Zaman alanı geçitleme, kablodaki yansımaları istenen bölgeden ayırmak için kullanılır. De-embedding yöntemleri ise fikstürün etkisini matematiksel olarak çıkarır. Anten ölçerken kablo dış yüzeyindeki akımı bastırmak için ferrit boğumlar veya balun kullanılır. Her ölçümün belirsizlik bütçesi ve referans düzlemi açıkça raporlanmalıdır. Fikstürü de-embed etmek için bazen aynı yapıda boş bir test yapısı üretilip ölçülür; böylece parazitik kapasite ve endüktans çıkarılır."
+  },
+  {
+    "id": "ch05-s1",
+    "chapter": 5,
+    "title": "Rezonans ve Q Faktörü",
+    "text": "Bir kondansatör ve bir bobin birbirinin reaktansını iptal ettiğinde rezonans oluşur. Seri rezonans frekansı iki pi çarpı karekök L C'nin tersidir. Örneğin yüz nanohenri ve on pikofarad, yüz elli dokuz virgül on beş megahertzde rezonansa gelir. Kalite faktörü Q, rezonansta depolanan enerjinin bir çevrimde harcanan enerjiye oranını ölçer ve seri devrede omega sıfır L bölü R'ye eşittir. Yüklü Q, dış devrenin eklediği kayıplarla düşer; bant genişliği merkez frekans bölü yüklü Q'dur. Örneğin Q elli olduğunda yüz elli dokuz megahertzde bant genişliği yaklaşık üç virgül iki megahertze iner. Rezonatördeki enerji, Q arttıkça daha uzun süre salınıp sönümlenir; bu yüzden yüksek Q seçicilik ve düşük faz gürültüsü sağlar."
+  },
+  {
+    "id": "ch05-s2",
+    "chapter": 5,
+    "title": "Dağıtılmış Rezonatörler, Kristal ve Kavite",
+    "text": "Yüksek frekansta rezonatörler artık toplu eleman değil, dağıtılmış yapılar olur. Kısa devreli çeyrek dalga hat bir paralel rezonatör gibi davranır; yarım dalga hat ise seri rezonatör oluşturur. Metal bir kavite içinde hapsolan elektromanyetik mod, binlerce mertebesinde Q değerine ulaşabilir. Dielektrik rezonatörler küçük boyutları ve yüksek Q'larıyla osilatörlerde kullanılır. Kuvars kristal ise piezoelektrik etkiyle mekanik rezonansı elektriksel sinyale çevirir; Q değeri on binlerden milyonlara çıkar ve frekans referansı olarak vazgeçilmezdir. Radar vericilerinde kullanılan magnetron kaviteleri de çok yüksek güçlü mikrodalga rezonatörlerine klasik bir örnektir. Kavite boyutları büyüdükçe rezonans frekansı düşer; mod aralığı daralır ve tek modlu çalışma için kavite ölçüleri dikkatle seçilir. Aşırı kuplaj bant genişletir, eksik kuplaj seçiciliği artırır."
+  },
+  {
+    "id": "ch05-s3",
+    "chapter": 5,
+    "title": "Filtre Tipleri: Butterworth, Chebyshev, Eliptik",
+    "text": "Filtreler, istenen frekans bandını geçirip diğerlerini bastırmak için kullanılır. Alçak geçiren prototipten yüksek geçiren, bant geçiren veya bant söndüren yanıtlara geçilebilir. Butterworth yanıtı geçirme bandında maksimum düzdür; Chebyshev biraz dalgalılık karşılığında daha dik kenar verir; eliptik filtre ise söndürme bandına sonlu sıfırlar koyarak en keskin geçişi sağlar. Bessel filtresi daha yavaş keser ama grup gecikmesini düz tutar, bu yüzden darbe sinyalleri için uygundur. Filtre mertebesi her dekadda yirmi n desibel eğim kazandırır. Tasarımda dalgalılık, ekleme kaybı, durdurma seviyesi ve grup gecikmesi arasında denge kurulur. Mikrodalga filtreler çoğunlukla kavite, interdigital veya mikroşerit rezonatörlerle kurulur."
+  },
+  {
+    "id": "ch05-s4",
+    "chapter": 5,
+    "title": "Mikrodalga Filtreler, Ekleme Kaybı ve Seçicilik",
+    "text": "Filtre seçerken yalnızca frekans yanıtına değil, ekleme kaybına, dönüş kaybına, durdurma seviyesine ve grup gecikmesi dalgalanmasına da bakmak gerekir. Yüksek Q'lu rezonatörler daha düşük ekleme kaybı verir; Cohn yaklaşımına göre bant geçiren bir filtrenin kaybı, prototip katsayıları toplamı bölü Q çarpı fraksiyonel bant genişliğiyle yaklaşık hesaplanır. Örneğin Q'su bin, fraksiyonel bant genişliği yüzde iki ve katsayı toplamı üç virgül iki olan bir filtre yaklaşık sıfır virgül yedi desibel kaybeder. Duplexer'lar verici ve alıcı yollarını aynı antende ayıran iki bant filtre birleşimidir. Baz istasyonlarında kavite filtreler; telefonlarda yüzey akustik dalga, kısaca SAW, ve hacimsel BAW filtreler kullanılır."
+  },
+  {
+    "id": "ch06-s1",
+    "chapter": 6,
+    "title": "Işıma ve Yarım Dalga Dipol",
+    "text": "Elektromanyetik ışımanın kaynağı hızlanan yüklerdir. Bir iletken üzerinde sinüzoidal akım salınırken yükler sürekli hızlanıp yavaşlar ve uzaya dalga yayılır. En temel anten yarım dalga dipoldür: uzunluğu serbest uzayda yarım dalga boyuna yakındır, pratikte rezonans için sıfır virgül kırk sekiz dalga boyuna kısaltılır. Akım dipol boyunca kosinüs dağılımı gösterir. Işıma direnci yaklaşık yetmiş üç ohm'dur; rezonansta giriş empedansı yetmiş üç artı kırk iki j ohm civarındadır. Dipolün yönlendirmesi bir virgül altmış dört, yani iki virgül on beş dBi'dir. Düzlemsel ışıma deseni sekiz şeklini andırır; eksende sıfır, yatay düzlemde maksimumdur. Gerçek beslemede dengeli dipolü koaksiyel hatta bağlamak için balun gerekir."
+  },
+  {
+    "id": "ch06-s2",
+    "chapter": 6,
+    "title": "Işıma Deseni, Yönlendirme ve Kazanç",
+    "text": "Bir antenin yönlülüğü, en güçlü yöndeki ışıma yoğunluğunun ortalama ışıma yoğunluğuna oranıdır; kazanç ise yönlülük çarpı verimdir. İzotropik anten her yöne eşit ışır ve yönlülüğü birdir. Hüzme genişliği, gücün yarıya düştüğü açı aralığıdır. Örneğin yirmi derece çarpı yirmi derece hüzme genişliği olan ideal bir antenin kazancı yaklaşık kırk bir bin iki yüz elli üç bölü dört yüz, yani yüz üç, yirmi otuz desibel civarıdır; pratikte yüzde altmış verimle bu on altı desibele yaklaşır. Polar desenler desibel ölçeğinde çizilir: dış halka sıfır desibel, iç halkalar onar desibel düşüşü gösterir. Anten kazancı desibel olarak EIRP hesabına doğrudan girer."
+  },
+  {
+    "id": "ch06-s3",
+    "chapter": 6,
+    "title": "Dizi Faktörü ve Hüzme Şekillendirme",
+    "text": "N elemanlı doğrusal bir dizinin uzak alan deseni, tek elemanın deseniyle dizi faktörünün çarpımıdır. Dizi faktörü, elemanlar arasındaki faz farkının ve uzaysal gecikmenin sinüs bölü sinüs ifadesidir. Bütün elemanlar aynı fazdaysa hüzme geniş kenara, yani diziye dik yöne bakar. Her elemana doğrusal artan bir faz kayması uygulandığında ana hüzme elektronik olarak döner. Eleman sayısı arttıkça hüzme daralır; yarım dalga aralıklı N elemanlı dizi için yarı güç genişliği yaklaşık sıfır virgül sekiz seksen altı lambda bölü N d'dir. Düzgün uyarımlı dizinin en büyük yan lobu eksi on üç virgül iki desibeldir; daha düşük yan lob için Taylor veya Dolph-Chebyshev ağırlıkları kullanılır."
+  },
+  {
+    "id": "ch06-s4",
+    "chapter": 6,
+    "title": "Yakın Alan, Uzak Alan ve Ölçüm",
+    "text": "Bir antenin yakın alanı reaktif yakın alan ve Fresnel bölgesinden oluşur; uzak alan ise Fraunhofer bölgesidir. Işıma deseni ancak uzak alanda, yani anten boyutunun karesinin iki katı bölü dalga boyundan daha uzak mesafelerde ölçülebilir. Örneğin bir metrelik bir anten on gigahertzde, dalga boyu üç santimetreyken altmış altı virgül yedi metreden sonra uzak alana girer. Bu mesafe laboratuvarda çoğu zaman yoktur; bu yüzden yankısız odalarda yakın alan taraması yapılır veya kompakt anten test aralıkları kullanılır. Yansımasız odanın duvarları soğurucu piramitlerle kaplıdır ve yansımaları eksi kırk desibelin altına indirir. Ölçüm belirsizliği için oda doğrulaması ve referans anten kalibrasyonu şarttır."
+  },
+  {
+    "id": "ch06-s5",
+    "chapter": 6,
+    "title": "Polarizasyon, Empedans ve Besleme",
+    "text": "Polarizasyon, elektrik alan vektörünün yayılma yönüne dik düzlemde çizdiği eğridir. Doğrusal polarizasyon dikey veya yatay olabilir; dairesel polarizasyon ise iki dik bileşenin doksan derece faz farkıyla birleşmesinden doğar ve sağ el ya da sol el yönünde döner. Dairesel polarizasyonda eksen oranı bir ideal olsa da gerçekte eliptik bir yörünge görülür. Verici ve alıcı polarizasyonları uyuşmazsa kayıp oluşur: doğrusal iki anten arasında kırk beş derece dönme üç desibel, doksan derece ise pratikte tam kayıp demektir. Dairesel bir anten doğrusal bir antenle yaklaşık üç desibel kayıpla çalışır ama uydu izlerinde Faraday dönmesinden etkilenmez. Besleme noktasındaki empedans, balun ve karşılıklı kuplaj anten verimini belirleyen temel tasarım değişkenleridir."
+  },
+  {
+    "id": "ch07-s1",
+    "chapter": 7,
+    "title": "Monopol, Dipol ve Yagi-Uda",
+    "text": "Monopol anten, sonsuz iletken bir düzlem üzerine dikilmiş çeyrek dalga tel olarak düşünülebilir; görüntü yöntemiyle bu, yarım dalga dipolün yarısına eşdeğerdir. Işıma direnci yaklaşık otuz altı buçuk ohm'dur ve üst yarı kürede dipolün desenini verir. Katlanmış dipol ise üç yüz ohm civarında empedans sağlayarak besleme hattıyla daha kolay eşleşir. Yagi-Uda anteni bir tahrikli eleman, bir yansıtıcı ve birkaç yönlendiriciden oluşur; yönlendiriciler dalgayı ileri doğru odaklar ve tipik kazanç altı ile yirmi dBi arasındadır. Bant genişliği genellikle yüzde on-yirmidir ve yapısı basit olduğu için televizyon alıcılarında ve amatör telsizcilikte yaygın kullanılır."
+  },
+  {
+    "id": "ch07-s2",
+    "chapter": 7,
+    "title": "Yama (Patch) ve Mikroşerit Antenler",
+    "text": "Yama antenler, dielektrik tabakanın üzerine baskı devre yöntemiyle çizilmiş iletken yamalardır. Uzunlukları yaklaşık yarım dalga boyunun dielektrik içindeki değerinin sıfır virgül kırk dokuz katıdır; kenar alanları etkin boyutu biraz uzatır. Düşük profilli, hafif ve üretimi ucuz oldukları için GPS alıcılarından cep telefonlarına ve uçaklara kadar her yerde bulunurlar. Tipik kazançları beş ile sekiz dBi, hüzme genişlikleri altmış ile yüz derece arasındadır; bant genişlikleri ise yüzde iki ile beş arasında dar kalır. Kazancı artırmak için yamalar dizilere dönüştürülür. Köşeleri kesmek veya iki noktadan beslemek gibi yöntemlerle dairesel polarizasyon elde edilebilir; bu, uydu ve GNSS alıcılarında gerekli olur."
+  },
+  {
+    "id": "ch07-s3",
+    "chapter": 7,
+    "title": "Horn, Reflektör ve Lens Antenler",
+    "text": "Geniş bantlı yüksek kazanç gerektiğinde horn ve reflektör antenler devreye girer. Horn, dalga kılavuzunun ağız kısmını açarak elektromanyetik alanı serbest uzaya yumuşakça uyumlar. Parabolik reflektör ise besleme hornundan gelen küresel dalgayı düzlemsel bir dalga cephesine dönüştürür. Kazanç yaklaşık verim çarpı pi D bölü lambda'nın karesidir. Örneğin on iki gigahertzde, dalga boyu iki buçuk santimetreyken bir virgül iki metrelik çanak, yüzde altmış beş verimle yaklaşık kırk bir virgül yedi dBi kazanç verir. Odak uzaklığının çap oranı, besleme tarafından aydınlatılma düzenini belirler; taşma ve kenar zayıflaması arasında denge kurulur. Cassegrain ve ofset çanaklar beslemeyi gölgelemeden daha temiz desen elde eder."
+  },
+  {
+    "id": "ch07-s4",
+    "chapter": 7,
+    "title": "Helisel, Spiral ve Geniş Bant Antenler",
+    "text": "Helisel anten, silindir etrafına sarılmış iletken bir sarmaldan oluşur. Eksenel modda çevre uzunluğu yaklaşık bir dalga boyu, sarım adımı çeyrek dalga boyu seçilir; bu modda anten dairesel polarizasyonlu, geniş bantlı ve on ile on beş dBi kazançlı olur. Uydu ve telemetri bağlantılarında yönelim ve dairesel polarizasyon avantajı nedeniyle sıkça tercih edilir. Log-periyodik antenler ise farklı uzunluklardaki dipol elemanlarını bir omurga üzerinde birleştirerek çok oktavlık bant genişliği sağlar. Spiral ve Vivaldi antenler geniş bantlı, düzlemsel yapılarıyla radar ve elektronik harp uygulamalarında görülür. Bu antenlerin ortak özelliği, geometrik ölçekleme sayesinde frekans değişimine dayanıklı olmalarıdır."
+  },
+  {
+    "id": "ch07-s5",
+    "chapter": 7,
+    "title": "Fazlı Diziler ve AESA",
+    "text": "Fazlı dizi antenler, çok sayıda küçük ışıma elemanını tek bir anten gibi birleştirir. Pasif dizilerde tek bir verici güç yükselteci ortak bir dağıtım ağıyla elemanlara dağıtılır ve her elemanda yalnızca faz kaydırıcı bulunur. Aktif elektronik taramalı dizi, kısaca AESA, bunun ötesine geçer: her elemanın kendi verici-alıcı modülü vardır. Böylece hüzme mekanik hareket olmadan mikrosaniyeler içinde taranır, aynı anda birden çok hüzme oluşturulabilir ve istenmeyen yönlere sıfırlar yerleştirilebilir. Galyum nitrür gibi geniş bant aralıklı yarı iletkenler yüksek güç ve verim sağlar. Bedeli ise eleman başına maliyet, ısı yönetimi ve karmaşık kalibrasyondur. AESA'lar modern radarların, uydu terminallerinin ve beşinci nesil baz istasyonlarının omurgasıdır."
+  },
+  {
+    "id": "ch08-s1",
+    "chapter": 8,
+    "title": "Friis Denklemi ve Serbest Uzay Yol Kaybı",
+    "text": "Friis denklemi, serbest uzayda iki anten arasındaki alınan gücü verir: alınan güç eşittir verici gücü çarpı iki anten kazancı çarpı lambda bölü dört pi d'nin karesi. Bu orandaki dört pi d bölü lambda karesi yol kaybıdır; desibel cinsinden otuz iki virgül kırk dört artı yirmi logaritma d kilometre artı yirmi logaritma f megahertz olarak yazılır. Örneğin iki virgül dört gigahertzde yüz metrede yol kaybı seksen desibeldir. Yirmi dBm verici gücü ve her biri iki dBi kazançlı antenlerle alınan güç eksi elli altı dBm'e düşer. Mesafe iki katına çıkınca kayıp altı desibel artar; frekans da iki katına çıkarsa yine altı desibel eklenir. Friis uzak alanda geçerlidir; gerçek ortamlarda ek kayıplar hesaba katılır."
+  },
+  {
+    "id": "ch08-s2",
+    "chapter": 8,
+    "title": "Fresnel Bölgeleri ve Görüş Hattı",
+    "text": "İki anten arasındaki görüş hattı boş olsa bile yeryüzeyi ve engeller dalgayı etkiler. Fresnel bölgeleri, bir noktadan diğerine giden dalganın etrafındaki elipsoidal hacimlerdir. İlk Fresnel yarıçapı, lambda çarpı d bir çarpı d iki bölü d bir artı d iki'nin kareköküne eşittir. Sağlıklı bağlantı için ilk bölgenin en az yüzde altmışı açık kalmalıdır. Örneğin beş kilometrelik bir hatta, orta noktada beş virgül sekiz gigahertzde ilk yarıçap sekiz metredir; yüzde altmışı dört virgül sekiz metredir. Dünyanın eğriliği de hesaba katılmalıdır: etkin yarıçap dört bölü üç alındığında orta noktadaki kabartı, kilometre cinsinden d bir çarpı d iki'nin yaklaşık sıfır virgül sıfır elli dokuz katıdır. Yetersiz açıklık kırınım kaybı yaratır; bu yüzden kuleler yükseltilir."
+  },
+  {
+    "id": "ch08-s3",
+    "chapter": 8,
+    "title": "Atmosfer, Yağmur ve Çoklu Yol",
+    "text": "Gerçek atmosfer, ideal serbest uzayın çok ötesinde kayıplar ekler. Su buharı yirmi iki gigahertz civarında, oksijen ise altmış gigahertz civarında güçlü soğurma çizgileri oluşturur; bu yüzden altmış gigahertz kısa menzilli yüksek hızlı bağlantılar için ilginçtir. Yağmur zayıflaması frekansla birlikte hızla artar; yirmi sekiz gigahertzde yirmi beş milimetre saatlik yağışta kilometre başına yaklaşık dört virgül altı desibel, yüz milimetre saatlik sağanakta on yedi virgül yedi desibel kayıp beklenir. Milimetre dalga bağlantıları bu yüzden kısa menzilli ve yüksek marjlı tasarlanır. Çoklu yol yansımaları ise sinyal genliğinde ve fazında hızlı dalgalanmalara, yani sönümlenmeye yol açar. Rayleigh ve Rician dağılımları bu sönümlenmeyi modeller; çeşitleme ve yönlü antenler etkiyi azaltır."
+  },
+  {
+    "id": "ch08-s4",
+    "chapter": 8,
+    "title": "Link Bütçesi ve Polarizasyon",
+    "text": "Link bütçesi, vericideki güçten alıcıdaki sinyal-gürültü oranına kadar bütün kazanç ve kayıpların tek bir tabloda toplanmasıdır. Verici gücüne anten kazancı eklenir, besleme ve filtre kayıpları çıkarılır; serbest uzay kaybı, atmosfer ve yağmur zayıflaması düşülür; alıcı anten kazancı ve kayıpları eklenir. Örneğin üç buçuk gigahertzde bir kilometre için yol kaybı yüz üç virgül üç desibeldir; otuz dBm verici, on iki dBi verici anteni, iki desibel kayıp ve sıfır dBi alıcı anteniyle alınan güç eksi altmış üç virgül üç dBm olur. Yüz megahertz bantta yedi desibel gürültü sayısıyla gürültü tabanı eksi seksen yedi dBm, SNR ise yirmi üç virgül yedi desibeldir. Polarizasyon uyumsuzluğu ek kayıp getirir; hedef marj genellikle on beş-yirmi desibeldir."
+  },
+  {
+    "id": "ch09-s1",
+    "chapter": 9,
+    "title": "Termal Gürültü ve Gürültü Sayısı",
+    "text": "Her iletken, sıcaklığı sıfırın üzerinde olduğu sürece elektronların rastgele ısıl hareketi nedeniyle gürültü üretir. Oda sıcaklığında bu gürültünün güç spektral yoğunluğu boltzmann sabiti çarpı sıcaklıktır ve desibel cinsinden hertz başına eksi yüz yetmiş dört dBm'e, yani k T B'ye eşittir. Bir yükseltecin eklediği gürültü, gürültü sayısı F ile ifade edilir: girişteki sinyal-gürültü oranının çıkıştakine bölümü. Desibel cinsinden gürültü sayısı, NF eşittir on log F'dir. Eşdeğer gürültü sıcaklığı T e eşittir F eksi bir çarpı T sıfırdır; üç desibel NF yaklaşık iki çarpı gürültü gücü ve iki yüz seksen dokuz kelvin eşdeğer sıcaklık demektir. Yirmi megahertz bant genişliğinde üç desibel NF ile gürültü tabanı eksi doksan sekiz dBm olur."
+  },
+  {
+    "id": "ch09-s2",
+    "chapter": 9,
+    "title": "Kaskad Gürültü (Friis) ve LNA",
+    "text": "Bir alıcı zincirinin toplam gürültüsü Friis formülüyle hesaplanır: toplam F eşittir F bir artı F iki eksi bir bölü G bir artı F üç eksi bir bölü G bir G iki, diye devam eder. Buradaki G'ler doğrusaldır, yani desibel kazançların on üzeri bölü on alınmış hâlidir. Formülün mesajı nettir: ilk katın gürültüsü ve kazancı toplamı belirler. Örneğin on beş desibel kazançlı, bir virgül iki desibel NF'li bir LNA'nın ardından yedi desibel NF'li karıştırıcı ve dört desibel NF'li ara frekans yükselteci gelirse toplam NF yaklaşık bir virgül altı desibel kalır. Oysa LNA'dan önce üç desibel kayıplı kablo toplam NF'yi dört buçuk desibele çıkarır. Bu yüzden LNA mümkün olduğunca antene yakın yerleştirilir."
+  },
+  {
+    "id": "ch09-s3",
+    "chapter": 9,
+    "title": "Doğrusalsızlık: P1dB, IP3 ve Dinamik Aralık",
+    "text": "Yükselteç küçük sinyallerde doğrusal çalışır, çıkış gücü arttıkça sıkışır. Kazancın bir desibel düştüğü noktaya bir desibel sıkışma noktası denir. İki tonlu testte f bir ve f iki sinyalleri, üçüncü mertebeden iki f bir eksi f iki ve iki f iki eksi f bir bozulma ürünleri üretir. Bu ürünlerin gücü girişin küpüyle büyür; yani girişteki her desibel artışa üç desibel yükselir. Giriş üçüncü kesişim noktası IIP3, bu doğrunun temel tonla kesiştiği giriş gücüdür; OIP3 eşittir IIP3 artı kazanç. Spurious-free dinamik aralık, üçüncü mertebeden bozulma gürültü tabanına ulaşana kadarki aralıktır: IIP3 eksi gürültü tabanının üçte ikisi. Örneğin on dBm IIP3 ve eksi yüz dBm tabanla yetmiş üç virgül üç desibel bulunur."
+  },
+  {
+    "id": "ch09-s4",
+    "chapter": 9,
+    "title": "Alıcı-Verici Mimarisi ve Verimlilik",
+    "text": "Alıcı mimarileri, anten sinyalini işlenebilir bir ara frekansa taşımak için farklı yollar izler. Süperheterodin alıcıda sinyal önce ara frekansa indirilir; filtreleme ve yükseltme tek frekansta yapılır, ancak ayna frekansı ve hayalet sinyaller bastırılmalıdır. Doğrudan çevrim alıcıda sinyal tabana indirilir; daha az bileşen kullanır ama yerel osilatör sızıntısı ve I/Q dengesizliği doğurur. Duyarlılık, gürültü tabanı artı gürültü sayısı artı istenen minimum SNR'ye eşittir. Örneğin iki yüz kilohertz bantta beş desibel NF ve on desibel SNR ile duyarlılık yaklaşık eksi yüz altı dBm'dir. Vericide A, AB, B, C ve anahtarlamalı D, E, F sınıfı güç yükselteçleri verim ile doğrusallık arasında farklı dengeler kurar; modern sistemler dijital ön bozulmayla verimi artırır."
+  },
+  {
+    "id": "ch10-s1",
+    "chapter": 10,
+    "title": "Mikroşerit ve Planar Hatlar",
+    "text": "Mikroşerit, dielektrik tabakanın bir yüzünde iletken şerit, diğer yüzünde toprak düzlemi olan planardır. Alanın bir kısmı dielektrikte, bir kısmı havada ilerlediği için etkin dielektrik sabiti iki ortam arasında bir değer alır ve yaklaşık olarak epsilon artı bir bölü iki artı farkın yarısı çarpı on iki h bölü w'nin kareköküyle hesaplanır. Şerit genişliğinin tabaka kalınlığına oranı karakteristik empedansı belirler: FR-4 üzerinde elli ohm için genişlik kalınlığın yaklaşık bir virgül dokuz katıdır. Mikroşerit kayıpları iletken kaybı, dielektrik kaybı ve ışıma kaybından oluşur. Köşe dönüşleri, geçiş delikleri ve toprak düzlemindeki süreksizlikler empedans bozulmalarına yol açar. Koplanar dalga kılavuzu ve şerit hat gibi diğer planar yapılar yüksek frekansta farklı avantajlar sunar."
+  },
+  {
+    "id": "ch10-s2",
+    "chapter": 10,
+    "title": "Dalga Kılavuzları ve Modlar",
+    "text": "Dalga kılavuzu, metal boru içinde dalganın yansıyarak ilerlediği dağıtılmış bir iletim hattıdır. Dikdörtgen kılavuzda en düşük mod olan TE on'un kesim frekansı ışık hızı bölü iki çarpı genişliktir. WR-90 kılavuzunun yirmi iki virgül seksen altı milimetrelik genişliği için kesim frekansı altı virgül elli altı gigahertzdir; tek modlu aralık on üç virgül bir gigahertze uzanır, önerilen bant sekiz virgül iki ile on iki virgül dört gigahertz arasıdır. Kesim frekansının üzerinde kılavuz dalga boyu, serbest uzay dalga boyu bölü karekök bir eksi kesim bölü frekans karesidir. Örneğin on gigahertzde otuz milimetrelik dalga boyu yaklaşık otuz dokuz virgül sekiz milimetreye uzar. Kılavuzlar yüksek güç ve düşük kayıp isteyen radar ve uydu sistemlerinde kullanılır."
+  },
+  {
+    "id": "ch10-s3",
+    "chapter": 10,
+    "title": "Metamalzeme, DGS ve Yapısal Yüzeyler",
+    "text": "Metamalzemeler, doğada bulunmayan elektromanyetik özellikleri yapay birim hücrelerle elde eden yapılardır. Veselago'nun bin dokuz yüz altmış sekizdeki öngörüsüne göre dielektrik sabiti ve manyetik geçirgenliği aynı anda negatif olan bir ortamda kırılma negatif olur ve faz hızı ters yöne bakar. Pendry'nin halka rezonatörleri ve ince tellerden oluşan yapılar bu fikri mikrodalgada deneysel olarak gösterdi. Günümüzde metamalzemeler; fazlı yüzeyler, yeniden yapılandırılabilir akıllı yüzeyler, elektromanyetik bant aralığı yapıları ve anten miniaturizasyonunda kullanılıyor. Ancak dar bant genişliği, kayıplar, üretim toleransları ve maliyet hâlâ önemli kısıtlar. Yapısal yüzeyler, özellikle altı gigahertz ve üzeri bantlarda baz istasyonu kapsamasını iyileştirmek için aktif olarak araştırılıyor."
+  },
+  {
+    "id": "ch10-s4",
+    "chapter": 10,
+    "title": "Milimetre Dalga, Terahertz ve Fotonik",
+    "text": "Otuz gigahertz ile üç yüz gigahertz arasındaki milimetre dalgalar, on kat daha küçük antenler ve çok geniş bant genişliği vaat eder. Yüz gigahertz ile on terahertz arasındaki bölge ise terahertz boşluğu olarak bilinir; klasik elektronik bu frekanslarda güç üretmekte, optik yöntemler ise verimli tespitte zorlanır. Yüksek frekansın bedeli yol kaybıdır: yüz kırk gigahertzde bir kilometrelik serbest uzay kaybı yüz otuz beş virgül dört desibeldir. Atmosferde yüz kırk ve iki yüz yirmi gigahertz civarında göreli geçirgen pencereler bulunur. Fotonik destekli terahertz kaynaklar, UTC fotodiyotlar ve yonga üstü antenler bu boşluğu doldurmaya çalışıyor. Terahertz; yüksek çözünürlüklü görüntüleme, madde analizi, algılama-iletişim birleşimi ve altıncı nesil araştırmalarında öne çıkıyor."
+  },
+  {
+    "id": "ch11-s1",
+    "chapter": 11,
+    "title": "VNA ile Ölçüm: S11, S21 ve Smith İzi",
+    "text": "Vektör ağ analizörü, iki kapılı bir devrenin S parametrelerini frekansa göre ölçen en temel RF cihazıdır. Ekranında logaritmik büyüklük, faz, Smith chart ve VSWR gibi farklı gösterimler arasında geçiş yapılabilir. Örneğin eksi on altı desibel S on bir, yansıma katsayısı sıfır virgül yüz elli sekiz, VSWR bir virgül otuz sekiz ve dönüş kaybı on altı desibel demektir. S yirmi bir eğrisi ise eksi bir virgül iki desibel ekleme kaybını gösterir. Doğru ölçüm için ölçüm düzlemine kadar kalibrasyon yapılmalı, kablolar sabit tutulmalı, ara bant genişliği ve ortalama doğru seçilmelidir. Zaman alanı geçitleme, bir konektördeki yansımayı devreninkinden ayırmak için kullanılabilir. Ölçüm sonrası verinin referans empedansı ve koşulları kaydedilmelidir."
+  },
+  {
+    "id": "ch11-s2",
+    "chapter": 11,
+    "title": "Spektrum Analizörü ve Sinyal İzleme",
+    "text": "Spektrum analizörü, sinyalin genliğini frekansın fonksiyonu olarak gösteren süpürücü bir alıcıdır. Yerel osilatör bir bant filtresini frekans boyunca kaydırır ve her noktada gücü algılar. Çözünürlük bant genişliği RBW ne kadar küçükse gürültü tabanı o kadar düşer: gürültü tabanı yaklaşık eksi yüz yetmiş dört artı on log RBW artı gürültü sayısıdır. On kilohertz RBW ve yirmi desibel gürültü sayısıyla bu değer eksi yüz on dört dBm olur. Giriş zayıflatıcısı büyük sinyalleri bastırır ama gürültü tabanını yükseltir. Spektrum analizörüyle taşıyıcı gücü, harmonikler, istenmeyen yayınlar, bant dışı emisyon, komşu kanal gücü ve faz gürültüsü ölçülür. Su düşümü kaydı ise zamanla değişen sinyalleri izlemek için kullanılır."
+  },
+  {
+    "id": "ch11-s3",
+    "chapter": 11,
+    "title": "SDR, Sinyal Jeneratörü ve Dijital Ölçüm",
+    "text": "Yazılım tanımlı radyo, anten sinyalini bir tuner ve yükselteçten geçirip analog-dijital çeviriciyle örnekledikten sonra bütün demodülasyon ve filtrelemeyi sayısal işaretçide yapan esnek bir alıcı mimarisidir. Dinamik aralık, IIP3, görüntü bastırma ve saat jitteri başarımı belirleyen temel parametrelerdir. Laboratuvarda sinyal jeneratörü bilinen bir test sinyali üretmek için kullanılır: sürekli dalga, süpürme, iki tonlu sinyal veya gürültü ekleyebilir. Güç ölçer ve frekans sayacı ise seviye ve frekansı bağımsız olarak doğrular. Örneğin jeneratörle eksi yirmi dBm giriş verip çıkışta sıfır dBm ölçmek yirmi desibel kazanç demektir. Ölçüm belirsizliği kablolar, adaptörler ve cihaz kalibrasyonu ile birlikte raporlanmalı; ölçüm sistemi doğrulanmadan yeni tasarım değerlendirilmemelidir."
+  },
+  {
+    "id": "ch11-s4",
+    "chapter": 11,
+    "title": "Saha Ölçümü, EMC Ön Uyum ve Standartlar",
+    "text": "Sahada RF ölçümü, laboratuvar koşullarının dışında anten, kablo, güç kaynağı ve çevresel girişimle birlikte çalışmayı gerektirir. Yakın alan probları bir kartın hangi bölgesinden ışıma yaptığını bulmak için taranır; LISN ise güç hattındaki iletken emisyonları ölçer. Yasal uyumluluk testleri CISPR 32 sınır çizgilerine göre yarı yankısız odada veya açık saha test sahasında yapılır. Ön uyumluluk için spektrum analizörü, anten faktörü ve yakın alan problarıyla erken ölçüm geliştirme maliyetini düşürür. Bağışıklık testlerinde IEC 61000-4-2 elektrostatik deşarj, IEC 61000-4-3 ışıyan alan ve IEC 61000-4-4 hızlı geçici darbe standartları devreye girer. Ekranlama, ferrit boncuklar, toprak düzeni ve filtreleme tipik düzeltme araçlarıdır. Ölçümü tekrarlanabilir yapan belirsizlik bütçesi ve standart prosedürdür."
+  },
+  {
+    "id": "ch12-s1",
+    "chapter": 12,
+    "title": "Hüzme Şekillendirme ve Massive MIMO",
+    "text": "Hüzme şekillendirme, anten dizisindeki her elemanın genlik ve fazını ayarlayarak ışıma desenini istenen kullanıcılara yöneltmektir. Analog hüzme şekillendirme tek bir RF zinciriyle faz kaydırıcılar kullanır; dijital hüzme şekillendirme her elemana kendi verici-alıcı zincirini verir ve çok daha esnek çok kullanıcılı MIMO sağlar. Hibrit mimari, maliyet ve karmaşıklığı dengelemek için alt diziler oluşturur. Massive MIMO adı verilen sistemlerde baz istasyonunda altmış dört verici-alıcı kanalı ve yüzlerce anten elemanı bulunur. Yarım dalga aralıklı iki yüz elli altı elemanlı ideal bir dizi, tek elemana göre yirmi dört desibel dizi kazancı ekler; tipik bir yama elemanıyla toplam kazanç otuz dBi civarına çıkar. Bu kazanç, milimetre dalganın yüksek yol kaybını dengelemek için hayati önemdedir."
+  },
+  {
+    "id": "ch12-s2",
+    "chapter": 12,
+    "title": "AESA ve Elektronik Tarama",
+    "text": "Aktif elektronik taramalı dizi, kısaca AESA, her anten elemanının arkasına yerleştirilmiş küçük bir verici-alıcı modülü kullanır. Her modül kendi faz kaydırıcısı, zayıflatıcısı, güç yükselteci, düşük gürültülü yükselteci ve koruma devresine sahiptir. Böylece hüzme mekanik kısım olmadan, mikrosaniyeler içinde istenen yöne döndürülür; hatta birden fazla hüzme eşzamanlı oluşturulabilir. Galyum nitrür transistörler yüksek güç yoğunluğu ve düşük gürültü sağlayarak modül sayısını artırır. Dizi ayrıca girişim yönlerine adaptif sıfırlar koyabilir ve düşük olasılıklı kesişme sağlayan dalga biçimleri üretebilir. Bunun bedeli yüksek maliyet, karmaşık güç dağıtımı ve ciddi ısı yönetimidir. AESA; uçak radarlarından deniz platformlarına, hava savunmadan uydu terminallerine kadar geniş bir alanda oyun değiştirici olmuştur."
+  },
+  {
+    "id": "ch12-s3",
+    "chapter": 12,
+    "title": "Uydu Haberleşmesi",
+    "text": "Uydu yer istasyonları yer ile uzay arasındaki bağlantıyı anten, yükselteç, çevirici ve modem zinciriyle kurar. Yörünge seçimi bütçeyi doğrudan etkiler: yer sabit yörüngede uydu otuz beş bin yedi yüz seksen altı kilometre uzaktadır; gidiş-dönüş gecikmesi yalnızca yayılma için iki yüz otuz dokuz milisaniyeyi bulur. Alçak yörünge uyduları beş yüz elli kilometrede gecikmeyi birkaç milisaniyeye indirir ama çok sayıda uydu ve hızlı el değiştirme gerektirir. On iki gigahertzde serbest uzay kaybı yer sabit yörüngede iki yüz beş, alçak yörüngede yüz altmış dokuz desibeldir. Örneğin elli beş dBW EIRP'li uydu ve kırk bir dBi kazançlı çanakla alınan güç eksi yetmiş sekiz dBm olur; yirmi yedi megahertz bantta yirmi desibel SNR elde edilir."
+  },
+  {
+    "id": "ch12-s4",
+    "chapter": 12,
+    "title": "RF'in Geleceği: 6G, RIS ve Sentez",
+    "text": "RF mühendisliğinin geleceği daha yüksek frekanslar, daha akıllı yüzeyler ve yazılımla tanımlanmış radyolardan geçiyor. Altıncı nesil araştırmaları yüz gigahertz üzeri, fotonik destekli vericiler, yeniden yapılandırılabilir akıllı yüzeyler ve yapay zekâ destekli hava arayüzleri; aynı zamanda algılama ve iletişimin birleşimini hedefliyor. Ancak hangi frekans veya algoritma olursa olsun temel sorular değişmiyor: yansıma katsayısı nedir, hat uyumlu mu, S parametreleri ne diyor, anten deseni nereye bakıyor, link bütçesi yeterli mi, gürültü tabanı nerede ve ölçümümüz güvenilir mi? Bu derste başladığımız yolculuk iletim hattındaki yansımadan Smith chart'taki noktaya, oradan dizi faktörüne ve link bütçesine uzanıyordu. Şimdi laboratuvarlarla sezginizi pekiştirme vakti: iyi bir RF mühendisi önce ölçer, sonra hesaplar ve her zaman marj bırakır."
+  }
+]
