@@ -1,0 +1,314 @@
+[
+  {
+    "id": "ch00-s1",
+    "chapter": 0,
+    "title": "Kusursuz Ölçüm Efsanesi",
+    "text": "Bir mesafeyi aynı lazer telemetreyle on kez peş peşe ölçtüğünüzü hayal edin. Hedef kıpırdamıyor, cihaz sabit, ama ekranda on farklı sayı beliriyor: on bin yirmi metre, dokuz bin dokuz yüz seksen yedi metre, on bin altı metre. Bu bir arıza değildir; fiziğin temel gerçeğidir. Alıcı devrelerdeki elektronların ısıl titreşimi, atmosferin değişken kırılma indisi, saat kristallerinin mikro saniyelik kayması ve sayısallaştırma basamakları her ölçümü hafifçe sarsar. Bütün bu mikroskobik etkiler üst üste binerek her okumaya benzersiz bir gürültü imzası bırakır. Mühendislikte kusursuz ölçüm diye bir şey yoktur; yalnızca sınırları bilinen, modellenebilen ve yönetilebilen belirsizlik vardır. Belirsizliği yok sayan sistem sahada çöker, onu ölçen sistem ise güvenilir çalışır."
+  },
+  {
+    "id": "ch00-s2",
+    "chapter": 0,
+    "title": "Tek Sayıdan Dağılıma Geçiş",
+    "text": "Klasik ders kitaplarında bir hedefin konumu tek bir sayı gibi yazılır: menzil on kilometre. Oysa gerçek bir sensör bize hiçbir zaman tek bir nokta vermez; bir olasılık bulutu verir. Deterministik düşüncede \"hedef tam buradadır\" deriz, olasılıksal mühendislikte ise \"hedef bu merkez çevresinde, şu standart sapmayla yayılan bir olasılık yoğunluğu içindedir\" deriz. Tek bir sayı yerine bir dağılım düşündüğünüz an bakış açınız kökten değişir. Artık yalnızca en olası konumu değil, bu konumun etrafındaki belirsizlik genişliğini, yani bir sigma, iki sigma ve üç sigma zarflarını da tasarlamak zorundasınız. Her arama kapısı, her uçuş koridoru ve her güvenlik sınırı işte bu olasılık yoğunluğuna göre biçimlenir. Modern algılama ve güdüm bu dönüşümle başlar."
+  },
+  {
+    "id": "ch00-s3",
+    "chapter": 0,
+    "title": "Ceres Yörüngesinden Hata Bütçesine",
+    "text": "Bin sekiz yüz bir yılında cüce gezegen Ceres, gökyüzünde sadece kırk gün göründükten sonra Güneş arkasında kayboldu. Astronomlar gürültülü gözlemlerle onun yeniden nerede belireceğini hesaplayamıyordu. Yirmi dört yaşındaki Carl Friedrich Gauss, ölçümlerdeki rastgele hataların çan biçimli bir dağılım izlediğini varsayarak en küçük kareler yöntemini geliştirdi ve Ceres'in yerini yarım dereceden küçük bir yanılmayla öngördü. Bu tarihi başarı, ölçüm hatasının rastgele bir kusur değil, matematiğe dökülebilen bir yapı olduğunu tüm bilim dünyasına kanıtladı. Aynı matematik önce topçu dağılımına ve jeodeziye, yirminci yüzyılda radar izlemeye, ataletsel seyrüsefere ve uzay yörünge kestirimine taşındı. Bugün bir sistemin arayüz isterini yazarken hâlâ Gauss'un iki asırlık temel diliyle konuşuyoruz."
+  },
+  {
+    "id": "ch00-s4",
+    "chapter": 0,
+    "title": "Tek Sigmadan Sistem İsterine Yol Haritası",
+    "text": "Bu ders boyunca tek bir standart sapma sayısından kapsamlı bir sistem hata bütçesine uzanan altı temel basamağı çıkacağız. İlk adımda ortalama, sapma ve bir-iki-üç sigma kurallarını, ardından bir boyutlu menzil kapılarını ve iki-üç boyutlu kovaryans elipslerini kuracağız. Sonra hataların karekök toplamı ve korelasyonla nasıl birleştiğini, hatta ortak hatanın nasıl iptal edildiğini göreceğiz. Orta bölümde radar çapraz menzil hatasını, elektronik tarama kaybını, zamanla büyüyen ataletsel sürüklenmeyi ve kararlı hâl filtrelemeyi inceleyeceğiz. Son durakta ise devir-teslim konisi, Monte Carlo doğrulaması ve kara kutu arayüz isterleriyle bütün tabloyu birleştireceğiz. Her basamağı canlı görseller ve altı etkileşimli laboratuvarla kendi ellerinizle sınayarak gerçek mühendislik sezgisine dönüştüreceksiniz."
+  },
+  {
+    "id": "ch01-s1",
+    "chapter": 1,
+    "title": "Bias ve Sigma: Hedef Tahtası Ayrımı",
+    "text": "Bir okçu tahtaya yirmi atış yapıyor ve okların hepsi merkezin on santimetre sağ üstünde, küçücük bir daire içinde toplanıyor. Bu atıcı son derece hassas ama doğru değil. İşte mühendislikteki en kritik ayrım budur: sistematik sapma, yani bias, ölçümlerin ortalamasının gerçek değerden ne kadar kaydığını gösterir; rastgele gürültü, yani sigma ise ölçümlerin kendi ortalaması etrafında ne kadar saçıldığını anlatır. Toplam karesel ortalama hata, yani RMS, biasın karesi ile sigmanın karesinin toplamının kareköküdür. Sabit bir bias, saha kalibrasyonu ve hizalama ile büyük ölçüde ölçülüp çıkarılabilir. Buna karşılık termal gürültüden doğan rastgele sigma, tek bir kalibrasyon katsayısıyla silinemez; ancak daha iyi donanım, yüksek sinyal-gürültü oranı veya zaman içinde filtreleme ile küçültülebilir."
+  },
+  {
+    "id": "ch01-s2",
+    "chapter": 1,
+    "title": "Gauss Çan Eğrisi: Ortalama ve Varyans",
+    "text": "Çok sayıda küçük ve bağımsız bozucu etkinin toplamı, Merkezi Limit Teoremi gereği neredeyse her zaman Gauss çan eğrisine yakınsar. Bu zarif eğriyi yalnızca iki parametre tamamen tanımlar: çanın tepe noktasını belirleyen ortalama mü ve eğrinin ne kadar yayvan olduğunu ölçen standart sapma sigma. Varyans ise standart sapmanın karesidir, yani sigma karedir. Fiziksel olarak sigma küçükse çan sivri ve dardır; sensör kararlı okur. Sigma büyüdükçe çan basıklaşır ve etekleri genişler. Eğrinin kıvrım yönünün değiştiği büküm noktaları tam olarak artı eksi bir sigma konumundadır. Varyans doğrudan uzunluk birimi değil metrekare gibi karesel bir büyüklük taşır, fakat bağımsız hata kaynakları birleştirilirken toplanan gerçek nicelik her zaman varyanstır."
+  },
+  {
+    "id": "ch01-s3",
+    "chapter": 1,
+    "title": "68–95–99,7 Kuralı ve 3σ Sınırı",
+    "text": "Gauss eğrisinin altındaki alan olasılığı verir ve bu alan mühendislere ezberlenecek üç sihirli sayı sunar. Bir boyutlu normal dağılımda ölçümlerin yüzde altmış sekiz virgül yirmi yedisi artı eksi bir sigma içinde kalır. Aralığı iki sigmaya genişletirseniz kapsam yüzde doksan beş virgül kırk beşe çıkar. Üç sigmaya ulaştığınızda ise ölçümlerin yüzde doksan dokuz virgül yetmiş üçü içeridedir; yani yaklaşık üç yüz yetmiş ölçümden yalnızca biri dışarı taşar. Eğer kalibre edilmemiş bir bias çanı kenara iterse, bu güvenli üç sigma kuyruğu bir anda çökerek kaçırma oranını onlarca kat büyütebilir. İşte bu yüzden havacılık, radar ve güdüm tasarımında çalışma zarfı bir sigmaya değil üç sigmaya göre kurulur: bir sigmaya tasarlanan pencere neredeyse her üç denemenin birinde hedefi kaçırır."
+  },
+  {
+    "id": "ch01-s4",
+    "chapter": 1,
+    "title": "1σ Şartnamesinin Arkasındaki 3σ Gerçeği",
+    "text": "Mühendislik toplantılarında en sık düşülen tuzaklardan biri şudur: teknik şartnamede konum hatası bir sigma otuz metre yazar, dinleyici ise hatanın hiçbir zaman otuz metreyi aşmayacağını sanır. Oysa sıfır ortalamalı bir Gauss hatasında ortalama hata sıfırdır, mutlak hatanın ortalaması yaklaşık sıfır virgül sekiz sigma yani yirmi dört metredir, medyan hata yirmi metredir, ama asıl tasarım sınırı olan üç sigma tam doksan metredir! Üstelik ölçümlerin yaklaşık yüzde otuz ikisi zaten otuz metrenin dışına çıkar. Bin bağımsız görevde ortalama iki ila üç kez doksan metrenin bile aşılması istatistiksel olarak beklenir. Bu nedenle bir alt sistemle arayüz konuşurken yalnızca sayıyı değil, o sayının ortalama mı, RMS mi, bir sigma mı, yoksa üç sigma sınırı mı olduğunu mutlaka netleştirmelisiniz."
+  },
+  {
+    "id": "ch02-s1",
+    "chapter": 2,
+    "title": "Radyal Menzil Hatası ve Görüş Hattı",
+    "text": "Bir radarın en temel ölçümü, elektromanyetik darbenin hedefe gidip dönme süresidir. Bu süreyi ışık hızıyla çarpıp ikiye böldüğünüzde radyal menzili bulursunuz. Gidiş-dönüş süresi ölçümündeki her nano saniyelik zamanlama gürültüsü, görüş hattı boyunca on beş santimetrelik bir ileri-geri kaymaya dönüşür. Dikkat edin: bu kayma şimdilik yalnızca tek bir eksen üzerindedir, yani bir boyutludur. Hedef sağa sola değil, sadece radara doğru yaklaşmış veya uzaklaşmış gibi görünür. Çift yönlü saat kayması, kablo gecikmesi veya atmosferik yavaşlama ise bu eksende sabit bir menzil biası yaratır. Bir boyutlu hata modeli, menzil kapılarının, altimetrelerin ve lazer mesafe ölçerlerin belirsizlik analizinde en temiz başlangıç noktasıdır."
+  },
+  {
+    "id": "ch02-s2",
+    "chapter": 2,
+    "title": "Bant Genişliği, Çözünürlük ve SNR Etkisi",
+    "text": "Bir radarın menzil çözünürlüğü ışık hızı bölü iki bant genişliği formülüyle belirlenir. Örneğin on megahertz bant genişliği on beş metrelik bir menzil hücresi üretir. Peki bu, menzil hatasının on beş metre olduğu anlamına mı gelir? Hayır! Çözünürlük iki yakın hedefi ayırma yeteneğidir; tek bir hedefin menzil doğruluğu, yani sigma r ise sinyal-gürültü oranıyla çok daha ince hale gelir. Yüksek SNR altında menzil standart sapması, menzil çözünürlüğünün karekök iki SNR'a bölünmesiyle küçülür. Yirmi desibel SNR'da, yani yüz doğrusal oranda, on beş metrelik hücre içinde yaklaşık bir metre mertebesinde menzil doğruluğu yakalanabilir. Ancak sinyal zayıflayıp SNR düştüğünde menzil sigması hızla büyür; buna bir de donanımın sabit kalibrasyon tabanı eklenir."
+  },
+  {
+    "id": "ch02-s3",
+    "chapter": 2,
+    "title": "Menzil Kapısı Tasarımı: ±1σ, ±2σ, ±3σ",
+    "text": "Bir arayıcı veya iz takip radarı hedefi beklerken bütün menzil eksenini değil, tahmin edilen konumun etrafında bir menzil kapısı açar. Bu pencerenin yarı genişliği doğrudan hedefi yakalama olasılığını belirler. Kapıyı yalnızca artı eksi bir sigma genişliğinde tutarsanız, gerçek hedef yüzde otuz bir virgül yedi olasılıkla kapının dışında kalır ve takip kopar. Artı eksi iki sigmada kaçırma olasılığı yüzde dört buçuğa iner. Artı eksi üç sigma kapısı ise hedefi yüzde doksan dokuz virgül yetmiş üç olasılıkla içeride yakalar. Kapı içinde kaç menzil çözünürlük hücresi tarandığı, doğrudan pencere genişliğinin hücre boyutuna bölünmesiyle bulunur. Kapının genişliği belirsizlik tahmininiz kadar doğru olmak zorundadır; olduğundan küçük sigma tahmini kapıyı fazla dar açar."
+  },
+  {
+    "id": "ch02-s4",
+    "chapter": 2,
+    "title": "Kaçırma ile Yanlış Alarm Ödünleşimi",
+    "text": "Öyleyse menzil kapısını neden dev gibi, örneğin artı eksi on sigma açmıyoruz? Çünkü kapıyı her genişlettiğinizde içeri yalnızca hedefi değil, daha fazla gürültü, deniz kargaşası, kara yansıması ve yakındaki başka nesneleri de davet edersiniz. Dar bir kapı hedefi kaçırma riskini büyütür; aşırı geniş bir kapı ise yanlış hedefe veya gürültü tepesine kilitlenme olasılığını artırır. Üstelik tarama süresi de pencere genişliğiyle uzar ve yoğun trafikte iki yakın hedefin izleri birbirine karışabilir. İşte mühendislik tam bu noktada başlar: kabul edilebilir kaçırma olasılığı ile yanlış alarm bütçesi arasında denge kurmak. Uyarlamalı takip sistemlerinde üç sigma kapısı çoğu senaryoda bu ödünleşimin tatlı noktasıdır."
+  },
+  {
+    "id": "ch03-s1",
+    "chapter": 3,
+    "title": "1B’den 2B’ye Geçiş Tuzağı",
+    "text": "Belirsizlik mühendisliğindeki en şaşırtıcı gerçeklerden biri boyut arttıkça olasılıkların hızla düşmesidir. Bir boyutta üç sigma yüzde doksan dokuz virgül yetmiş üç kapsama verir. Peki yatay ve dikey eksenlerde eşit standart sapmalı iki boyutlu dairesel bir dağılımda bir sigma yarıçaplı dairenin içine noktaların yüzde kaçı düşer? Altmış sekiz değil, yalnızca yüzde otuz dokuz virgül otuz beş! İki sigma dairesi yüzde seksen altı virgül kırk yedi, üç sigma dairesi ise yüzde doksan sekiz virgül seksen dokuz kapsar. Çünkü iki eksenin kareleri toplamı iki serbestlik dereceli ki-kare dağılımına uyar ve dairesel sınır kare kutunun köşelerini keser. İki boyutta yüzde doksan dokuz virgül yetmiş üç kapsama elde etmek için yarıçap üç değil yaklaşık üç virgül kırk dört sigma gerekir."
+  },
+  {
+    "id": "ch03-s2",
+    "chapter": 3,
+    "title": "Kovaryans Matrisi ve Elipsin Dönmesi",
+    "text": "Gerçek dünyada hatalar nadiren kusursuz bir daire oluşturur. Örneğin bir radarın menzil hatası on metre iken çapraz menzil hatası yüz metre olabilir. Bu anizotropik belirsizliği ikiye iki kovaryans matrisi P ile temsil ederiz. Köşegen elemanlar x ve y eksenlerindeki varyanslardır: sigma x kare ve sigma y kare. Köşegen dışı elemanlar ise iki eksen arasındaki korelasyonu, yani ro çarpı sigma x çarpı sigma y terimini taşır. Korelasyon sıfırsa elips koordinat eksenlerine paralel oturur. Korelasyon sıfırdan farklıysa elips döner; yani bir eksende pozitif hata gördüğünüzde diğer eksende de belirli bir yöne kayma beklersiniz. Köşegen dışı terimleri ihmal edip elipsi daire sanmak, hem gerçek en uzun belirsizlik eksenini hem de güvenli koridor açısını yanlış hesaplamanıza yol açar."
+  },
+  {
+    "id": "ch03-s3",
+    "chapter": 3,
+    "title": "Özdeğerler, Özvektörler ve 3B Elipsoid",
+    "text": "Eğik bir kovaryans elipsini anlamanın en temiz yolu, onun doğal eksenlerine bakmaktır. Kovaryans matrisi simetrik ve pozitif yarı tanımlı olduğu için her zaman birbirine dik özvektörlere sahiptir. Bu özvektörler elipsin büyük ve küçük eksenlerinin doğrultusunu gösterir. Karşılık gelen özdeğerlerin karekökleri ise bu doğal eksenler boyunca bir sigma yarı uzunluklarını verir. Üç boyuta çıktığımızda üçe üç kovaryans matrisi uzayda yönlenmiş bir hata elipsoidi tanımlar. Dikkat: üç boyutlu bir kürede bir sigma yarıçapı yalnızca yüzde on dokuz virgül dokuz, iki sigma yüzde yetmiş üç virgül dokuz, üç sigma ise yüzde doksan yedi virgül bir olasılık kapsar. Üç boyutta yüzde doksan dokuz kapsama için yaklaşık üç virgül otuz yedi sigma ölçeği gerekir."
+  },
+  {
+    "id": "ch03-s4",
+    "chapter": 3,
+    "title": "CEP, R95, DRMS ve 2DRMS Sözlüğü",
+    "text": "Farklı mühendislik disiplinleri iki boyutlu saçılmayı farklı metriklerle raporlar ve bunları birbirine karıştırmak büyük tasarım hatalarına yol açar. CEP, yani Dairesel Olası Hata, noktaların tam yüzde ellisini içine alan dairenin yarıçapıdır; dairesel Gauss dağılımında bir nokta on yedi yetmiş dört sigmaya eşittir. DRMS, kök ortalama kare uzaklıktır ve dairesel durumda kök iki sigma, yani yaklaşık yüzde altmış üç virgül iki olasılık verir. 2DRMS yaklaşık yüzde doksan sekiz virgül iki, R95 ise yüzde doksan beş kapsama yarıçapıdır ve iki virgül kırk dört yedi sigmaya denk gelir. R95 değeri aynı sensörde CEP değerinin iki katından büyüktür. Bir şartnamede elli metre yazıyorsa ilk sorunuz şu olmalıdır: bu CEP mi, DRMS mi, yoksa R95 mi?"
+  },
+  {
+    "id": "ch04-s1",
+    "chapter": 4,
+    "title": "Neden Düz Toplanmaz? Pisagor ve RSS",
+    "text": "Bir sistemde iki bağımsız hata kaynağı düşünün: radarın bir sigma hatası otuz metre, platform konumlama hatası yirmi beş metre. İlk refleks bunları düz toplayıp elli beş metre demektir. Oysa iki bağımsız rastgele hatanın her ikisinin de aynı anda aynı yönde uç değer alması çok nadirdir; çoğu zaman biri artı yöne giderken diğeri eksi yöne gider ve kısmen birbirini söndürür. İstatistikte toplanan şey standart sapmalar değil varyanslardır. Dolayısıyla toplam standart sapma, karelerinin toplamının kareköküdür; buna RSS deriz. Otuzun karesi dokuz yüz, yirmi beşin karesi altı yüz yirmi beş; toplam bin beş yüz yirmi beşin karekökü yaklaşık otuz dokuz metredir. Tıpkı iki dik vektörün hipotenüsü gibi: bağımsız hatalar birbirine dik yönlerde birleşir ve gerçekçi bütçe düz toplamdan belirgin biçimde küçüktür."
+  },
+  {
+    "id": "ch04-s2",
+    "chapter": 4,
+    "title": "Baskın Hata Kuralı: Bütçeyi Nereye Harcamalı?",
+    "text": "RSS kuralının mühendislikte çarpıcı bir sonucu vardır: baskın hata hakimiyeti. Yüz metrelik bir hata kaynağının yanına on beş metrelik ikinci bir bağımsız hata eklerseniz toplam yüz on beş metre olmaz; yüzün karesi artı on beşin karesinin karekökü yalnızca yüz bir virgül bir metre çıkar! Şimdi tersinden düşünün: on beş metrelik o küçük hatayı milyonlarca lira harcayıp tamamen sıfıra indirseniz bile toplam belirsizlik yalnızca bir virgül bir metre iyileşir. Çünkü küçük bileşenin toplam varyanstaki payı yalnızca yüzde iki virgül ikidir. Buna karşılık yüz metrelik baskın hatayı yüzde otuz azaltmak toplamı doğrudan yetmiş iki metreye çeker. Hata bütçesi mühendisliğinde altın kural budur: her zaman varyans payı en büyük olan baskın terimi avla."
+  },
+  {
+    "id": "ch04-s3",
+    "chapter": 4,
+    "title": "Korelasyon Farkı ve Ortak Hata İptali",
+    "text": "Peki iki hata kaynağı bağımsız değilse ne olur? İşte burada korelasyon katsayısı ro devreye girer. İki hata aynı yönde birlikte sürükleniyorsa, yani ro artı bire yakınsa, toplama işleminde şansınız kalmaz: hatalar düz toplanır ve en kötü duruma ulaşır. Ama bu madalyonun olağanüstü bir öteki yüzü vardır: fark alma! Hedefin konumunu ve kendi platformunuzun konumunu aynı radar veya aynı referans sensörle ölçerseniz, ikisinde de aynı ortak sapma bulunur. Göreli konumu bulmak için ikisini çıkardığınızda ortak hata eksi iki ro sigma bir sigma iki terimiyle birbirini iptal eder. Diferansiyel uydu seyrüseferi de tam bu ilkeyle çalışır. Kendi platformunu aynı sensörle izlemenin gücü işte bu ortak hata iptalinden gelir."
+  },
+  {
+    "id": "ch04-s4",
+    "chapter": 4,
+    "title": "Genel Varyans Formülü ve Sistem Uygulaması",
+    "text": "İki hata kaynağının toplamı veya farkı için evrensel yasa tek satırdadır: toplam varyans eşittir sigma bir kare artı sigma iki kare, toplamada artı, çıkarmada eksi iki ro sigma bir sigma iki. Ro sıfırken bu yasa tanıdık RSS formülüne döner. Ro artı birken toplamada düz toplama, çıkarmada ise mutlak farka, yani tam ortak mod iptaline indirgenir. Gerçek bir sistem bütçesinde ilk iş hangi hata terimlerinin bağımsız, hangilerinin aynı saate, aynı atmosfere veya aynı montaj eksenine bağlı olduğunu ayırmaktır. Ayrıca bilinen sabit biasların rastgele gürültüyle körü körüne karekök toplamına sokulmaması gerekir. Korelasyonu yanlış sıfır varsaymak bütçeyi tehlikeli biçimde iyimser yapar; fark ölçümündeki ortak mod iptalini gözden kaçırmak ise gereksiz yere pahalı sensör seçtirir."
+  },
+  {
+    "id": "ch05-s1",
+    "chapter": 5,
+    "title": "Derece, Miliderece ve Altın Miliradyan Kuralı",
+    "text": "Açısal hataları konuşurken radyan ile derece arasındaki geçişi saniyeler içinde yapabilmek mühendise büyük hız kazandırır. Bir radyan yaklaşık elli yedi virgül üç derecedir. Bunu bine böldüğünüzde bir miliradyan elde edersiniz ve miliradyanın olağanüstü bir pratik anlamı vardır: bir miliradyanlık açı hatası, bir kilometre mesafede tam bir metre çapraz kayma yaratır! Bir derece yaklaşık on yedi virgül kırk beş miliradyandır; yani sıfır virgül bir derecelik, diğer deyişle yüz miliderecelik bir açı hatası bir virgül yetmiş beş miliradyana denktir. Sahada miliderece ile miliradyanı karıştırmak elli yedi katlık bir felakete yol açar; bu yüzden tüm hesaplarda birimleri açıkça yazarız. Bu oran sayesinde herhangi bir radar şartnamesini okur okumaz metre karşılığını zihninizde canlandırabilirsiniz."
+  },
+  {
+    "id": "ch05-s2",
+    "chapter": 5,
+    "title": "Çapraz Menzil Büyümesi: R Çarpı Sigma Teta",
+    "text": "Menzil hatası mesafeden büyük ölçüde bağımsız kalabilir; on kilometrede de altmış kilometrede de örneğin on beş metre olabilir. Oysa açısal hatanın metreye dönüşümü menzil ile doğrusal olarak büyür: sigma çapraz eşittir menzil R çarpı açısal standart sapma sigma teta. İki miliradyanlık açısal doğruluğa sahip bir sensör düşünün. On kilometrede çapraz menzil hatası yalnızca yirmi metredir. Aynı sensör altmış kilometrede tam yüz yirmi metre, yüz kilometrede ise iki yüz metre çapraz belirsizlik üretir! Üç sigma zarfı yüz kilometrede altı yüz metreye, yani altı futbol sahası genişliğine ulaşır. Bu yüzden uzun menzilli algılamada hata bütçesinin tartışmasız kralı neredeyse her zaman menzil değil, açısal belirsizliktir."
+  },
+  {
+    "id": "ch05-s3",
+    "chapter": 5,
+    "title": "Polardan Kartezyene: Krep ve Puro Elipsoidleri",
+    "text": "Radarlar dünyayı kutupsal koordinatlarda, yani menzil, yanca ve yükseliş açısıyla ölçer; ama takip filtreleri ve platformlar çoğunlukla Kartezyen x, y, z eksenlerinde çalışır. Kutupsal kovaryansı Kartezyen uzaya taşırken Jakobiyen matrisi devreye girer ve ortaya çarpıcı bir geometri çıkar. Kısa menzilde menzil ve çapraz hatalar birbirine yakın olduğundan elipsoid küreye benzer. Mesafe uzadıkça menzil ekseni ince kalırken yanca ve yükseliş eksenleri menzille orantılı olarak şişer; belirsizlik bulutu görüş hattına dik dev bir krep veya yassı disk şeklini alır. Kırk beş derecelik bir bakış açısında Kartezyen x ve y hataları arasında eksi doksan sekiz yüzdelik güçlü korelasyon doğar. Hata elipsini yanlışlıkla izotropik daire sanmak, çapraz yöndeki gerçek riski ağır biçimde gizler."
+  },
+  {
+    "id": "ch05-s4",
+    "chapter": 5,
+    "title": "Hüzme Genişliği, Monopulse ve SNR",
+    "text": "Peki bir radarın açısal sigmasını fiziksel olarak ne belirler? İki temel nicelik: antenin üç desibel hüzme genişliği ve hedeften dönen sinyal-gürültü oranı. Monopulse radarlarda hedef aynı anda toplam ve fark kanallarıyla karşılaştırılır; böylece hüzme genişliğinin çok küçük bir kesrine kadar açı kestirimi yapılabilir. Teorik termal gürültü sınırı, açısal standart sapmanın hüzme genişliği bölü monopulse eğimi çarpı karekök iki SNR olduğunu söyler. Örneğin iki derecelik hüzmeye ve on altı desibel SNR'a sahip bir radar, kabaca hüzmenin onda birinin altına inebilir. Daha büyük anten açıklığı hüzmeyi daraltarak açısal doğruluğu doğrudan iyileştirir. Ancak unutmayın: SNR ne kadar yükselirse yükselsin, anten kalibrasyon artığı ve radom kırılması alt sınırı, yani açısal tabanı belirler."
+  },
+  {
+    "id": "ch06-s1",
+    "chapter": 6,
+    "title": "Radar Hata Kaynakları: Gürültü, Glint ve Çoklu Yol",
+    "text": "Bir radarın açısal ve menzil hatası yalnızca alıcıdaki termal gürültüden ibaret değildir. Hedef tek bir nokta değil, kanat, gövde ve motor gibi çok sayıda yansıtıcıdan oluşan karmaşık bir cisimdir. Bu yansımaların faz girişimi hedefin görünür yansıma merkezini rastgele kaydırır; buna hedef parıltısı yani glint denir ve kısa menzilde bazen hedefin fiziksel sınırlarının bile dışına taşabilir. Uzak menzilde termal gürültü baskınken, yakın mesafede glint açısal hatayı ele geçirir. Buna ek olarak atmosferik kırılma radar ışınını hafifçe büker, deniz veya düz zemin üzerindeki yansımalar ise doğrudan gelen sinyalle karışarak çoklu yol hatası üretir. Gerçekçi bir sensör bütçesi bu dört kaynağın her birini ayrı terim olarak hesaba katar."
+  },
+  {
+    "id": "ch06-s2",
+    "chapter": 6,
+    "title": "AESA Tarama Kaybı ve Kosinüs Yasası",
+    "text": "Aktif elektronik taramalı diziler, yani AESA radarlar, mekanik dönme olmadan hüzmeyi mikro saniyeler içinde yönlendirir. Fakat fiziğin bedeli vardır: hüzmeyi anten normalinden teta tarama açısıyla yana çevirdiğinizde antenin hedefe bakan etkin açıklığı kosinüs teta çarpanıyla daralır. Daralan açıklık iki şeyi aynı anda kötüleştirir: hüzme genişliği bir bölü kosinüs teta kadar açılır ve iki yönlü anten kazancı düştüğü için SNR azalır. Altmış derece tarama açısında kosinüs sıfır virgül beştir; hüzme tam iki kat genişler ve iki yönlü kazanç kaybı da eklendiğinde termal açısal sigma dört katına kadar tırmanabilir. Bu yüzden pratikte elektronik tarama çoğunlukla altmış dereceyle sınırlanır ve AESA şartnamesi her zaman tarama açısının fonksiyonu olarak verilmelidir."
+  },
+  {
+    "id": "ch06-s3",
+    "chapter": 6,
+    "title": "Kargaşa ve Alçak İrtifada Yükseliş Hatası",
+    "text": "Deniz yüzeyine veya engebeli araziye çok yakın uçan bir hedefi izlemek, radar mühendisliğinin en çetin problemlerinden biridir. İlk olarak deniz dalgaları ve yer yüzeyi, hedef yankısına kıyasla çok güçlü kargaşa sinyali döndürür; Doppler filtresi kargaşayı bastırsa da sinyal-kargaşa oranı düşer. İkinci olarak hedef ile onun deniz yüzeyindeki ayna görüntüsü aynı radar hüzmesi içine girdiğinde monopulse yükseliş kanalı iki kaynağı ayıramaz ve görünür yükseliş açısı şiddetle salınır. Dalga boyu ve yüzey pürüzlülüğüne bağlı bu ayna girişimi, hedefin bazen gerçekte olduğundan çok daha alçakta ya da yüksekte görünmesine yol açar. Sonuçta yükseliş eksenindeki belirsizlik, yanca eksenindekinin birkaç katına çıkabilir ve elips dikeyde ciddi biçimde uzar."
+  },
+  {
+    "id": "ch06-s4",
+    "chapter": 6,
+    "title": "Radyo Ufku ve Ölçüm Kesintisinde Belirsizlik",
+    "text": "Dünya küresel olduğu için radar dalgaları ufkun ötesindeki alçak hedefleri doğrudan göremez. Atmosferin yoğunluk gradyanı dalgaları hafifçe aşağı büktüğünden etkin Dünya yarıçapı gerçek yarıçapın dört bölü üç katı alınır; buna dört bölü üç radyo ufku modeli denir. Örneğin yirmi beş metre yükseklikteki bir radar anteninin deniz seviyesindeki ufku yaklaşık yirmi virgül altı kilometredir; hedef daha yüksekteyse iki ufuk mesafesi toplanır. Hedef ufkun altına indiğinde veya kısa süreli gölgeleme yaşadığında yeni ölçüm kesilir. Ölçüm gelmediği her saniyede sistem yalnızca son hız tahminiyle serbest öngörü yapar; hız belirsizliği zamanla çarpılır, olası manevra ise zamanın karesiyle eklenir ve kovaryans elipsi durdurulamaz biçimde şişmeye başlar."
+  },
+  {
+    "id": "ch07-s1",
+    "chapter": 7,
+    "title": "Ataletsel Seyrüsefer Neden Sürüklenir?",
+    "text": "Bir ataletsel seyrüsefer birimi, yani INS, dışarıdan hiçbir radyo sinyali almadan yalnızca ivmeölçer ve jiroskoplarla kendi konumunu hesaplar. Ancak ivmeden hıza bir kez, hızdan konuma ikinci kez integral alırsınız. İşte tehlike bu çift integraldedir: ivmeölçerdeki küçücük bir sabit sapma b a, zamanın karesiyle büyüyerek yarım b a t kare konum hatası üretir. Örneğin yalnızca bir mili g ivmeölçer sapması yüz saniye sonunda kırk dokuz metre konum hatası doğurur. Jiroskop sapması ise platformun tutum açısını zamanla kaydırır; dikey eksen yanlış hesaplanınca yerçekimi ivmesinin yatay bileşeni yanlışlıkla ileri ivme sanılır ve zamanın küpüyle büyüyen bir sürüklenme başlar. Başlangıç hizalama hatası da bu büyümenin tohumudur."
+  },
+  {
+    "id": "ch07-s2",
+    "chapter": 7,
+    "title": "Rastgele Yürüyüş ve Şişen Hata Zarfı",
+    "text": "Sabit sapmalar kalibrasyonla kısmen azaltılsa bile ataletsel sensörlerdeki beyaz gürültünün integrali durdurulamaz. Hız rastgele yürüyüşü ve açı rastgele yürüyüşü, dışarıdan GNSS veya radar düzeltmesi gelmediği sürece belirsizliği sürekli büyütür. Örneğin saniyede bir metre mertebesinde tipik bir sürüklenme profiliyle otuz saniye sonunda otuz metre, altmış saniyede altmış ila seksen metre, yüz yirmi saniyede ise yüz elli metreyi aşan bir standart sapma zarfı oluşabilir. Çok uzun uçuşlarda ise Dünya'nın küreselliği hatayı sonsuza götürmek yerine seksen dört dakikalık Schuler salınımına çevirir. Başka deyişle INS kısa sürede son derece pürüzsüz ve kesintisiz veri verir; ancak uzun süre yardımsız bırakıldığında belirsizlik küresi sessizce büyür."
+  },
+  {
+    "id": "ch07-s3",
+    "chapter": 7,
+    "title": "Veri Yaşı ve Hedef Manevrasının Maliyeti",
+    "text": "Bir radar ölçümü yaptığı an ile o bilginin bir veri bağı üzerinden uçan bir platforma ulaştığı an arasında her zaman bir gecikme, yani veri yaşı tau vardır. Platform bu eski konumu şimdiki zamana ileri taşımak zorundadır. Eğer hedefin hız tahmininde sigma v kadar hata varsa, bu hata veri yaşı tau ile çarpılarak doğrudan konum hatasına dönüşür. Dahası hedef o gecikme süresince bilinmeyen bir a manevrası yaparsa, buna ek olarak yarım a tau kare kadar bir sapma doğar. İki saniyelik gecikmede yalnızca iki g'lik bir manevra neredeyse kırk metre, üç saniyede seksen sekiz metre, dört saniyede ise yüz elli yedi metre ek belirsizlik yaratır. Bu yüzden zaman damgası olmayan bir konum paketi, hareketli hedefte gürültülü ölçümden bile daha tehlikelidir."
+  },
+  {
+    "id": "ch07-s4",
+    "chapter": 7,
+    "title": "Güncelleme Hızı ile Gecikme Ödünleşimi",
+    "text": "Sistem tasarımında sıkça sorulan soru şudur: saniyede iki kez gelen ama yarım saniye gecikmeli ve biraz gürültülü bir iz verisi mi daha iyidir, yoksa beş saniyede bir gelen ama tek başına çok hassas bir ölçüm mü? Yanıt hedef dinamiğinde saklıdır. Sabit hızla düz giden bir hedefte yavaş ama hassas güncelleme iyi çalışır. Fakat manevra yapabilen bir hedefte uzun güncelleme periyodu boyunca yarım a t kare terimi patlar ve elips hızla şişer. Unutmayın ki en kötü anlık veri yaşı, iletim gecikmesi ile güncelleme periyodunun toplamına eşittir. Bu yüzden hata bütçesinde yalnızca konum standart sapması değil, maksimum veri yaşı ve en düşük güncelleme hızı da her zaman birlikte şart koşulur."
+  },
+  {
+    "id": "ch08-s1",
+    "chapter": 8,
+    "title": "Gürültülü Konumdan Hız Hesaplamanın Felaketi",
+    "text": "Bir hedefin hızını bulmak için iki ardışık konum ölçümünü çıkarıp zaman aralığına bölmek kulağa son derece masum gelir. Şimdi matematiğe bakalım: konum standart sapması otuz metre ve ölçümler arasında yarım saniye olsun. İki bağımsız ölçümün farkının standart sapması kök iki çarpı otuz, yani kırk iki virgül dört metredir. Bunu yarım saniyeye böldüğünüzde hız hatası saniyede tam seksen beş metre çıkar! Yani saatte üç yüz kilometrenin üzerinde bir hız saçılması! Üstelik örnekleme aralığını kısaltıp daha sık ölçüm aldıkça bu ham türev gürültüsü ters orantılı olarak daha da büyür. İşte bu yüzden gerçek hiçbir takip sistemi ham konum farkını doğrudan hız diye kullanmaz; zaman içinde çok sayıda ölçümü birleştiren bir iz filtresine ihtiyaç duyar."
+  },
+  {
+    "id": "ch08-s2",
+    "chapter": 8,
+    "title": "Geçici Evre ve Kararlı Hâl (Steady-State)",
+    "text": "Bir iz takip filtresi hedefi ilk kez yakaladığında elinde yalnızca bir iki tarama vardır; bu ilk saniyelerde konum ve özellikle hız belirsizliği çok büyüktür. Buna geçici evre, yani yakınsama süreci denir. Yeni ölçümler geldikçe filtre hedefin doğrultusunu ve hızını öğrenir; kovaryans elipsi hızla küçülerek belirli bir alt tabana oturur. Bu oturduğu denge durumuna kararlı hâl, yani steady-state diyoruz. Genellikle beş ila on tarama sonra filtrenin hatası bu kararlı tabana yerleşir ve artık her yeni taramada tahmin ile güncelleme birbirini dengeler. Mühendislik şartnamelerinde konum ve hız doğruluğu neredeyse her zaman \"kararlı hâlde\" koşuluyla yazılır; çünkü iz başlatmanın ilk iki taramasında hiçbir filtre kararlı hâl performansını veremez."
+  },
+  {
+    "id": "ch08-s3",
+    "chapter": 8,
+    "title": "Kovaryans Döngüsü: Tahmin Şişer, Güncelleme Daralır",
+    "text": "Birbirinden bağımsız N adet ölçümün ortalamasını aldığınızda rastgele hata bir bölü karekök N oranında bastırılır; örneğin dokuz ölçüm standart sapmayı üçe böler. Alfa-beta ve Kalman filtreleri bu prensibi hareketli hedeflere uyarlar. Her tarama döngüsü iki ritmik adımdan oluşur: önce tahmin adımında hareket modeli hedefi ileri taşır ve süreç gürültüsü eklendiği için belirsizlik elipsi şişer. Hemen ardından yeni sensör ölçümü geldiğinde güncelleme adımı eski tahmin ile yeni ölçümü belirsizliklerinin tersiyle ağırlıklandırarak birleştirir ve elips daralır. Böylece ortaya çıkan sonuç hem eski tahminden hem tek ölçümden daha keskindir. Kararlı hâlde bu şişme ve daralma tam bir testere dişi dengesine oturur."
+  },
+  {
+    "id": "ch08-s4",
+    "chapter": 8,
+    "title": "Manevra İkilemi: Proses Gürültüsü Q ve Ölçüm R",
+    "text": "Filtreyi ne kadar ağır yapmalıyız? İşte iz takibinin kalbindeki Q ile R ödünleşimi budur. Ölçüm gürültüsü R'ye göre proses gürültüsü Q'yu çok küçük seçerseniz, filtre hedefin neredeyse hiç manevra yapmayacağına inanır. Düz giden bir hedefte harika bir gürültü bastırma sağlar ve elipsi küçücük yapar. Ama hedef aniden sert bir dönüş yaptığında ağır filtre yeni ölçümlere yavaş güvenir ve hedefin gerisinde kalır; buna iz gecikmesi, yani lag denir ve ivmeyle orantılı büyür. Q'yu büyütürseniz manevrayı çabuk yakalarsınız ama düz uçuşta gürültü bastırmanız zayıflar. Modern takip sistemleri bu ikilemi düz uçuş ve manevra modellerini paralel çalıştıran çoklu model filtrelerle yönetir."
+  },
+  {
+    "id": "ch09-s1",
+    "chapter": 9,
+    "title": "Orta Safhadan Terminal Arayıcıya Geçiş",
+    "text": "Uzun menzilli bir platform önce dış sensör desteği ve kendi ataletsel seyrüseferiyle orta safhada yol alır; hedefe yeterince yaklaştığında ise kendi üzerindeki terminal arayıcı başlığını açar. Bu kritik geçiş anına devir-teslim, yani handover diyoruz. Devir-teslim anında belirleyici olan mutlak koordinat hatası değil, platformun \"hedef tam şurada\" dediği nokta ile gerçek hedef arasındaki göreli hata elipsoididir. Bu elipsoid; dış radar iz hatası, veri bağı gecikmesi, hedef manevrası ve platformun kendi INS sürüklenmesinin bileşkesidir. Buna bir de platformun kendi tutum ve montaj hizalama belirsizliği eklenir. Eğer platform da aynı dış radarla izleniyorsa ortak hatalar fark alırken kısmen iptal olur."
+  },
+  {
+    "id": "ch09-s2",
+    "chapter": 9,
+    "title": "Metreden Dereceye: Odak Düzlemine İzdüşüm",
+    "text": "Arayıcı başlık hedefi metre cinsinden değil, kendi bakış eksenine göre açısal uzayda, yani yanca ve yükseliş dereceleri cinsinden görür. Bu nedenle üç boyutlu metre cinsinden göreli belirsizlik elipsoidi, devir-teslim anındaki kalan mesafeye bölünerek odak düzlemine iz düşürülür: açısal standart sapma yaklaşık çapraz konum sigması bölü kalan menzildir. Örneğin kalan mesafe on kilometre ve çapraz bir sigma yüz metre ise açısal bir sigma on miliradyan, yani yaklaşık sıfır virgül elli yedi derecedir. Üç sigma konisi ise bir virgül yetmiş iki derece yarı açılı bir belirsizlik çemberi çizer. Buna ek olarak platformun kendi yalpa ve yunuslama tutum hatası da odak düzlemine doğrudan derece olarak eklenir."
+  },
+  {
+    "id": "ch09-s3",
+    "chapter": 9,
+    "title": "Görüş Alanı (FOV) ve Kilitlenme Marjı",
+    "text": "Arayıcının tek bakışta veya hızlı tarama penceresinde kapsadığı açısal alan görüş alanı, yani FOV ile tanımlanır. Güvenilir bir kilitlenme için odak düzlemine yansıyan üç sigma hata elipsinin arayıcı penceresinin içine rahatça sığması gerekir. Pencerenin yarı açısı ile üç sigma elipsinin büyük yarı ekseni arasındaki farka kilitlenme marjı denir. İki boyutlu dairesel Gauss dağılımında yarı görüş açısı tam üç sigmaya eşitse ilk bakışta kilitlenme olasılığı yüzde doksan sekiz virgül seksen dokuzdur. Marj pozitifse hedef çok yüksek olasılıkla ilk bakışta yakalanır. Marj sıfırın altına inerse üç sigma zarfı görüş alanından taşar; hedef pencere dışında kalabilir ve arama süresi ya da kaçırma riski hızla yükselir."
+  },
+  {
+    "id": "ch09-s4",
+    "chapter": 9,
+    "title": "Erken Açma mı, Geç Açma mı?",
+    "text": "Devir-teslim mesafesini seçmek mühendislikteki en güzel ödünleşimlerden biridir. Arayıcıyı çok uzakta, yani erken açarsanız kalan menzil büyük olduğu için metre cinsinden aynı hata küçük bir açıya denk gelir ve üç sigma elipsi görüş alanına kolayca sığar; ancak mesafe büyük olduğu için radar denklemindeki dördüncü kuvvet yasası yüzünden sinyal-gürültü oranı hızla düşer ve tespit zorlaşır. Arayıcıyı çok yakında, yani geç açarsanız sinyal güçlüdür ama aynı metre hatası küçük mesafeye bölündüğünden açısal elips patlar ve görüş alanını aşabilir. Kalan mesafe yarıya indiğinde odak düzlemindeki üç sigma yarıçapı tam iki katına çıkar. İdeal açma penceresi, SNR sınırı ile açısal üç sigma sınırının kesiştiği bölgedir."
+  },
+  {
+    "id": "ch10-s1",
+    "chapter": 10,
+    "title": "Analitik 3σ Ne Zaman Yetmez?",
+    "text": "Şimdiye dek kurduğumuz RSS ve kovaryans elipsi denklemleri, hataların Gauss dağılımlı ve sistemin doğrusal olduğu varsayımına dayanır. Çoğu ön tasarım için bu analitik araçlar hızı ve sezgisel gücüyle eşsizdir. Fakat gerçek sistemler çoğu zaman doğrusal değildir: bir hedef aniden keskin manevra yapabilir, radar görüş ufku ölçümleri rastgele anlarda kesebilir, arayıcı penceresi dairesel değil dikdörtgen olabilir veya rüzgârla karışık tutum hataları dağılımı çarpıtabilir. Üstelik nadir veri kesintileri dağılımın kuyruklarını ağırlaştırarak analitik üç sigmanın ötesinde sürpriz taşmalar doğurabilir. Dağılım Gauss dışına çıktığında analitik üç sigma formülü ya fazla iyimser ya fazla kötümser kalır; işte o noktada sayısal benzetim devreye girer."
+  },
+  {
+    "id": "ch10-s2",
+    "chapter": 10,
+    "title": "Monte Carlo Yöntemi: Binlerce Sanal Koşum",
+    "text": "Bin dokuz yüz kırk altı yılında Stanislaw Ulam ve John von Neumann'ın öncülüğünde doğan Monte Carlo yöntemi, karmaşık olasılık problemlerini şaşırtıcı bir sadelikle çözer. Sistem modelinizi kurarsınız ve her koşumda tüm belirsiz girişler için — radar gürültüsü, INS sapması, rüzgâr, veri gecikmesi, hedef manevrası — kendi olasılık dağılımlarından rastgele sayılar çekersiniz. Sonra bu sanal senaryoyu bin veya on bin kez tekrarlayıp her defasında hedefin görüş alanı içinde kalıp kalmadığını sayarsınız. Başarılı koşumların toplam koşuma oranı size doğrudan deneysel kilitlenme olasılığını verir. Böylece doğrusal olmayan fizik, paket kaybı ve tarama mantığı tek bir gerçekçi benzetimde eksiksiz sınanır."
+  },
+  {
+    "id": "ch10-s3",
+    "chapter": 10,
+    "title": "Örneklem Sayısı N ve Kuyruk Riski",
+    "text": "Bir mühendis gelip \"yirmi koşum yaptım, yirmisi de tuttu, başarımız yüzde yüz!\" derse hemen durup binom güven aralığına bakmalısınız. Yirmi denemede sıfır hata görmek, gerçek olasılığın yüzde doksan dokuz olduğunu asla kanıtlamaz; yüzde doksan beş Wilson güven düzeyinde gerçek başarı oranı hâlâ yüzde seksen dört kadar düşük olabilir! Ünlü üç kuralına göre sıfır hatada başarısızlık üst sınırı yaklaşık üç bölü N kadardır. Özellikle yüzde doksan dokuz gibi yüksek olasılıklı kuyruk olaylarını doğrulamak için yüzlerce değil binlerce bağımsız koşum gerekir. Örneklem hatası bir bölü karekök N ile küçülür; yani hatayı yarıya indirmek için koşum sayısını dört katına çıkarmanız şarttır."
+  },
+  {
+    "id": "ch10-s4",
+    "chapter": 10,
+    "title": "Analitik Elips ve Nokta Bulutunun Çakıştırılması",
+    "text": "Doğrulama ve geçerleme mühendisliğinde en güçlü disiplin, analitik hesap ile Monte Carlo benzetimini her zaman aynı grafikte üst üste koymaktır. İki yöntem doğrusal bölgede örtüşüyorsa hem formülleriniz hem simülasyon kodunuz birbirini doğrulamış demektir. İkisi ayrışmaya başladığı an ise paha biçilmez bir ipucu yakalarsınız: ya benzetimde bir birim veya işaret hatası vardır, ya da doğrusal olmayan bir fiziksel etki, örneğin tarama sınırı veya manevra çarpıklığı, dağılımın kuyruğunu uzatmıştır. Ayrıca iki tasarımı kıyaslarken aynı rastgele tohum dizisini kullanmak Monte Carlo gürültüsünü temizler. İyi bir hata bütçesi, tek bir yönteme değil bu disiplinli çapraz doğrulamaya yaslanır."
+  },
+  {
+    "id": "ch11-s1",
+    "chapter": 11,
+    "title": "Üstten Alta RSS Bütçe Ağacı",
+    "text": "Bir sistem mimarı olarak elinizde en tepede tek bir hedef vardır: örneğin devir-teslim anında toplam üç sigma hatası en fazla üç yüz metre olmalı. Bu, toplam bir sigma bütçenizin yüz metre olduğu anlamına gelir; yani toplam varyans bütçeniz on bin metrekaredir. Şimdi bu on bin metrekareyi alt sistemlere paylaştırırsınız: diyelim yüzde ellisi dış radar izine, yüzde yirmi beşi ataletsel sürüklenmeye, yüzde on beşi veri yaşı ve gecikmeye, yüzde onu da sistem marjına. Karekökleri aldığınızda radar yaklaşık yetmiş bir metre, INS elli metre, gecikme otuz dokuz metre, marj ise otuz iki metre bir sigma payı alır. Böylece her ekip kendi sınırını net bilir ve marj tek merkezde şeffafça yönetilir. Buna üstten alta hata bütçesi dağıtımı denir."
+  },
+  {
+    "id": "ch11-s2",
+    "chapter": 11,
+    "title": "Duyarlılık Analizi ve Pareto Kaldıracı",
+    "text": "Bütçe tutmadığında veya maliyet baskısı doğduğunda bütün alt sistemleri eşit oranda sıkıştırmak en verimsiz yoldur. Bunun yerine duyarlılık analizi yapılır: her bir hata kaleminin toplam varyanstaki yüzde payı hesaplanır. Matematik bize çok zarif bir gerçek gösterir: bir bileşeni yüzde on iyileştirdiğinizde toplam sigmada elde ettiğiniz oransal kazanç doğrudan o bileşenin varyans payına eşittir. Eğer bir kalem toplam varyansın yüzde yetmişini oluşturuyorsa onu yüzde yirmi iyileştirmek sistemde büyük bir nefes açar. Oysa varyansın yalnızca yüzde üçünü oluşturan başka bir bileşeni yarıya indirseniz bile toplam üç sigma neredeyse kıpırdamaz. Pareto prensibi hata bütçelerinde birebir işler: genellikle iki ya da üç baskın kalem toplam belirsizliğin yüzde sekseninden fazlasını belirler."
+  },
+  {
+    "id": "ch11-s3",
+    "chapter": 11,
+    "title": "Kara Kutu Arayüz İsterleri (TİD) Nasıl Yazılır?",
+    "text": "İki farklı ekip veya alt sistem arasındaki sınırda, örneğin iz sağlayan sensör ile izi tüketen platform arasında, Teknik İster Dokümanı yani TİD yazılır. İyi bir arayüz isteri \"kara kutu\" prensibiyle yazılır: alıcı alt sistemin kendi iç mimarisini, görüş açısını veya gizli tasarım ayrıntılarını ifşa etmeden, yalnızca arayüz sınırında ölçülebilir girdi koşullarını tanımlar. Örneğin \"kararlı hâlde, otuz derece tarama açısı içinde, hedef konum doğruluğu bir sigma elli metre, hız doğruluğu bir sigma iki metre bölü saniye, veri yaşı en çok sıfır virgül beş saniye ve güncelleme hızı en az iki hertz olacaktır\" gibi net, sınanabilir maddeler kurulur. Böylece iki ekip birbirinin iç tasarımına bağımlı kalmadan özgürce ve güvenle geliştirme yapabilir."
+  },
+  {
+    "id": "ch11-s4",
+    "chapter": 11,
+    "title": "Şartnamede Düşülen Dört Ölümcül Tuzak",
+    "text": "Sahada en çok tartışma çıkaran şartname kusurları dört başlıkta toplanır. Birincisi: \"hata en fazla elli metre olacaktır\" gibi mutlak sınır yazmak; oysa Gauss kuyruğu teorik olarak sonsuza uzanır, doğru ifade \"bir sigma elli metre\" veya \"yüzde doksan dokuz virgül yedi olasılıkla yüz elli metre\" olmalıdır. İkincisi: ölçüm koşulunu unutmak; kararlı hâl mi, tarama açısı kaç derece, hedef manevra yapıyor mu? Üçüncüsü: koordinat eksen takımını belirtmemek; radyal mı, çapraz mı, yatay mı, üç boyutlu küresel mi? Dördüncüsü ise test edilebilirliktir: hangi referans sensörle ve kaç bağımsız denemeyle kanıtlanacağı belirsiz bir ister, kağıt üstünde güzel görünse de gerçek mühendislikte geçersizdir."
+  },
+  {
+    "id": "ch12-s1",
+    "chapter": 12,
+    "title": "Uçtan Uca Bir Hata Bütçesi Zinciri",
+    "text": "Şimdi öğrendiğimiz her halkayı tek bir uçtan uca mühendislik zincirinde birleştirelim. Bir gözetleme radarı kırk kilometrede bir hedefi yakalıyor; birkaç tarama sonra iz filtresi kararlı hâle oturuyor ve açısal çapraz menzil hatası altmış metre bir sigmaya iniyor. Bu iz verisi sıfır virgül dört saniye gecikmeyle hareketli bir platforma aktarılıyor; hız hatası ve olası hedef manevrası otuz beş metre ekliyor. Platformun kendi INS sürüklenmesi altmış saniye sonunda kırk beş metre katıyor. Karekök toplamı yaklaşık seksen üç metre bir sigma, yani iki yüz kırk sekiz metre üç sigma veriyor. On kilometre kalan mesafede bu, bir virgül kırk iki derecelik bir kilit konisi demektir; iki buçuk derecelik görüş alanına rahatça sığar — tüm zincir tek bir ortak dilde birleşti!"
+  },
+  {
+    "id": "ch12-s2",
+    "chapter": 12,
+    "title": "Havacılık, Uzay ve Otonomide Aynı 3σ Dili",
+    "text": "Bu derste kurduğumuz üç sigma belirsizlik dili yalnızca radar ve güdüme özgü değildir; güvenlik kritik bütün modern mühendisliğin ortak grameridir. Sivil havacılıkta RNP, yani Gerekli Seyrüsefer Performansı koridorları, uçağın toplam sistem hatasının zamanın en az yüzde doksan beşinde belirli deniz mili içinde kalmasını zorunlu kılar. Uydu yörünge tayininde yer istasyonu ölçümleri üç boyutlu kovaryans elipsoidleriyle çarpışma olasılığı hesabına girer ve eşik aşılınca kaçınma manevrası planlanır. Otonom araçlarda ise LIDAR, kamera ve radar füzyonu, şerit koruma ve frenleme kararlarını anlık üç sigma güven zarfları üzerinden verir. Alan değişir, ama matematik ve hata bütçesi disiplini birebir aynıdır."
+  },
+  {
+    "id": "ch12-s3",
+    "chapter": 12,
+    "title": "Saha Testi, Kabul ve Bias–Sigma Ayrımı",
+    "text": "Kağıt üstünde kusursuz görünen hata bütçesinin son sınavı saha testidir. Test menzilinde yüksek hassasiyetli bir referans sistemle, örneğin diferansiyel GNSS veya optik izleyiciyle, sensörünüzün çıktısını zaman eşlemeli olarak karşılaştırırsınız. Referans sistem test edilen sensörden en az dört beş kat daha hassas olmalıdır ki kendi gürültüsü sonucu bozmasın. Elde edilen artık hataların ortalaması size sistematik sapmayı, yani biası verir; ortalama çıkarıldıktan sonraki karekök ortalama ise rastgele standart sapmayı, yani sigmayı ortaya koyar. Kısıtlı test sayısında örneklem sigmasının da bir güven aralığı olduğunu unutmadan ki-kare testiyle şartnameye uygunluk kanıtlanır. Eğer bias baskınsa kalibrasyona, sigma baskınsa sensör veya filtre ayarına dönülür."
+  },
+  {
+    "id": "ch12-s4",
+    "chapter": 12,
+    "title": "Belirsizliği Yöneten Mühendisin 7 Altın Kuralı",
+    "text": "Yolculuğumuzu mühendislik masanızın başucuna asabileceğiniz yedi altın kuralla kapatalım. Bir: sayıyı asla çıplak söyleme, her zaman bir sigma mı üç sigma mı belirt. İki: biası kalibre et, rastgele sigmayı filtrele ve bütçele. Üç: iki ve üç boyutta olasılığın düştüğünü asla unutma. Dört: bağımsız hatalarda RSS ile baskın varyansı avla, fark ölçümünde ortak hata iptalini kullan. Beş: uzun menzilde açısal hata, elektronik tarama kaybı ve veri yaşını birlikte takip et. Altı: analitik üç sigmayı mutlaka Monte Carlo ile çapraz doğrula. Yedi: arayüz isterini kara kutu ve test edilebilir biçimde yaz. Artık belirsizlikten korkmuyor, onu güvenilir sistemler kurmanın en keskin mühendislik aracı olarak yönetiyorsunuz."
+  }
+]
