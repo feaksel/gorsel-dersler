@@ -1,0 +1,83 @@
+{
+  "order": 22,
+  "title1": "SIFIRDAN",
+  "title2": "BELİRSİZLİĞE",
+  "name": "Sıfırdan Belirsizliğe",
+  "short": "Belirsizliğe",
+  "fullTitle": "Sıfırdan Belirsizliğe — 1σ'dan 3σ Hata Bütçesine",
+  "category": "Hata Bütçesi & Belirsizlik Mühendisliği",
+  "track": "algilama",
+  "kicker": "1σ'DAN 3σ HATA BÜTÇESİNE · KOVARYANS, RSS VE TİD",
+  "desc": "Ölçüm gürültüsünden 3σ sistem hata bütçesine: 1σ–2σ–3σ kuralları, sistematik sapma (bias) ve rastgele hata ayrımı, 1B menzil kapısı, 2B/3B kovaryans elipsi ve CEP, RSS ile hata birleştirme ve korelasyon (ortak hata iptali), radar çapraz menzil ve AESA tarama kaybı, zamanla büyüyen INS sürüklenmesi ve veri yaşı, kararlı hâl filtreleme (steady-state), arayıcı devir-teslimi (handover), Monte Carlo benzetimi ve arayüz isterleri (TİD) — 6 etkileşimli laboratuvar ve Türkçe sesli anlatımla.",
+  "blurb": "Gauss çanından 3σ hata bütçesine: 1σ–2σ–3σ, RSS, kovaryans elipsi, radar açısal hatası, INS sürüklenmesi, kararlı hâl takibi, devir-teslim ve kara kutu arayüz isterleri.",
+  "badge": "SESLİ SUNUM",
+  "audio": true,
+  "icon": "crosshair",
+  "accent": "#38bdf8",
+  "accent2": "#f59e0b",
+  "grad": ["#7dd3fc", "#0284c7"],
+  "coverSource": "hub/cover.webp",
+  "coverAlt": "Sıfırdan Belirsizliğe kapak görseli: gece laboratuvarı zemininde 3σ kovaryans elipsoidi, tarama radarı ve canlı Gauss çan eğrisi; solda SIFIRDAN BELİRSİZLİĞE başlığı.",
+  "features": ["Sesli anlatım", "Karaoke altyazı", "6 lab", "KaTeX derinleşme"],
+  "cardStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "52", "l": "sahne" },
+    { "v": "41:21", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" }
+  ],
+  "modalStats": [
+    { "v": "13", "l": "bölüm" },
+    { "v": "52", "l": "sahne" },
+    { "v": "41:21", "l": "sesli anlatım" },
+    { "v": "6", "l": "lab" },
+    { "v": "26", "l": "soru" },
+    { "v": "150", "l": "terim" }
+  ],
+  "learn": [
+    "Bias ile rastgele 1σ–2σ–3σ gürültüsünü ayırmak ve 1B menzil kapısı tasarlamak",
+    "2B/3B kovaryans elipsi, χ² boyut etkisi, CEP, DRMS ve R95 dönüşümlerini uygulamak",
+    "RSS ile baskın hata avlamak ve fark ölçümünde ortak hata iptalini (−2ρσ₁σ₂) kullanmak",
+    "Radar çapraz menzil (R·σ_θ), AESA cos(θ) tarama kaybı, INS sürüklenmesi ve veri yaşını bütçelemek",
+    "Kararlı hâl filtreleme, devir-teslim 3σ konisi, Monte Carlo V&V ve kara kutu TİD isterleri yazmak"
+  ],
+  "labs": [
+    "Çan Eğrisi, Bias & 1σ–3σ Tezgâhı",
+    "2B Kovaryans Elipsi & CEP Laboratuvarı",
+    "RSS & Korelasyon / Ortak Hata İptali (ρ)",
+    "Çapraz Menzil, AESA Tarama & Veri Yaşı",
+    "Devir-Teslim (Handover) & 3σ Kilitlenme",
+    "Monte Carlo & TİD Bütçe Trade-Off Tezgâhı"
+  ],
+  "extras": [
+    { "k": "Derinleşme", "v": "13 bölüm · KaTeX'li notlar (>92k krk)" },
+    { "k": "Mini test", "v": "26 açıklamalı soru" },
+    { "k": "Sözlük", "v": "150 terimlik sözlük" },
+    { "k": "Tarihçe", "v": "16 duraklı görselli zaman çizelgesi" },
+    { "k": "Anlatım", "v": "41:21 Türkçe nöral ses · kelime bazlı altyazı" },
+    { "k": "Arşiv", "v": "Wikimedia Commons'tan 19 gerçek fotoğraf" }
+  ],
+  "chapters": [
+    { "n": "00", "t": "Belirsizlik Neden Kaçınılmazdır?", "meta": "4 sahne · 03:16", "sub": "Kusursuz ölçüm efsanesinden olasılıksal düşünceye ve 3σ hata bütçesinin yol haritasına", "lab": "Çan Eğrisi & 1σ–3σ" },
+    { "n": "01", "t": "Ortalama, Varyans ve 1σ–2σ–3σ Kuralı", "meta": "4 sahne · 03:21", "sub": "Sistematik sapma ile rastgele gürültüyü ayırmak ve 68–95–99,7 kuralını tasarım sınırına dönüştürmek", "lab": "Çan Eğrisi & 1σ–3σ" },
+    { "n": "02", "t": "1 Boyutlu Hatalar ve Menzil Kapısı", "meta": "4 sahne · 03:09", "sub": "Radyal menzil hatası, darbe bant genişliği, arama penceresi genişliği ve yanlış alarm ödünleşimi", "lab": "Çan Eğrisi & 1σ–3σ" },
+    { "n": "03", "t": "2B ve 3B Saçılma — Kovaryans Elipsi, CEP ve DRMS", "meta": "4 sahne · 03:20", "sub": "1B'den 2B'ye olasılık tuzağı, kovaryans matrisi P, özdeğer geometrisi ve CEP–R95–DRMS sözlüğü", "lab": "2B Kovaryans & CEP" },
+    { "n": "04", "t": "Hataların Birleşimi — RSS ve Ortak Hata İptali", "meta": "4 sahne · 03:18", "sub": "Pisagor sezgisiyle karekök toplamı, baskın hata kuralı ve korelasyonun (ρ) toplama/çıkarma gücü", "lab": "RSS & Korelasyon" },
+    { "n": "05", "t": "Açısal Belirsizlik ve Çapraz Menzil", "meta": "4 sahne · 03:16", "sub": "Miliradyan kuralı, R·σ_θ büyümesi, polar-Kartezyen elipsoid geometrisi ve monopulse SNR bağlantısı", "lab": "Çapraz Menzil & AESA" },
+    { "n": "06", "t": "Sensör Hataları — Radar, AESA Tarama Kaybı ve Ortam", "meta": "4 sahne · 03:10", "sub": "Termal gürültü, hedef parıltısı, çoklu yol, AESA cos(θ) hüzme genişlemesi ve 4/3 radyo ufku", "lab": "Çapraz Menzil & AESA" },
+    { "n": "07", "t": "Zamanla Büyüyen Hata — INS Sürüklenmesi ve Veri Yaşı", "meta": "4 sahne · 03:07", "sub": "İvmeölçer ve jiroskop sürüklenmesi, rastgele yürüyüş ve gecikme (τ) ile hedef manevrasının maliyeti", "lab": "Çapraz Menzil & AESA" },
+    { "n": "08", "t": "Kararlı Hâl Takibi ve İz Filtreleme", "meta": "4 sahne · 03:04", "sub": "Sayısal türev felaketi, geçici yakınsama vs. kararlı hâl, Kalman kovaryans döngüsü ve Q/R manevra ikilemi", "lab": "2B Kovaryans & CEP" },
+    { "n": "09", "t": "Arayıcı Devir-Teslimi ve 3σ Koni Kriteri", "meta": "4 sahne · 03:03", "sub": "Göreli hata elipsoidi, odak düzlemine açısal izdüşüm, FOV kilitlenme marjı ve erken/geç açma ödünleşimi", "lab": "Devir-Teslim & 3σ Kilit" },
+    { "n": "10", "t": "Monte Carlo Benzetimi ve Kilitlenme Olasılığı", "meta": "4 sahne · 02:58", "sub": "Doğrusal olmayan sistemler, binlerce rastgele koşum, binom güven aralığı ve analitik-sayısal V&V", "lab": "Monte Carlo & TİD" },
+    { "n": "11", "t": "Sistem Hata Bütçesi ve Kara Kutu Arayüz İsterleri", "meta": "4 sahne · 03:11", "sub": "Üstten alta RSS bütçe dağıtımı, Pareto duyarlılığı, kara kutu TİD yazımı ve tipik şartname tuzakları", "lab": "Monte Carlo & TİD" },
+    { "n": "12", "t": "Gerçek Mühendislik Uygulamaları ve Sentez", "meta": "4 sahne · 03:09", "sub": "Uçtan uca hata bütçesi zinciri, havacılık–uzay–otonomi evrenselliği, saha kabul testi ve 7 altın kural", "lab": "Devir-Teslim & 3σ Kilit" }
+  ],
+  "keywords": "belirsizlik sigma 1sigma 3sigma hata butcesi hata bütçesi gauss normal dagilim bias rss korelasyon kovaryans elipsi cep drms r95 menzil kapisi capraz menzil aesa tarama kaybi ins suruklenme veri yasi steady state kalman devir teslim handover fov monte carlo wilson tid arayuz isteri",
+  "metrics": {
+    "chapters": 13,
+    "scenes": 52,
+    "audioSec": 2481,
+    "labs": 6,
+    "questions": 26,
+    "terms": 150
+  }
+}
